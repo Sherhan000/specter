@@ -1,0 +1,69 @@
+name: StoryBox exe
+
+on:
+  push:
+    paths:
+      - "storybox/**"
+      - ".github/workflows/storybox-exe.yml"
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    permissions:
+      contents: write  # для черновика релиза с exe
+    defaults:
+      run:
+        working-directory: storybox
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        # cryptg ускоряет загрузку видео в Telegram
+        run: python -m pip install -r requirements.txt pyinstaller cryptg
+
+      - name: Build StoryBox.exe
+        run: >
+          pyinstaller --noconfirm --onefile --console --name StoryBox
+          --add-data "static;static"
+          --collect-all imageio_ffmpeg
+          --collect-submodules yt_dlp
+          --collect-submodules telethon
+          app.py
+
+      - name: Smoke test
+        shell: pwsh
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          New-Item -ItemType Directory -Force smoke | Out-Null
+          Copy-Item dist\StoryBox.exe smoke\
+          $env:STORYBOX_NO_BROWSER = "1"
+          $p = Start-Process -FilePath smoke\StoryBox.exe -PassThru -WindowStyle Hidden
+          try {
+            python tools\smoke_test.py smoke\StoryBox_data
+            if ($LASTEXITCODE -ne 0) { throw "smoke test failed" }
+          } finally {
+            Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
+          }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: StoryBox-windows
+          path: storybox/dist/StoryBox.exe
+          retention-days: 30
+
+      # Черновик релиза (виден только владельцам репозитория): удобно скачать exe одной кнопкой
+      - name: Draft release with exe
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete storybox-exe --yes --repo "$GITHUB_REPOSITORY" || true
+          gh release create storybox-exe dist/StoryBox.exe --draft --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title "StoryBox.exe" \
+            --notes "Сборка из ${GITHUB_SHA::8}. Скачай StoryBox.exe и запусти."
