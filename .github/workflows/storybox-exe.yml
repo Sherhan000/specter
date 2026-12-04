@@ -10,6 +10,8 @@ on:
 jobs:
   windows:
     runs-on: windows-latest
+    permissions:
+      contents: write  # для черновика релиза с exe
     defaults:
       run:
         working-directory: storybox
@@ -54,3 +56,14 @@ jobs:
           name: StoryBox-windows
           path: storybox/dist/StoryBox.exe
           retention-days: 30
+
+      # Черновик релиза (виден только владельцам репозитория): удобно скачать exe одной кнопкой
+      - name: Draft release with exe
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete storybox-exe --yes --repo "$GITHUB_REPOSITORY" || true
+          gh release create storybox-exe dist/StoryBox.exe --draft --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title "StoryBox.exe" \
+            --notes "Сборка из ${GITHUB_SHA::8}. Скачай StoryBox.exe и запусти."
