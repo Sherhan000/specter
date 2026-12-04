@@ -204,7 +204,9 @@ def _text_png(text, w, h, pos, size, color, bg):
             d.text((x, y), line, font=font, fill=color)
         else:
             d.text((x, y), line, font=font, fill=color, stroke_width=stroke, stroke_fill=(0, 0, 0, 220))
-    tmp = Path(tempfile.mkstemp(suffix=".png", dir=config.DATA)[1])
+    fd, name = tempfile.mkstemp(suffix=".png", dir=config.DATA)
+    os.close(fd)  # на Windows открытый файл нельзя ни перезаписать, ни удалить
+    tmp = Path(name)
     img.save(tmp)
     return tmp
 
@@ -396,7 +398,10 @@ def render(progress, src_rel, ops):
         raise
     finally:
         if tmp_png:
-            tmp_png.unlink(missing_ok=True)
+            try:
+                tmp_png.unlink(missing_ok=True)
+            except OSError:
+                pass  # временный файл, не страшно
     return {"path": config.rel_path(out), "name": out.name}
 
 
