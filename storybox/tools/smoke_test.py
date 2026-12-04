@@ -9,6 +9,7 @@ from pathlib import Path
 
 import imageio_ffmpeg
 
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # консоль Windows в CI — cp1252
 B = "http://127.0.0.1:8765"
 data = Path(sys.argv[1])
 

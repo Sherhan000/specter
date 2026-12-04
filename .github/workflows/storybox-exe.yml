@@ -21,7 +21,8 @@ jobs:
           python-version: "3.12"
 
       - name: Install
-        run: python -m pip install -r requirements.txt pyinstaller
+        # cryptg ускоряет загрузку видео в Telegram
+        run: python -m pip install -r requirements.txt pyinstaller cryptg
 
       - name: Build StoryBox.exe
         run: >
@@ -34,6 +35,8 @@ jobs:
 
       - name: Smoke test
         shell: pwsh
+        env:
+          PYTHONUTF8: "1"
         run: |
           New-Item -ItemType Directory -Force smoke | Out-Null
           Copy-Item dist\StoryBox.exe smoke\
