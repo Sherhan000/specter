@@ -5,6 +5,8 @@
 """
 import os
 import re
+import shutil
+import socket
 import subprocess
 import sys
 import threading
@@ -22,7 +24,7 @@ from core.tg import Telegram
 PORT = int(os.environ.get("STORYBOX_PORT", "8765"))
 HOSTS = {f"127.0.0.1:{PORT}", f"localhost:{PORT}"}
 
-app = Flask(__name__, static_folder="static", static_url_path="/static")
+app = Flask(__name__, static_folder=str(config.RES / "static"), static_url_path="/static")
 app.config["MAX_CONTENT_LENGTH"] = 4 * 1024 ** 3
 TG = Telegram()
 
@@ -84,7 +86,8 @@ def thumb():
 
 @app.get("/api/status")
 def status():
-    return jsonify(settings=config.load(), ffmpeg=os.path.exists(editor.FFMPEG) or bool(editor.FFMPEG),
+    ffmpeg_ok = os.path.isfile(editor.FFMPEG) or bool(shutil.which(editor.FFMPEG))
+    return jsonify(settings=config.load(), ffmpeg=ffmpeg_ok,
                    folders={k: str(v) for k, v in config.FOLDERS.items()})
 
 
@@ -318,9 +321,23 @@ def tg_analytics():
 
 def main():
     url = f"http://127.0.0.1:{PORT}"
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(errors="replace")
+        except (AttributeError, ValueError):
+            pass
+    with socket.socket() as s:
+        if s.connect_ex(("127.0.0.1", PORT)) == 0:  # уже запущен — просто открыть страницу
+            print("StoryBox уже запущен, открываю браузер.")
+            webbrowser.open(url)
+            return
     print(f"\n  StoryBox запущен: {url}\n  Файлы лежат тут: {config.MEDIA}\n  Чтобы выключить, закрой это окно.\n")
     if not os.environ.get("STORYBOX_NO_BROWSER"):
         threading.Timer(1.2, lambda: webbrowser.open(url)).start()
+    import logging
+    import flask.cli
+    logging.getLogger("werkzeug").setLevel(logging.ERROR)  # без технических строк в окне
+    flask.cli.show_server_banner = lambda *a, **k: None
     app.run(host="127.0.0.1", port=PORT, threaded=True)
 
 

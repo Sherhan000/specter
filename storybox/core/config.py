@@ -1,10 +1,30 @@
-"""Папки и настройки. Всё хранится локально в storybox/data."""
+"""Папки и настройки. Всё хранится локально: storybox/data
+или, в версии .exe, папка StoryBox_data рядом с StoryBox.exe."""
 import json
+import sys
 import threading
 from pathlib import Path
 
-BASE = Path(__file__).resolve().parent.parent
-DATA = BASE / "data"
+FROZEN = getattr(sys, "frozen", False)  # запущено как StoryBox.exe
+# где лежат static/ (внутри exe — во временной папке распаковки)
+RES = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent))
+
+
+def _data_dir():
+    if not FROZEN:
+        return Path(__file__).resolve().parent.parent / "data"
+    for d in (Path(sys.executable).resolve().parent / "StoryBox_data", Path.home() / "StoryBox_data"):
+        try:
+            d.mkdir(parents=True, exist_ok=True)
+            (d / ".write_test").write_text("ok")
+            (d / ".write_test").unlink()
+            return d
+        except OSError:
+            continue
+    raise SystemExit("Не получилось создать папку для файлов StoryBox")
+
+
+DATA = _data_dir()
 MEDIA = DATA / "media"
 FOLDERS = {
     "downloads": MEDIA / "downloads",  # скачанное по ссылке

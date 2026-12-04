@@ -1,0 +1,53 @@
+name: StoryBox exe
+
+on:
+  push:
+    paths:
+      - "storybox/**"
+      - ".github/workflows/storybox-exe.yml"
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: storybox
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: python -m pip install -r requirements.txt pyinstaller
+
+      - name: Build StoryBox.exe
+        run: >
+          pyinstaller --noconfirm --onefile --console --name StoryBox
+          --add-data "static;static"
+          --collect-all imageio_ffmpeg
+          --collect-submodules yt_dlp
+          --collect-submodules telethon
+          app.py
+
+      - name: Smoke test
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force smoke | Out-Null
+          Copy-Item dist\StoryBox.exe smoke\
+          $env:STORYBOX_NO_BROWSER = "1"
+          $p = Start-Process -FilePath smoke\StoryBox.exe -PassThru -WindowStyle Hidden
+          try {
+            python tools\smoke_test.py smoke\StoryBox_data
+            if ($LASTEXITCODE -ne 0) { throw "smoke test failed" }
+          } finally {
+            Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
+          }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: StoryBox-windows
+          path: storybox/dist/StoryBox.exe
+          retention-days: 30
