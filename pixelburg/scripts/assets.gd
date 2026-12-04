@@ -75,7 +75,7 @@ static func car_frame(kind: String, heading: int, layer: int) -> AtlasTexture:
 static func icon_px(name: String, size: int) -> Texture2D:
 	var key := "%s_%d" % [name, size]
 	if not _icons.has(key):
-		var ai := tex("ui/icons/" + name)
+		var ai := tex(("ui/ranks/" if name.begins_with("rank_") else "ui/icons/") + name)
 		if ai:
 			_icons[key] = ai
 		else:
