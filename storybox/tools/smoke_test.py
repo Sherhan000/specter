@@ -64,7 +64,19 @@ assert r["status"] == "done", r
 print("склейка: ok")
 print("telegram:", json.loads(get("/api/tg/status")))
 
+# расписание: подготовка к истории (9:16, водяной знак) и постановка в очередь без Telegram
+post("/api/settings", {"watermark": "@test"})
+r = wait(post("/api/tg/publish", {"path": "uploads/тест видео.mp4", "when": int(time.time()) + 86400,
+                                  "caption": "Тест", "split": True, "watermark": True}))
+assert r["status"] == "done" and r["result"]["scheduled"] == 1, r
+items = [i for i in json.loads(get("/api/schedule")) if i["status"] == "pending"]
+assert items, "расписание пустое"
+post("/api/schedule/cancel", {"id": items[0]["id"]})
+assert json.loads(get("/api/best_time"))["hour"] == 19
+print("расписание: ok")
+
 # скачивание зависит от сети и сайта, поэтому не роняет проверку
 r = wait(post("/api/download", {"url": "https://www.tiktok.com/@scout2015/video/6718335390845095173"}))
 print("скачивание TikTok:", r["status"], r.get("error") or r["result"]["files"])
+print("маскировка под браузер (curl_cffi):", json.loads(get("/api/status")).get("impersonate"))
 print("ВСЁ ОК")

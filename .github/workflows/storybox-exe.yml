@@ -31,6 +31,7 @@ jobs:
           pyinstaller --noconfirm --onefile --console --name StoryBox
           --add-data "static;static"
           --collect-all imageio_ffmpeg
+          --collect-all curl_cffi
           --collect-submodules yt_dlp
           --collect-submodules telethon
           app.py

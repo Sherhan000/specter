@@ -19,7 +19,20 @@ CREATE TABLE IF NOT EXISTS viewers(
   peer TEXT, story_id INTEGER, user_id INTEGER, name TEXT, username TEXT,
   date INTEGER, reaction TEXT,
   PRIMARY KEY(peer, story_id, user_id));
+CREATE TABLE IF NOT EXISTS schedule(
+  id INTEGER PRIMARY KEY AUTOINCREMENT, path TEXT, caption TEXT, opts TEXT,
+  run_at INTEGER, status TEXT, error TEXT, story_id INTEGER, title TEXT, created INTEGER);
 """)
+
+
+def query(sql, params=()):
+    with _lock:
+        return [dict(r) for r in _conn.execute(sql, params)]
+
+
+def execute(sql, params=()):
+    with _lock, _conn:
+        return _conn.execute(sql, params).lastrowid
 
 
 def save_stories(peer, stories):

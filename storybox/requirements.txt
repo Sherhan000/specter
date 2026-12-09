@@ -3,3 +3,4 @@ yt-dlp>=2025.1.1
 telethon>=1.40
 imageio-ffmpeg>=0.5
 pillow>=10.1
+curl_cffi>=0.7

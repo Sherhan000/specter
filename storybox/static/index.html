@@ -3,328 +3,548 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
 <title>StoryBox</title>
-<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232aabee'/%3E%3Cstop offset='1' stop-color='%237c5cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M12 9l11 7-11 7z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css?v=4">
 </head>
 <body>
-<nav class="side">
-  <div class="logo">Story<b>Box</b></div>
-  <button class="tab active" data-tab="download">⬇️ Скачать</button>
-  <button class="tab" data-tab="editor">✂️ Монтаж</button>
-  <button class="tab" data-tab="publish">📤 Опубликовать</button>
-  <button class="tab" data-tab="stories">🗂️ Мои истории</button>
-  <button class="tab" data-tab="analytics">📊 Аналитика</button>
-  <button class="tab" data-tab="settings">⚙️ Настройки</button>
-  <div class="side-foot" id="tg-badge">Telegram: не подключён</div>
-</nav>
 
-<main>
-  <!-- СКАЧАТЬ -->
-  <section id="tab-download" class="page active">
-    <h1>Скачать по ссылке</h1>
-    <p class="muted">TikTok, Instagram (Reels, посты), YouTube Shorts, X, VK, Pinterest и ещё сотни сайтов.</p>
-    <div class="row">
-      <input id="dl-url" class="grow" placeholder="Вставь ссылку, например https://www.tiktok.com/@user/video/...">
-      <button id="dl-paste">Вставить</button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
+  <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+  <symbol id="i-stories" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" stroke-dasharray="5 2.6"/><circle cx="12" cy="12" r="4.5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20 7 4"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></symbol>
+  <symbol id="i-flip" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M8 7L3 12l5 5z"/><path d="M16 7l5 5-5 5z"/></symbol>
+  <symbol id="i-flipv" viewBox="0 0 24 24"><path d="M3 12h18"/><path d="M7 8l5-5 5 5z"/><path d="M7 16l5 5 5-5z"/></symbol>
+  <symbol id="i-type" viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></symbol>
+  <symbol id="i-frame" viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 3h6l-1 7 4 3v2H6v-2l4-3z"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.5"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+  <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="9" x2="9" y2="21"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
+</svg>
+
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 24 24"><polygon points="8 5 19 12 8 19 8 5"/></svg></div>
+      <div class="brand-t"><b>StoryBox</b><span>истории без рутины</span></div>
     </div>
-    <div class="row">
-      <button class="primary" id="dl-video">Скачать видео</button>
-      <button id="dl-audio">Только звук (MP3)</button>
-      <button id="dl-info">Инфо о видео</button>
+    <nav class="nav">
+      <a href="#studio" data-page="studio"><svg class="i"><use href="#i-zap"/></svg><span>Студия</span><kbd>1</kbd></a>
+      <a href="#editor" data-page="editor"><svg class="i"><use href="#i-scissors"/></svg><span>Монтаж</span><kbd>2</kbd></a>
+      <a href="#publish" data-page="publish"><svg class="i"><use href="#i-send"/></svg><span>Публикация</span><kbd>3</kbd></a>
+      <a href="#planner" data-page="planner"><svg class="i"><use href="#i-calendar"/></svg><span>Планировщик</span><em class="badge hidden" id="nav-sched"></em><kbd>4</kbd></a>
+      <a href="#stories" data-page="stories"><svg class="i"><use href="#i-stories"/></svg><span>Мои истории</span><kbd>5</kbd></a>
+      <a href="#analytics" data-page="analytics"><svg class="i"><use href="#i-chart"/></svg><span>Аналитика</span><kbd>6</kbd></a>
+      <a href="#settings" data-page="settings"><svg class="i"><use href="#i-sliders"/></svg><span>Настройки</span><kbd>7</kbd></a>
+    </nav>
+    <div id="dock" class="dock" aria-live="polite"></div>
+    <div class="side-foot">
+      <a class="acc" href="#settings" id="acc">
+        <span class="ava" id="acc-ava"><svg class="i"><use href="#i-user"/></svg></span>
+        <span class="acc-t"><b id="acc-name">Telegram</b><small id="acc-sub">не подключён</small></span>
+        <span class="dot" id="acc-dot"></span>
+      </a>
+      <button class="btn ghost sm wide" data-folder=""><svg class="i"><use href="#i-folder"/></svg>Папка с файлами</button>
     </div>
-    <div id="dl-progress"></div>
-    <div id="dl-card"></div>
-    <div id="dl-result"></div>
-  </section>
+  </aside>
 
-  <!-- МОНТАЖ -->
-  <section id="tab-editor" class="page">
-    <h1>Монтаж</h1>
-    <div class="editor">
-      <aside class="lib panel">
-        <div class="row tight">
-          <select id="lib-filter" class="grow">
-            <option value="">Все файлы</option>
-            <option value="downloads">Скачанные</option>
-            <option value="edits">После монтажа</option>
-            <option value="stories">Истории из Telegram</option>
-            <option value="uploads">Мои файлы</option>
-          </select>
-          <label class="btn" title="Добавить файлы с компьютера">＋<input type="file" id="lib-upload" multiple hidden></label>
-        </div>
-        <div class="row tight">
-          <button id="lib-concat-toggle" class="small grow">Склеить несколько</button>
-          <button id="lib-open" class="small">Папка</button>
-        </div>
-        <div id="concat-box" class="concat hidden">
-          <div class="muted small">Нажимай на файлы по порядку. Выбрано: <b id="concat-count">0</b></div>
-          <div class="row tight">
-            <select id="concat-aspect"><option value="9:16">9:16</option><option value="1:1">1:1</option><option value="16:9">16:9</option></select>
-            <select id="concat-fit"><option value="blur">Размытый фон</option><option value="crop">Обрезать</option><option value="pad">Чёрные поля</option></select>
-          </div>
-          <label class="check"><input type="checkbox" id="concat-story"> Для сторис (до 60 с)</label>
-          <button class="primary small" id="concat-go">Склеить</button>
-        </div>
-        <div id="lib-list" class="lib-list"></div>
-      </aside>
+  <main class="main">
 
-      <div class="ed panel" id="ed-panel">
-        <div id="ed-empty" class="empty">Выбери файл слева или скачай видео на вкладке «Скачать».</div>
-        <div id="ed-body" class="hidden">
-          <div class="ed-top">
-            <div class="preview"><div id="ed-media"></div></div>
-            <div class="ed-side">
-              <div class="ed-name" id="ed-name"></div>
-              <div class="muted small" id="ed-meta"></div>
-              <div class="presets">
-                <button id="pr-story" class="small">📱 Для сторис</button>
-                <button id="pr-square" class="small">⬛ Квадрат</button>
-                <button id="pr-reset" class="small">↺ Сбросить</button>
+    <!-- ============ СТУДИЯ ============ -->
+    <section class="page" id="p-studio">
+      <header class="ph">
+        <div><h1>Студия</h1><p>Вставь ссылки — StoryBox скачает видео и сам выложит его в истории.</p></div>
+        <label class="switch-line" title="Когда ты возвращаешься в окно StoryBox, он проверяет буфер обмена и предлагает скачать скопированную ссылку">
+          <input type="checkbox" id="pref-catch"><span class="sw"></span><span>Ловить ссылки из буфера</span>
+        </label>
+      </header>
+
+      <div class="studio">
+        <div class="col">
+          <div class="card hero">
+            <div class="link-box" id="link-box">
+              <svg class="i lb-ico"><use href="#i-link"/></svg>
+              <textarea id="links" rows="1" spellcheck="false" placeholder="Вставь ссылку: TikTok, Instagram, YouTube Shorts, VK… Можно сразу несколько"></textarea>
+              <button class="icon-btn" id="links-paste" title="Вставить из буфера"><svg class="i"><use href="#i-clipboard"/></svg></button>
+            </div>
+            <div class="chips" id="link-chips"></div>
+            <div class="hero-actions">
+              <button class="btn primary lg" id="go-download"><svg class="i"><use href="#i-download"/></svg>Скачать</button>
+              <button class="btn magic lg" id="go-auto"><svg class="i"><use href="#i-zap"/></svg>Скачать и в историю</button>
+              <button class="btn ghost lg" id="go-audio"><svg class="i"><use href="#i-music"/></svg>Только звук</button>
+              <span class="hint"><kbd>Ctrl</kbd>+<kbd>V</kbd> в любом месте окна</span>
+            </div>
+
+            <div class="auto-opts" id="auto-opts">
+              <div class="ao-title"><svg class="i"><use href="#i-zap"/></svg><span><b>«В историю»</b> — StoryBox сам сделает 9:16, разрежет длинное видео на части по 60 с, добавит подпись и выложит</span></div>
+              <div class="ao-grid">
+                <div class="field">
+                  <span class="lbl">Когда</span>
+                  <div class="seg" id="ap-when">
+                    <button data-v="now" class="on">Сейчас</button>
+                    <button data-v="best" title="Час, когда твои истории набирают больше всего просмотров">Лучшее время</button>
+                    <button data-v="custom">Своё</button>
+                  </div>
+                  <input type="datetime-local" id="ap-at" class="hidden">
+                  <small class="muted" id="ap-best-hint"></small>
+                </div>
+                <div class="field">
+                  <span class="lbl">Несколько ссылок</span>
+                  <select id="ap-spread">
+                    <option value="0">Выложить подряд</option>
+                    <option value="30">Каждые 30 минут</option>
+                    <option value="60">Каждый час</option>
+                    <option value="120">Каждые 2 часа</option>
+                    <option value="180">Каждые 3 часа</option>
+                    <option value="360">Каждые 6 часов</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <span class="lbl">Куда</span>
+                  <select class="peer-sel" id="ap-peer"><option value="me">Мой профиль</option></select>
+                </div>
+                <div class="field">
+                  <span class="lbl">Подпись</span>
+                  <select id="ap-caption">
+                    <option value="author">🎬 @автор</option>
+                    <option value="title">Название видео</option>
+                    <option value="custom">Мой шаблон</option>
+                    <option value="none">Без подписи</option>
+                  </select>
+                </div>
               </div>
-              <div class="presets">
-                <button id="qa-mp3" class="small">🎵 Звук в MP3</button>
-                <button id="qa-frame" class="small">📷 Кадр в JPG</button>
-                <a id="qa-save" class="btn small">💾 Сохранить</a>
-                <button id="qa-publish" class="small">📤 В историю</button>
-                <button id="qa-delete" class="small danger">🗑</button>
+              <div class="ao-toggles">
+                <label class="check"><input type="checkbox" id="ap-split" checked><span></span>Длинное видео — серией по 60 с</label>
+                <label class="check"><input type="checkbox" id="ap-mark"><span></span>Мой водяной знак</label>
+                <label class="check"><input type="checkbox" id="ap-pin"><span></span>Закрепить в профиле</label>
               </div>
             </div>
           </div>
 
-          <div class="ctl-grid">
-            <fieldset class="video-only">
-              <legend>Обрезка</legend>
-              <div class="row tight">
-                <label>Начало, с<input type="number" id="o-start" step="0.1" min="0" value="0"></label>
-                <label>Конец, с<input type="number" id="o-end" step="0.1" min="0"></label>
-              </div>
-              <div class="row tight">
-                <button class="small" id="set-start">Начало = сейчас</button>
-                <button class="small" id="set-end">Конец = сейчас</button>
-              </div>
-              <div class="muted small" id="trim-len"></div>
-            </fieldset>
-
-            <fieldset>
-              <legend>Кадр</legend>
-              <label>Формат
-                <select id="o-aspect">
-                  <option value="original">Как есть</option><option value="9:16">9:16 (сторис, TikTok)</option>
-                  <option value="1:1">1:1 (квадрат)</option><option value="4:5">4:5 (пост)</option><option value="16:9">16:9 (YouTube)</option>
-                </select></label>
-              <label>Если не влезает
-                <select id="o-fit"><option value="blur">Размытый фон</option><option value="crop">Обрезать края</option><option value="pad">Чёрные поля</option></select></label>
-              <label>Поворот
-                <select id="o-rotate"><option value="0">Нет</option><option value="90">90° вправо</option><option value="180">180°</option><option value="270">90° влево</option></select></label>
-              <label class="check"><input type="checkbox" id="o-hflip"> ↔ Зеркально</label>
-              <label class="check"><input type="checkbox" id="o-vflip"> ↕ Вверх ногами</label>
-            </fieldset>
-
-            <fieldset>
-              <legend>Цвет</legend>
-              <label><span class="lv">Яркость <b id="v-brightness">0</b></span><input type="range" id="o-brightness" min="-0.5" max="0.5" step="0.02" value="0"></label>
-              <label><span class="lv">Контраст <b id="v-contrast">1</b></span><input type="range" id="o-contrast" min="0.5" max="2" step="0.05" value="1"></label>
-              <label><span class="lv">Насыщенность <b id="v-saturation">1</b></span><input type="range" id="o-saturation" min="0" max="2" step="0.05" value="1"></label>
-            </fieldset>
-
-            <fieldset class="video-only">
-              <legend>Скорость и плавность</legend>
-              <label>Скорость
-                <select id="o-speed">
-                  <option value="0.25">0.25× (очень медленно)</option><option value="0.5">0.5×</option><option value="0.75">0.75×</option>
-                  <option value="1" selected>1× (обычная)</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option>
-                  <option value="2">2×</option><option value="3">3×</option><option value="4">4×</option>
-                </select></label>
-              <div class="row tight">
-                <label>Появление, с<input type="number" id="o-fade_in" min="0" max="10" step="0.5" value="0"></label>
-                <label>Затухание, с<input type="number" id="o-fade_out" min="0" max="10" step="0.5" value="0"></label>
-              </div>
-            </fieldset>
-
-            <fieldset class="image-only">
-              <legend>Видео из фото</legend>
-              <label>Длительность, с<input type="number" id="o-image_duration" min="1" max="60" step="1" value="5"></label>
-              <div class="muted small">Выбери «Видео MP4» в результате, можно добавить музыку.</div>
-            </fieldset>
-
-            <fieldset>
-              <legend>Звук</legend>
-              <label class="video-only"><span class="lv">Громкость <b id="v-volume">100%</b></span><input type="range" id="o-volume" min="0" max="2" step="0.05" value="1"></label>
-              <label class="check video-only"><input type="checkbox" id="o-mute"> Без звука</label>
-              <label>Музыка
-                <select id="o-music"><option value="">Нет</option></select></label>
-              <label class="btn small">Добавить музыку с компьютера<input type="file" id="music-upload" accept="audio/*" hidden></label>
-              <label><span class="lv">Громкость музыки <b id="v-music_volume">100%</b></span><input type="range" id="o-music_volume" min="0" max="2" step="0.05" value="1"></label>
-              <label class="check video-only"><input type="checkbox" id="o-keep_original"> Оставить и свой звук</label>
-            </fieldset>
-
-            <fieldset>
-              <legend>Текст поверх</legend>
-              <textarea id="o-text" rows="2" placeholder="Надпись (можно пусто)"></textarea>
-              <div class="row tight">
-                <select id="o-text_pos"><option value="top">Сверху</option><option value="center">По центру</option><option value="bottom" selected>Снизу</option></select>
-                <input type="color" id="o-text_color" value="#ffffff" title="Цвет текста">
-              </div>
-              <label><span class="lv">Размер <b id="v-text_size">64</b></span><input type="range" id="o-text_size" min="24" max="160" step="2" value="64"></label>
-              <label class="check"><input type="checkbox" id="o-text_bg"> Тёмная подложка</label>
-            </fieldset>
-
-            <fieldset>
-              <legend>Результат</legend>
-              <label>Сохранить как
-                <select id="o-format">
-                  <option value="mp4">Видео MP4</option><option value="gif">GIF</option>
-                  <option value="mp3">Только звук MP3</option><option value="jpg">Картинка JPG</option>
-                </select></label>
-              <label>Качество
-                <select id="o-quality"><option value="high">Высокое</option><option value="" selected>Хорошее</option><option value="medium">Среднее</option><option value="small">Маленький файл</option></select></label>
-              <label class="check"><input type="checkbox" id="o-story_ready"> Готово для сторис (720×1280, до 60 с)</label>
-            </fieldset>
+          <div class="sec-head">
+            <h2>Очередь</h2>
+            <button class="btn ghost sm" id="q-clear">Скрыть готовые</button>
           </div>
-          <div class="row">
-            <button class="primary big" id="ed-go">Сделать</button>
-          </div>
-          <div id="ed-progress"></div>
-          <div id="ed-result"></div>
+          <div id="queue" class="queue"></div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ОПУБЛИКОВАТЬ -->
-  <section id="tab-publish" class="page">
-    <h1>Опубликовать историю в Telegram</h1>
-    <div class="need-tg banner hidden">Сначала войди в Telegram на вкладке <a href="#" data-goto="settings">Настройки</a>.</div>
-    <div class="pub panel">
-      <div class="pub-preview"><div id="pub-media" class="empty small">Нет файла</div></div>
-      <div class="pub-form">
-        <label>Файл
-          <div class="row tight">
-            <select id="pub-file" class="grow"></select>
-            <label class="btn small" title="С компьютера">＋<input type="file" id="pub-upload" accept="video/*,image/*" hidden></label>
-          </div></label>
-        <label>Куда
-          <select id="pub-peer"><option value="me">Мой профиль</option></select></label>
-        <label>Подпись
-          <textarea id="pub-caption" rows="3" maxlength="2048" placeholder="Текст к истории (можно пусто)"></textarea></label>
-        <div class="row tight">
-          <label>Кто видит
-            <select id="pub-privacy"><option value="all">Все</option><option value="contacts">Контакты</option><option value="close">Близкие друзья</option></select></label>
-          <label>Срок
-            <select id="pub-period"><option value="6">6 часов ★</option><option value="12">12 часов ★</option><option value="24" selected>24 часа</option><option value="48">48 часов ★</option></select></label>
-        </div>
-        <div class="muted small">★ — нужен Telegram Premium.</div>
-        <label class="check"><input type="checkbox" id="pub-pinned"> Оставить в профиле после 24 часов</label>
-        <label class="check"><input type="checkbox" id="pub-noforwards"> Запретить пересылку и скриншоты</label>
-        <label class="check"><input type="checkbox" id="pub-prepare" checked> Подготовить автоматически (9:16, до 60 с)</label>
-        <label>Если кадр не 9:16
-          <select id="pub-fit"><option value="blur">Размытый фон</option><option value="crop">Обрезать края</option><option value="pad">Чёрные поля</option></select></label>
-        <button class="primary big" id="pub-go">Опубликовать</button>
-        <div id="pub-progress"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- МОИ ИСТОРИИ -->
-  <section id="tab-stories" class="page">
-    <h1>Мои истории</h1>
-    <div class="need-tg banner hidden">Сначала войди в Telegram на вкладке <a href="#" data-goto="settings">Настройки</a>.</div>
-    <div class="row">
-      <select id="st-peer"><option value="me">Мой профиль</option></select>
-      <button id="st-load" class="primary">Обновить</button>
-      <button id="st-all">Выбрать все</button>
-      <button id="st-dl">Скачать выбранные</button>
-      <button id="st-open">Папка</button>
-      <span class="muted" id="st-count"></span>
-    </div>
-    <div id="st-progress"></div>
-    <div id="st-grid" class="st-grid"><div class="empty">Нажми «Обновить», чтобы загрузить все истории (активные и из архива).</div></div>
-  </section>
-
-  <!-- АНАЛИТИКА -->
-  <section id="tab-analytics" class="page">
-    <h1>Аналитика историй</h1>
-    <div class="need-tg banner hidden">Сначала войди в Telegram на вкладке <a href="#" data-goto="settings">Настройки</a>.</div>
-    <div class="row">
-      <select id="an-peer"><option value="me">Мой профиль</option></select>
-      <button id="an-refresh" class="primary">Обновить данные</button>
-    </div>
-    <p class="muted small">Telegram показывает список зрителей, пока история активна и ещё 24 часа после (с Premium дольше).
-      StoryBox сохраняет зрителей у себя, поэтому со временем статистика копится полностью. Держи программу открытой — она сама обновляет данные.</p>
-    <div id="an-progress"></div>
-    <div id="an-body"><div class="empty">Нажми «Обновить данные».</div></div>
-  </section>
-
-  <!-- НАСТРОЙКИ -->
-  <section id="tab-settings" class="page">
-    <h1>Настройки</h1>
-    <div class="panel block">
-      <h2>Telegram</h2>
-      <div id="tg-me" class="hidden"></div>
-      <div id="tg-setup">
-        <ol class="steps">
-          <li>Открой <b>my.telegram.org</b> и войди по номеру телефона.</li>
-          <li>Нажми <b>API development tools</b>, создай приложение (название любое).</li>
-          <li>Скопируй сюда <b>api_id</b> и <b>api_hash</b>.</li>
-        </ol>
-        <div class="row tight">
-          <label>api_id<input id="s-api_id" inputmode="numeric" autocomplete="off"></label>
-          <label class="grow">api_hash<input id="s-api_hash" autocomplete="off"></label>
-          <button id="s-save-api" class="primary">Сохранить</button>
-        </div>
-        <div id="tg-login" class="hidden">
-          <div class="row tight">
-            <label class="grow">Телефон<input id="tg-phone" placeholder="+7 900 000 00 00"></label>
-            <button id="tg-send">Получить код</button>
-          </div>
-          <div class="row tight hidden" id="tg-code-row">
-            <label class="grow">Код из Telegram<input id="tg-code" inputmode="numeric" autocomplete="one-time-code"></label>
-            <button id="tg-signin" class="primary">Войти</button>
-          </div>
-          <div class="row tight hidden" id="tg-pass-row">
-            <label class="grow">Облачный пароль<input id="tg-pass" type="password"></label>
-            <button id="tg-pass-go" class="primary">Войти</button>
+        <div class="col side-col">
+          <div class="card"><div class="kpis" id="kpis"></div></div>
+          <div class="card" id="tg-card"></div>
+          <div class="card">
+            <div class="sec-head tight"><h3>Свежие файлы</h3><a href="#editor" class="muted sm">Все</a></div>
+            <div class="fresh" id="fresh"></div>
           </div>
         </div>
       </div>
-      <p class="muted small">Вход хранится только на этом компьютере (файл data/telegram.session). Никому его не отправляй — он даёт доступ к аккаунту.</p>
-    </div>
+    </section>
 
-    <div class="panel block">
-      <h2>Скачивание</h2>
-      <label>Браузер для cookies (нужен для Instagram и закрытых видео)
-        <select id="s-cookies_browser">
-          <option value="">Не использовать</option><option value="firefox">Firefox (лучше всего)</option>
-          <option value="chrome">Chrome</option><option value="edge">Edge</option><option value="opera">Opera</option>
-          <option value="brave">Brave</option><option value="chromium">Chromium</option><option value="vivaldi">Vivaldi</option>
-          <option value="safari">Safari</option>
-        </select></label>
-      <p class="muted small">Войди в Instagram в этом браузере, и StoryBox сможет качать оттуда. Chrome и Edge иногда не дают читать cookies — тогда используй Firefox.</p>
-      <label>Автосохранение зрителей, каждые N минут (0 — выключить)
-        <input type="number" id="s-auto_refresh_min" min="0" max="1440" step="5"></label>
-      <button id="s-save-other">Сохранить</button>
-    </div>
+    <!-- ============ МОНТАЖ ============ -->
+    <section class="page" id="p-editor">
+      <div class="editor">
+        <div class="card lib">
+          <div class="lib-top">
+            <div class="search"><svg class="i"><use href="#i-search"/></svg><input id="lib-q" placeholder="Поиск файла"></div>
+            <label class="icon-btn" title="Загрузить с компьютера"><svg class="i"><use href="#i-upload"/></svg><input type="file" id="lib-upload" multiple accept="video/*,image/*,audio/*" hidden></label>
+          </div>
+          <div class="pills" id="lib-filter">
+            <button data-v="" class="on">Все</button><button data-v="downloads">Скачано</button><button data-v="edits">Монтаж</button><button data-v="stories">Истории</button><button data-v="uploads">Мои</button>
+          </div>
+          <div class="lib-list" id="lib-list"></div>
+          <div class="lib-foot">
+            <button class="btn ghost sm wide" id="concat-toggle"><svg class="i"><use href="#i-layers"/></svg>Склеить несколько</button>
+            <div class="concat hidden" id="concat-box">
+              <div class="muted sm">Нажимай на файлы по порядку. Выбрано: <b id="concat-count">0</b></div>
+              <div class="row2">
+                <select id="concat-aspect"><option value="9:16">9:16 сторис</option><option value="1:1">1:1</option><option value="4:5">4:5</option><option value="16:9">16:9</option></select>
+                <select id="concat-fit"><option value="blur">Размытый фон</option><option value="crop">Обрезать</option><option value="pad">Чёрные поля</option></select>
+              </div>
+              <label class="check"><input type="checkbox" id="concat-story" checked><span></span>Сразу для сторис (до 60 с)</label>
+              <button class="btn primary wide" id="concat-go"><svg class="i"><use href="#i-layers"/></svg>Склеить</button>
+            </div>
+          </div>
+        </div>
 
-    <div class="panel block">
-      <h2>Папки с файлами</h2>
-      <div class="row tight">
-        <button data-folder="downloads">Скачанные</button>
-        <button data-folder="edits">После монтажа</button>
-        <button data-folder="stories">Истории</button>
-        <button data-folder="uploads">Мои файлы</button>
+        <div class="stage-wrap">
+          <div class="empty-state card" id="ed-empty">
+            <div class="es-ico"><svg class="i"><use href="#i-scissors"/></svg></div>
+            <h2>Выбери файл слева</h2>
+            <p>Или перетащи видео прямо в окно. Обрезка, 9:16, текст, музыка, цвет — всё здесь.</p>
+            <label class="btn primary"><svg class="i"><use href="#i-upload"/></svg>Загрузить с компьютера<input type="file" id="ed-upload" multiple accept="video/*,image/*,audio/*" hidden></label>
+          </div>
+
+          <div class="stage hidden" id="ed-stage">
+            <div class="stage-head">
+              <div class="sh-t"><b id="ed-name"></b><div class="meta" id="ed-meta"></div></div>
+              <div class="sh-a">
+                <a class="icon-btn" id="ed-save" title="Сохранить на компьютер"><svg class="i"><use href="#i-download"/></svg></a>
+                <button class="icon-btn danger" id="ed-delete" title="Удалить файл"><svg class="i"><use href="#i-trash"/></svg></button>
+              </div>
+            </div>
+            <div class="viewport" id="ed-viewport">
+              <div class="frame" id="ed-frame">
+                <img class="bg-blur hidden" id="ed-blur" alt="">
+                <div class="media-box" id="ed-media"></div>
+                <div class="txt-ov hidden" id="ed-text"></div>
+                <div class="mark-ov hidden" id="ed-mark"></div>
+              </div>
+              <div class="v-error hidden" id="ed-verr">
+                <svg class="i"><use href="#i-alert"/></svg>
+                <b>Браузер не может показать это видео</b>
+                <span>Скорее всего, оно в формате H.265. Сделаю обычный MP4 — он открывается везде.</span>
+                <button class="btn primary" id="ed-convert">Сделать обычный MP4</button>
+              </div>
+            </div>
+            <div class="transport video-only" id="ed-transport">
+              <button class="icon-btn play" id="ed-play" title="Пауза / играть (пробел)"><svg class="i"><use href="#i-play"/></svg></button>
+              <span class="tc" id="ed-tc">0:00 / 0:00</span>
+              <div class="timeline" id="ed-tl">
+                <div class="tl-sel" id="tl-sel"></div>
+                <div class="tl-head" id="tl-head"></div>
+                <div class="tl-h" id="tl-a" title="Начало"></div>
+                <div class="tl-h" id="tl-b" title="Конец"></div>
+              </div>
+              <button class="btn ghost sm" id="set-start" title="Клавиша I">Начало здесь</button>
+              <button class="btn ghost sm" id="set-end" title="Клавиша O">Конец здесь</button>
+            </div>
+            <div class="trim-info video-only" id="trim-len"></div>
+            <div id="ed-result"></div>
+          </div>
+        </div>
+
+        <div class="card tools hidden" id="ed-tools">
+          <div class="presets">
+            <button class="preset" id="pr-story"><svg class="i"><use href="#i-sparkles"/></svg>Для сторис</button>
+            <button class="preset" id="pr-square"><svg class="i"><use href="#i-frame"/></svg>Квадрат</button>
+            <button class="preset" id="pr-reset"><svg class="i"><use href="#i-refresh"/></svg>Сброс</button>
+          </div>
+          <div class="tabs" id="tool-tabs">
+            <button data-t="frame" class="on"><svg class="i"><use href="#i-frame"/></svg>Кадр</button>
+            <button data-t="color"><svg class="i"><use href="#i-sun"/></svg>Цвет</button>
+            <button data-t="sound"><svg class="i"><use href="#i-volume"/></svg>Звук</button>
+            <button data-t="text"><svg class="i"><use href="#i-type"/></svg>Текст</button>
+            <button data-t="export"><svg class="i"><use href="#i-download"/></svg>Итог</button>
+          </div>
+
+          <div class="panes">
+          <div class="tool-pane on" data-t="frame">
+            <div class="field"><span class="lbl">Формат кадра</span>
+              <div class="seg" data-op="aspect">
+                <button data-v="original" class="on">Как есть</button><button data-v="9:16">9:16</button><button data-v="1:1">1:1</button><button data-v="4:5">4:5</button><button data-v="16:9">16:9</button>
+              </div></div>
+            <div class="field"><span class="lbl">Если не влезает</span>
+              <div class="seg" data-op="fit">
+                <button data-v="blur" class="on">Размытый фон</button><button data-v="crop">Обрезать</button><button data-v="pad">Поля</button>
+              </div></div>
+            <div class="field"><span class="lbl">Поворот и отражение</span>
+              <div class="btn-row">
+                <button class="btn ghost sm" id="rot-l" title="Повернуть влево"><svg class="i mirror"><use href="#i-rotate"/></svg></button>
+                <button class="btn ghost sm" id="rot-r" title="Повернуть вправо"><svg class="i"><use href="#i-rotate"/></svg></button>
+                <button class="btn ghost sm tog" data-op="hflip" title="Отразить по горизонтали"><svg class="i"><use href="#i-flip"/></svg></button>
+                <button class="btn ghost sm tog" data-op="vflip" title="Отразить по вертикали"><svg class="i"><use href="#i-flipv"/></svg></button>
+                <span class="muted sm" id="rot-v"></span>
+              </div></div>
+            <div class="field video-only"><span class="lbl">Скорость</span>
+              <div class="seg" data-op="speed">
+                <button data-v="0.5">0.5×</button><button data-v="0.75">0.75×</button><button data-v="1" class="on">1×</button><button data-v="1.25">1.25×</button><button data-v="1.5">1.5×</button><button data-v="2">2×</button>
+              </div></div>
+            <div class="field image-only"><span class="lbl">Длина видео из фото <b id="v-image_duration">5 с</b></span>
+              <input type="range" data-op="image_duration" min="1" max="60" step="1" value="5"></div>
+          </div>
+
+          <div class="tool-pane" data-t="color">
+            <div class="looks" id="looks">
+              <button data-look="none" class="on"><i style="--f:none"></i>Обычный</button>
+              <button data-look="bright"><i style="--f:brightness(1.12) saturate(1.15)"></i>Ярче</button>
+              <button data-look="juicy"><i style="--f:brightness(1.04) contrast(1.1) saturate(1.4)"></i>Сочный</button>
+              <button data-look="cinema"><i style="--f:contrast(1.25) saturate(.8) brightness(.94)"></i>Кино</button>
+              <button data-look="soft"><i style="--f:contrast(.88) brightness(1.08) saturate(.9)"></i>Мягкий</button>
+              <button data-look="bw"><i style="--f:saturate(0) contrast(1.1)"></i>Ч/Б</button>
+            </div>
+            <div class="field"><span class="lbl">Яркость <b id="v-brightness">0</b></span><input type="range" data-op="brightness" min="-0.5" max="0.5" step="0.01" value="0"></div>
+            <div class="field"><span class="lbl">Контраст <b id="v-contrast">1</b></span><input type="range" data-op="contrast" min="0.5" max="2" step="0.01" value="1"></div>
+            <div class="field"><span class="lbl">Насыщенность <b id="v-saturation">1</b></span><input type="range" data-op="saturation" min="0" max="2.5" step="0.01" value="1"></div>
+            <div class="field video-only"><span class="lbl">Плавное появление и затухание</span>
+              <div class="row2">
+                <select data-op="fade_in"><option value="0">Без появления</option><option value="0.5">Появление 0.5 с</option><option value="1">Появление 1 с</option><option value="2">Появление 2 с</option></select>
+                <select data-op="fade_out"><option value="0">Без затухания</option><option value="0.5">Затухание 0.5 с</option><option value="1">Затухание 1 с</option><option value="2">Затухание 2 с</option></select>
+              </div></div>
+          </div>
+
+          <div class="tool-pane" data-t="sound">
+            <label class="check video-only"><input type="checkbox" data-op="mute"><span></span>Убрать звук видео</label>
+            <div class="field video-only"><span class="lbl">Громкость видео <b id="v-volume">100%</b></span><input type="range" data-op="volume" min="0" max="3" step="0.05" value="1"></div>
+            <div class="field"><span class="lbl">Музыка поверх</span>
+              <div class="row2 grow">
+                <select data-op="music" id="o-music"><option value="">Без музыки</option></select>
+                <label class="icon-btn" title="Загрузить музыку"><svg class="i"><use href="#i-upload"/></svg><input type="file" id="music-upload" accept="audio/*,video/*" hidden></label>
+              </div></div>
+            <div class="field music-on"><span class="lbl">Громкость музыки <b id="v-music_volume">100%</b></span><input type="range" data-op="music_volume" min="0" max="3" step="0.05" value="1"></div>
+            <label class="check music-on video-only"><input type="checkbox" data-op="keep_original"><span></span>Оставить и звук видео</label>
+          </div>
+
+          <div class="tool-pane" data-t="text">
+            <div class="field"><span class="lbl">Текст на видео</span><textarea data-op="text" rows="3" placeholder="Например: Смотри до конца 👀"></textarea></div>
+            <div class="field"><span class="lbl">Где</span>
+              <div class="seg" data-op="text_pos"><button data-v="top">Сверху</button><button data-v="center">По центру</button><button data-v="bottom" class="on">Снизу</button></div></div>
+            <div class="field"><span class="lbl">Размер <b id="v-text_size">64</b></span><input type="range" data-op="text_size" min="24" max="160" step="2" value="64"></div>
+            <div class="field"><span class="lbl">Цвет</span>
+              <div class="swatches" data-op="text_color">
+                <button data-v="#ffffff" class="on" style="--c:#ffffff" title="Белый"></button><button data-v="#ffd60a" style="--c:#ffd60a" title="Жёлтый"></button><button data-v="#ff375f" style="--c:#ff375f" title="Розовый"></button><button data-v="#30d158" style="--c:#30d158" title="Зелёный"></button><button data-v="#0a84ff" style="--c:#0a84ff" title="Синий"></button><button data-v="#000000" style="--c:#000000" title="Чёрный"></button>
+              </div></div>
+            <label class="check"><input type="checkbox" data-op="text_bg"><span></span>Подложка под текстом</label>
+          </div>
+
+          <div class="tool-pane" data-t="export">
+            <label class="check big"><input type="checkbox" data-op="story_ready"><span></span><div><b>Готово для сторис</b><small>720×1280, до 60 секунд — Telegram примет без проблем</small></div></label>
+            <div class="field"><span class="lbl">Сохранить как</span>
+              <div class="seg" data-op="format"><button data-v="mp4" class="on vid">MP4</button><button data-v="gif" class="vid">GIF</button><button data-v="mp3" class="vid">MP3</button><button data-v="jpg">Фото</button></div></div>
+            <div class="field vfmt"><span class="lbl">Качество</span>
+              <div class="seg" data-op="quality"><button data-v="high">Высокое</button><button data-v="" class="on">Обычное</button><button data-v="small">Лёгкий файл</button></div></div>
+            <label class="check" id="mark-line"><input type="checkbox" data-op="watermark_on"><span></span>Мой водяной знак <small class="muted" id="mark-hint"></small></label>
+          </div>
+          </div>
+
+          <div class="tools-foot">
+            <button class="btn magic wide lg" id="ed-go"><svg class="i"><use href="#i-check"/></svg>Сохранить результат</button>
+            <div class="quick">
+              <button class="btn ghost sm" id="qa-frame" title="Сохранить текущий кадр как фото"><svg class="i"><use href="#i-image"/></svg>Кадр</button>
+              <button class="btn ghost sm video-only" id="qa-mp3"><svg class="i"><use href="#i-music"/></svg>MP3</button>
+              <button class="btn ghost sm" id="qa-publish"><svg class="i"><use href="#i-send"/></svg>В историю</button>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="panel block">
-      <h2>Последние задачи</h2>
-      <div id="jobs-list" class="muted small">Пока пусто</div>
-    </div>
-  </section>
-</main>
+    <!-- ============ ПУБЛИКАЦИЯ ============ -->
+    <section class="page" id="p-publish">
+      <header class="ph"><div><h1>Публикация</h1><p>Выложи историю сейчас или поставь в расписание — StoryBox сам подготовит видео.</p></div></header>
+      <div class="pub">
+        <div class="phone-col">
+          <div class="phone" id="phone">
+            <div class="screen">
+              <img class="bg-blur hidden" id="ph-blur" alt="">
+              <div id="ph-media" class="ph-media"></div>
+              <div class="ph-top">
+                <div class="ph-bars" id="ph-bars"><i></i></div>
+                <div class="ph-who"><span class="ava sm" id="ph-ava">Я</span><b id="ph-name">Мой профиль</b><small id="ph-when">сейчас</small></div>
+              </div>
+              <div class="ph-cap" id="ph-cap"></div>
+            </div>
+          </div>
+          <div class="ph-info" id="ph-info"></div>
+        </div>
 
-<div id="modal" class="modal hidden"><div class="modal-box"><button class="modal-x" id="modal-x">✕</button><div id="modal-body"></div></div></div>
-<div id="toasts"></div>
+        <div class="card pub-form">
+          <div class="pf-sec">
+            <div class="sec-head tight"><h3><i class="num">1</i>Файл</h3><label class="btn ghost sm"><svg class="i"><use href="#i-upload"/></svg>С компьютера<input type="file" id="pub-upload" accept="video/*,image/*" hidden></label></div>
+            <div class="strip" id="pub-strip"></div>
+          </div>
+          <div class="pf-sec">
+            <div class="sec-head tight"><h3><i class="num">2</i>Подпись</h3><small class="muted" id="cap-count">0 / 200</small></div>
+            <textarea id="pub-caption" rows="2" placeholder="Текст под историей (можно оставить пустым)"></textarea>
+            <div class="grid3">
+              <div class="field"><span class="lbl">Куда</span><select class="peer-sel" id="pub-peer"><option value="me">Мой профиль</option></select></div>
+              <div class="field"><span class="lbl">Кто видит</span>
+                <select id="pub-privacy"><option value="all">Все</option><option value="contacts">Контакты</option><option value="close">Близкие друзья</option></select></div>
+              <div class="field"><span class="lbl">Сколько висит</span>
+                <select id="pub-period"><option value="6">6 часов ⭐</option><option value="12">12 часов ⭐</option><option value="24" selected>24 часа</option><option value="48">48 часов ⭐</option></select></div>
+            </div>
+            <div class="toggles">
+              <label class="check"><input type="checkbox" id="pub-prepare" checked><span></span>Подготовить автоматически (9:16)</label>
+              <label class="check"><input type="checkbox" id="pub-split" checked><span></span>Длинное — серией по 60 с</label>
+              <label class="check"><input type="checkbox" id="pub-mark"><span></span>Мой водяной знак</label>
+              <label class="check"><input type="checkbox" id="pub-pinned"><span></span>Закрепить в профиле</label>
+              <label class="check"><input type="checkbox" id="pub-noforwards"><span></span>Запретить пересылку</label>
+              <div class="field inline"><span class="lbl">Фон</span>
+                <select id="pub-fit"><option value="blur">Размытый</option><option value="crop">Обрезать</option><option value="pad">Чёрные поля</option></select></div>
+            </div>
+          </div>
+          <div class="pf-sec">
+            <h3><i class="num">3</i>Когда</h3>
+            <div class="seg big" id="pub-when">
+              <button data-v="now" class="on"><svg class="i"><use href="#i-send"/></svg>Сейчас</button>
+              <button data-v="best"><svg class="i"><use href="#i-star"/></svg>Лучшее время</button>
+              <button data-v="custom"><svg class="i"><use href="#i-clock"/></svg>Своё время</button>
+            </div>
+            <input type="datetime-local" id="pub-at" class="hidden">
+            <small class="muted" id="pub-best-hint"></small>
+          </div>
+          <button class="btn magic lg wide" id="pub-go"><svg class="i"><use href="#i-send"/></svg><span id="pub-go-t">Опубликовать</span></button>
+          <div id="pub-status"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ПЛАНИРОВЩИК ============ -->
+    <section class="page" id="p-planner">
+      <header class="ph">
+        <div><h1>Планировщик</h1><p>Истории выйдут сами в нужное время.</p></div>
+        <div class="ph-a"><button class="btn ghost sm" id="pl-clear">Убрать завершённые</button></div>
+      </header>
+      <div class="note"><svg class="i"><use href="#i-bell"/></svg><span>Истории публикуются, пока StoryBox открыт (окно можно свернуть). Если компьютер был выключен — выйдут сразу после запуска, а если опоздали больше чем на 12 часов, будут помечены «Пропущено».</span></div>
+      <div class="kpis row" id="pl-kpis"></div>
+      <div id="pl-list" class="pl-list"></div>
+    </section>
+
+    <!-- ============ МОИ ИСТОРИИ ============ -->
+    <section class="page" id="p-stories">
+      <header class="ph">
+        <div><h1>Мои истории</h1><p>Все истории: активные, в профиле и из архива. Скачивай любые.</p></div>
+        <div class="ph-a">
+          <select class="peer-sel" id="st-peer"><option value="me">Мой профиль</option></select>
+          <button class="btn primary" id="st-load"><svg class="i"><use href="#i-refresh"/></svg>Загрузить</button>
+        </div>
+      </header>
+      <div class="toolbar hidden" id="st-bar">
+        <div class="pills" id="st-filter">
+          <button data-v="" class="on">Все <i id="stc-all"></i></button><button data-v="active">Активные <i id="stc-active"></i></button><button data-v="pinned">В профиле <i id="stc-pinned"></i></button><button data-v="archive">Архив <i id="stc-archive"></i></button>
+        </div>
+        <div class="tb-a">
+          <button class="btn ghost sm" id="st-all">Выбрать все</button>
+          <button class="btn primary sm" id="st-dl"><svg class="i"><use href="#i-download"/></svg>Скачать <span id="st-sel"></span></button>
+          <button class="icon-btn" data-folder="stories" title="Открыть папку"><svg class="i"><use href="#i-folder"/></svg></button>
+        </div>
+      </div>
+      <div class="st-grid" id="st-grid"></div>
+    </section>
+
+    <!-- ============ АНАЛИТИКА ============ -->
+    <section class="page" id="p-analytics">
+      <header class="ph">
+        <div><h1>Аналитика</h1><p>Просмотры, реакции и кто смотрит твои истории чаще всех.</p></div>
+        <div class="ph-a">
+          <select class="peer-sel" id="an-peer"><option value="me">Мой профиль</option></select>
+          <button class="btn primary" id="an-refresh"><svg class="i"><use href="#i-refresh"/></svg>Обновить данные</button>
+        </div>
+      </header>
+      <div id="an-body"></div>
+    </section>
+
+    <!-- ============ НАСТРОЙКИ ============ -->
+    <section class="page" id="p-settings">
+      <header class="ph"><div><h1>Настройки</h1><p>Всё хранится только на твоём компьютере.</p></div></header>
+      <div class="set-grid">
+        <div class="card set" id="set-tg">
+          <h2><svg class="i"><use href="#i-send"/></svg>Telegram</h2>
+          <div id="tg-me" class="hidden"></div>
+          <div id="tg-setup">
+            <ol class="steps">
+              <li><b>Получи ключи</b> — бесплатно: зайди на <a href="https://my.telegram.org/apps" target="_blank" rel="noopener">my.telegram.org</a> → «API development tools», создай приложение (название любое).</li>
+              <li><b>Вставь api_id и api_hash</b> сюда и нажми «Сохранить ключи».</li>
+              <li><b>Войди по номеру телефона</b> — код придёт в Telegram.</li>
+            </ol>
+            <div class="row2">
+              <div class="field"><span class="lbl">api_id</span><input id="s-api_id" inputmode="numeric" placeholder="1234567"></div>
+              <div class="field"><span class="lbl">api_hash</span><input id="s-api_hash" placeholder="0123456789abcdef…"></div>
+            </div>
+            <button class="btn" id="s-save-api">Сохранить ключи</button>
+          </div>
+          <div id="tg-login" class="hidden login">
+            <div class="field"><span class="lbl">Номер телефона</span>
+              <div class="row2 grow"><input id="tg-phone" placeholder="+7 900 000-00-00" inputmode="tel"><button class="btn primary" id="tg-send">Получить код</button></div></div>
+            <div class="field hidden" id="tg-code-row"><span class="lbl">Код из Telegram</span>
+              <div class="row2 grow"><input id="tg-code" inputmode="numeric" placeholder="12345"><button class="btn primary" id="tg-signin">Войти</button></div></div>
+            <div class="field hidden" id="tg-pass-row"><span class="lbl">Облачный пароль (двухэтапная защита)</span>
+              <div class="row2 grow"><input id="tg-pass" type="password"><button class="btn primary" id="tg-pass-go">Войти</button></div></div>
+          </div>
+        </div>
+
+        <div class="card set">
+          <h2><svg class="i"><use href="#i-zap"/></svg>Автопилот и подписи</h2>
+          <div class="field"><span class="lbl">Мой водяной знак (например, @мойканал)</span><input id="s-watermark" maxlength="40" placeholder="@username"></div>
+          <div class="field"><span class="lbl">Мой шаблон подписи</span><input id="s-caption_custom" maxlength="300" placeholder="Видео от {author} · подписывайся!"><small class="muted">{author} — автор видео, {title} — название</small></div>
+          <div class="row2">
+            <div class="field"><span class="lbl">Подпись по умолчанию</span>
+              <select id="s-caption_mode"><option value="author">🎬 @автор</option><option value="title">Название видео</option><option value="custom">Мой шаблон</option><option value="none">Без подписи</option></select></div>
+            <div class="field"><span class="lbl">Интервал по умолчанию</span>
+              <select id="s-spread_min"><option value="0">Подряд</option><option value="30">30 минут</option><option value="60">1 час</option><option value="120">2 часа</option><option value="180">3 часа</option><option value="360">6 часов</option></select></div>
+          </div>
+          <button class="btn" id="s-save-auto">Сохранить</button>
+        </div>
+
+        <div class="card set">
+          <h2><svg class="i"><use href="#i-download"/></svg>Скачивание</h2>
+          <div class="field"><span class="lbl">Браузер, где ты вошёл в Instagram (для закрытых видео)</span>
+            <select id="s-cookies_browser">
+              <option value="">Не использовать</option><option value="firefox">Firefox (лучше всего)</option><option value="chrome">Chrome</option><option value="edge">Edge</option><option value="opera">Opera</option><option value="brave">Brave</option><option value="chromium">Chromium</option><option value="vivaldi">Vivaldi</option><option value="safari">Safari</option>
+            </select>
+            <small class="muted">Chrome и Edge иногда не дают читать cookies — тогда лучше Firefox.</small></div>
+          <div class="field"><span class="lbl">Сохранять зрителей историй каждые N минут (0 — выключить)</span><input type="number" id="s-auto_refresh_min" min="0" max="1440" step="5"></div>
+          <button class="btn" id="s-save-other">Сохранить</button>
+        </div>
+
+        <div class="card set">
+          <h2><svg class="i"><use href="#i-sparkles"/></svg>Удобства</h2>
+          <label class="check big"><input type="checkbox" id="pref-catch2"><span></span><div><b>Ловить ссылки из буфера</b><small>Скопировал ссылку в TikTok — вернулся в StoryBox, и он сам предложит её скачать</small></div></label>
+          <label class="check big"><input type="checkbox" id="pref-notify"><span></span><div><b>Уведомления</b><small>Сообщить, когда скачивание или публикация закончится, даже если окно свёрнуто</small></div></label>
+          <div class="kbd-help">
+            <div><kbd>Ctrl</kbd>+<kbd>V</kbd> вставить ссылку или файл</div>
+            <div><kbd>1</kbd>…<kbd>7</kbd> разделы (вне полей ввода)</div>
+            <div><kbd>Пробел</kbd> пауза в монтаже · <kbd>I</kbd>/<kbd>O</kbd> начало и конец</div>
+          </div>
+        </div>
+
+        <div class="card set">
+          <h2><svg class="i"><use href="#i-folder"/></svg>Папки с файлами</h2>
+          <div class="folders">
+            <button class="btn ghost" data-folder="downloads"><svg class="i"><use href="#i-download"/></svg>Скачанное</button>
+            <button class="btn ghost" data-folder="edits"><svg class="i"><use href="#i-scissors"/></svg>Монтаж</button>
+            <button class="btn ghost" data-folder="stories"><svg class="i"><use href="#i-stories"/></svg>Истории</button>
+            <button class="btn ghost" data-folder="uploads"><svg class="i"><use href="#i-upload"/></svg>Загруженные</button>
+          </div>
+          <small class="muted" id="s-path"></small>
+        </div>
+
+        <div class="card set">
+          <h2><svg class="i"><use href="#i-clock"/></svg>Последние задачи</h2>
+          <div id="jobs-list" class="jobs-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="toasts" class="toasts"></div>
+<div id="catch" class="catch hidden"></div>
+<div id="drop" class="drop hidden"><div><svg class="i"><use href="#i-upload"/></svg><b>Отпусти файлы</b><span>Они появятся в Монтаже</span></div></div>
+<div id="modal" class="modal hidden"><div class="modal-box"><button class="icon-btn modal-x" id="modal-x"><svg class="i"><use href="#i-x"/></svg></button><div id="modal-body"></div></div></div>
 <div id="tip" class="tip hidden"></div>
-<script src="/static/app.js"></script>
+<script src="/static/app.js?v=4"></script>
 </body>
 </html>

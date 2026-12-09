@@ -45,6 +45,10 @@ DEFAULTS = {
     "api_hash": "",
     "cookies_browser": "",   # firefox / chrome / edge ... для Instagram
     "auto_refresh_min": 30,  # как часто сохранять зрителей активных историй
+    "watermark": "",         # мой знак на видео, например @mychannel
+    "caption_mode": "author",  # подпись в автопилоте: none / author / title / custom
+    "caption_custom": "",
+    "spread_min": 60,        # автопилот: интервал между историями при планировании
 }
 
 _lock = threading.Lock()

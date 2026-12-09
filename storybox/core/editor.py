@@ -52,13 +52,15 @@ def probe(path):
     out = subprocess.run([FFMPEG, "-hide_banner", "-i", str(path)], capture_output=True,
                          text=True, encoding="utf-8", errors="replace", creationflags=_NO_WINDOW).stderr
     info = {"kind": kind_of(path), "duration": 0.0, "width": 0, "height": 0,
-            "has_audio": " Audio:" in out, "has_video": False}
+            "has_audio": " Audio:" in out, "has_video": False, "vcodec": ""}
     m = re.search(r"Duration: (\d+):(\d+):(\d+(?:\.\d+)?)", out)
     if m:
         info["duration"] = int(m[1]) * 3600 + int(m[2]) * 60 + float(m[3])
     for line in out.splitlines():
         if " Video:" in line and "attached pic" not in line:
-            m = re.search(r"[ ,](\d{2,5})x(\d{2,5})", line.split("Video:", 1)[1])
+            vpart = line.split("Video:", 1)[1]
+            info["vcodec"] = vpart.split()[0].strip(",") if vpart.split() else ""
+            m = re.search(r"[ ,](\d{2,5})x(\d{2,5})", vpart)
             if m:
                 info["width"], info["height"] = int(m[1]), int(m[2])
                 info["has_video"] = True
@@ -286,7 +288,7 @@ def render(progress, src_rel, ops):
     n_in = 1
 
     graph = []
-    tmp_png = None
+    tmp_pngs = []
     want_video = fmt != "mp3"
 
     if want_video:
@@ -312,13 +314,17 @@ def render(progress, src_rel, ops):
 
         text = (ops.get("text") or "").strip()
         if text:
-            tmp_png = _text_png(text, W, H, ops.get("text_pos", "bottom"),
-                                _num(ops, "text_size", 64, 10, 300), ops.get("text_color") or "#ffffff",
-                                bool(ops.get("text_bg")))
-            args += ["-i", str(tmp_png)]
-            graph.append(f"[{last}][{n_in}:v]overlay=0:0[v2]")
+            tmp_pngs.append(_text_png(text, W, H, ops.get("text_pos", "bottom"),
+                                      _num(ops, "text_size", 64, 10, 300), ops.get("text_color") or "#ffffff",
+                                      bool(ops.get("text_bg"))))
+        mark = (ops.get("watermark") or "").strip()
+        if mark:
+            tmp_pngs.append(_watermark_png(mark, W, H))
+        for png in tmp_pngs:
+            args += ["-i", str(png)]
+            graph.append(f"[{last}][{n_in}:v]overlay=0:0[ov{n_in}]")
+            last = f"ov{n_in}"
             n_in += 1
-            last = "v2"
 
         tail = []
         fi = _num(ops, "fade_in", 0, 0, 10)
@@ -397,9 +403,9 @@ def render(progress, src_rel, ops):
         out.unlink(missing_ok=True)
         raise
     finally:
-        if tmp_png:
+        for png in tmp_pngs:
             try:
-                tmp_png.unlink(missing_ok=True)
+                png.unlink(missing_ok=True)
             except OSError:
                 pass  # временный файл, не страшно
     return {"path": config.rel_path(out), "name": out.name}
@@ -448,6 +454,44 @@ def concat(progress, files, aspect="9:16", fit="blur", story_ready=False):
         out.unlink(missing_ok=True)
         raise
     return {"path": config.rel_path(out), "name": out.name}
+
+
+def _watermark_png(text, w, h):
+    """Небольшая полупрозрачная подпись (например @канал) в правом нижнем углу."""
+    from PIL import Image, ImageDraw
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    font = _font(max(12, int(w * 0.034)))
+    tw = d.textlength(text, font=font)
+    x, y = w - tw - w * 0.045, h - font.size * 1.6 - h * 0.035
+    d.text((x, y), text, font=font, fill=(255, 255, 255, 200),
+           stroke_width=max(1, font.size // 12), stroke_fill=(0, 0, 0, 140))
+    fd, name = tempfile.mkstemp(suffix=".png", dir=config.DATA)
+    os.close(fd)
+    img.save(name)
+    return Path(name)
+
+
+def to_h264(progress, path):
+    """Если видео не H.264 (например H.265 из TikTok), перекодировать в обычный MP4.
+    Такой файл покажет любой браузер, плеер и Telegram. Возвращает путь к файлу."""
+    path = Path(path)
+    info = probe(path)
+    if info["kind"] != "video" or (info["vcodec"] == "h264" and path.suffix.lower() == ".mp4"):
+        return path
+    tmp = path.with_name(path.stem + "_conv.mp4")
+    try:
+        _run(["-i", str(path), "-map", "0:v:0", "-map", "0:a:0?", "-c:v", "libx264", "-preset", "veryfast",
+              "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart",
+              str(tmp)], info["duration"], progress, "Делаю обычный MP4…")
+    except Exception:
+        tmp.unlink(missing_ok=True)
+        raise
+    final = path.with_suffix(".mp4")
+    os.replace(tmp, final)
+    if final != path:
+        path.unlink(missing_ok=True)
+    return final
 
 
 def extract_audio(progress, src_rel):
