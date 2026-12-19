@@ -62,6 +62,8 @@ func _ready() -> void:
 	await _wait(3.0)
 	Game.day_time = 0.42
 	await _wait(5.0)
+	city.hud.close_modal()
+	await _wait(0.3)
 	await _shot("g1_city")
 	city.hud.dialog.visible = false
 	city.hud.dialog._lines.clear()

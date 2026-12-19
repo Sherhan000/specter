@@ -34,7 +34,7 @@ func _ready() -> void:
 			img.decompress()
 		img.clear_mipmaps()
 		img.convert(Image.FORMAT_RGBA8)
-		img.resize(256, 256)
+		img.resize(512, 512)
 		img.generate_mipmaps()
 		layers.append(img)
 	var arr := Texture2DArray.new()
