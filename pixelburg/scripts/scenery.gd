@@ -7,6 +7,11 @@ extends Node
 const CHUNK := 8
 const CLUMPS := 20
 const SINGLES := 16    ## wild single trees tree_0 .. tree_15 (8.. are the kinds of roadmap 13)
+## small details under_0..15: 0-3 bushes, 4-7 flower patches, 8-9 tall grass, 10-11 rocks,
+## 12 stump, 13 log, 14 mushrooms, 15 reeds (tools/art/nature_gemini.py)
+const FOREST_UNDER := [0, 1, 2, 10, 11, 12, 13, 14]
+const MEADOW_UNDER := [4, 5, 6, 7, 8, 9, 4, 5, 6, 7, 8, 9, 3, 2]
+const REEDS := 15
 
 var city: Node
 var land_trees := {}        ## tile -> Sprite2D
@@ -122,6 +127,7 @@ func _tree_sprite(name: String, pos: Vector2, parent: Node) -> Sprite2D:
 	s.centered = false
 	s.position = pos
 	s.offset = Vector2(m.o[0], m.o[1]) + Vector2(0, Iso.HY)
+	s.scale = Vector2.ONE * float(m.get("s", 1.0))
 	s.material = Assets.sway_mat
 	parent.add_child(s)
 	return s
@@ -204,6 +210,9 @@ func _decorate(c: Vector2i, parent: Node2D) -> void:
 		if Game.highway.has(c + d) or village_roads.has(c + d):
 			verge = true
 	var pos := Iso.center(c) + Iso.grid_vec(Vector2((h % 17) / 17.0 - 0.5, (h % 13) / 13.0 - 0.5) * 0.12)
+	if w.b > 0.2 and w.b < 0.4 and h % 4 == 0:
+		_tree_sprite("under_%d" % REEDS, pos, parent)
+		return
 	if w.b > 0.25:
 		return
 	if w.r > 0.55 and not verge:
@@ -216,7 +225,7 @@ func _decorate(c: Vector2i, parent: Node2D) -> void:
 		if h % 2 == 0:
 			_tree_sprite("tree_%d" % (h % SINGLES), pos, parent)
 		elif h % 5 == 1:
-			_tree_sprite("under_%d" % (h % 4), pos, parent)
+			_tree_sprite("under_%d" % FOREST_UNDER[(h / 5) % FOREST_UNDER.size()], pos, parent)
 	elif w.g > 0.5:
 		if h % 41 == 0:
 			_tree_sprite("tree_%d" % (h % SINGLES), pos, parent)
@@ -228,6 +237,12 @@ func _decorate(c: Vector2i, parent: Node2D) -> void:
 			_tree_sprite("tree_%d" % (h % SINGLES), pos, parent)
 		elif h % 29 == 0:
 			_tree_sprite("under_%d" % (h % 4), pos, parent)
+		elif h % 3 == 0:
+			# wildflowers and tall grass scattered over the meadows, one or two per tile
+			for k in 1 + int(h % 6 == 0):
+				var hk := _hash(c, 7 + k)
+				var p := Iso.center(c) + Iso.grid_vec(Vector2((hk % 23) / 23.0 - 0.5, (hk % 19) / 19.0 - 0.5) * 0.8)
+				_tree_sprite("under_%d" % MEADOW_UNDER[(hk / 3) % MEADOW_UNDER.size()], p, parent)
 
 
 func _village_house(v: Dictionary, parent: Node2D) -> void:

@@ -1,6 +1,6 @@
 """Cuts a hand-made UI sheet (a grid of parts on a magenta #FF00FF background) into single PNGs.
 
-    python3 tools/art/cut_kit.py SHEET COLSxROWS OUT_DIR name1,name2,...  [size=256] [square]
+    python3 tools/art/cut_kit.py SHEET COLSxROWS OUT_DIR name1,name2,...  [size=256 | size=0 keeps the size] [square]
 
 Names go left to right, top to bottom; "-" skips a cell. Each part is keyed out and trimmed to its own
 shape (not squared, so panels keep their proportions) and scaled so the longer side is `size` px.
@@ -43,8 +43,9 @@ def cut(sheet, cols, rows, out_dir, names, size=256, square=False):
             sq = Image.new("RGBA", (side, side), (0, 0, 0, 0))
             sq.paste(im, ((side - im.width) // 2, (side - im.height) // 2))
             im = sq
-        k = size / max(im.size)
-        im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
+        k = size / max(im.size) if size > 0 else 1.0
+        if k != 1.0:
+            im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
         im.save(os.path.join(out_dir, name + ".png"))
         print(name, im.size)
 
