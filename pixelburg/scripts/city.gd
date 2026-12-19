@@ -1199,9 +1199,8 @@ func _set_ghost_tile(t: Vector2i) -> void:
 		place_rot = Game.facing_for(t.x, t.y, n, place_rot)
 	var name := Assets.building_sprite(place_id, 1 if mode == Mode.PLACE else Game.buildings[move_uid].lvl, place_rot)
 	var m := Assets.meta(name)
-	ghost.texture = Assets.tex("buildings/" + name)
 	ghost.position = Iso.vertex(t.x + n * 0.5, t.y + n * 0.5)
-	ghost.offset = Vector2(m.o[0], m.o[1]) + Vector2(0, n * Iso.HY)
+	Assets.place_body(ghost, name, Vector2(0, n * Iso.HY))
 	var why := Game.place_problem(place_id, t.x, t.y, move_uid)
 	var ok := why == ""
 	ghost.modulate = Color(1, 1, 1, 0.8) if ok else Color(1, 0.72, 0.72, 0.7)

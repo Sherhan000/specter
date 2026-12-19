@@ -1034,7 +1034,7 @@ func _card(id: String) -> Button:
 	v.add_theme_constant_override("separation", 2)
 	card.add_child(v)
 	var pic := TextureRect.new()
-	pic.texture = Assets.tex("buildings/" + Assets.building_sprite(id, 1)) if id != "lamp" else Assets.tex("units/lamp_classic")
+	pic.texture = Assets.tex(Assets.btex(Assets.building_sprite(id, 1))) if id != "lamp" else Assets.tex("units/lamp_classic")
 	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	pic.custom_minimum_size = Vector2(92, 56)
