@@ -49,14 +49,14 @@ def cells(sheet, cols, rows):
             yield r, c, despill(Image.fromarray(np.clip(part, 0, 255).astype(np.uint8), "RGBA"))
 
 
-def shadow(im, anchor, flip):
+def shadow(im, anchor, flip, kt):
     """Ground shadow: the silhouette thrown up-right and flattened. Returns (image, offset to anchor)."""
     if flip:
         im = im.transpose(Image.FLIP_LEFT_RIGHT)
         anchor = (im.width - anchor[0], anchor[1])
     a = np.asarray(im)[..., 3].astype(float) / 255.0
     ys, xs = np.nonzero(a > 0.3)
-    hgt = np.maximum(0.0, anchor[1] - ys - 0.25 * HY * K)   # height above the ground (roughly)
+    hgt = np.maximum(0.0, anchor[1] - ys - 0.25 * HY * kt)   # height above the ground (roughly)
     sx = xs + hgt * 0.55
     sy = ys + hgt * 0.62
     pad = int(a.shape[0] * 0.6)
@@ -89,8 +89,18 @@ def windows(im):
     if n:
         sizes = ndimage.sum(glass, lab, range(1, n + 1))
         # windows are small blobs; big blue areas are roofs or pools
-        big = [k + 1 for k, s in enumerate(sizes) if s > glass.size * 0.01 or s < 6]
-        glass &= ~np.isin(lab, big)
+        drop = [k + 1 for k, s in enumerate(sizes) if s > glass.size * 0.01 or s < 6]
+        # a window has a light frame around the glass; blue siding or a blue roof does not
+        light = (mn > 175) & (sat < 0.18)
+        objs = ndimage.find_objects(lab)
+        for k, sl in enumerate(objs):
+            if k + 1 in drop or sl is None:
+                continue
+            blob = lab[sl] == k + 1
+            ring = ndimage.binary_dilation(blob, iterations=2) & ~blob
+            if ring.sum() == 0 or light[sl][ring].mean() < 0.35:
+                drop.append(k + 1)
+        glass &= ~np.isin(lab, drop)
     out = np.zeros(a.shape, np.uint8)
     out[..., 0], out[..., 1], out[..., 2] = 255, 206, 120
     out[..., 3] = (ndimage.gaussian_filter(glass.astype(float), 0.8) * 235).clip(0, 255).astype(np.uint8)
@@ -112,25 +122,28 @@ def main(sheet, grid, ids, levels=3, fill=0.92):
             continue
         bid, lvl = ids[r], c + 1
         size = sizes[bid]
-        k = fill * size * TILE_W * K / im.width
+        # texture pixels per world pixel: up to K, but never blown up from a small picture
+        world_w = fill * size * TILE_W
+        kt = min(K, max(1.0, im.width / world_w))
+        k = world_w * kt / im.width
         im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
         # anchor = the front corner of the footprint: middle of the picture, a little below its lowest point
-        anchor = (im.width / 2.0, im.height - 1 + 0.05 * size * HY * K)
+        anchor = (im.width / 2.0, im.height - 1 + 0.05 * size * HY * kt)
         base = "g_%s_%d" % (bid, lvl)
         im.save(os.path.join(OUT, base + ".png"))
         glow, nwin = windows(im)
         if nwin:
             glow.save(os.path.join(OUT, base + "_glow.png"))
-        sh_img, sh_o = shadow(im, anchor, False)
+        sh_img, sh_o = shadow(im, anchor, False, kt)
         sh_img.save(os.path.join(OUT, base + "_sh.png"))
-        shf_img, shf_o = shadow(im, anchor, True)
+        shf_img, shf_o = shadow(im, anchor, True, kt)
         shf_img.save(os.path.join(OUT, base + "_shf.png"))
         o = [-anchor[0], -anchor[1]]
         for rot in range(4):
             name = "%s_%d_%d" % (bid, lvl, rot)
             old = meta.get(name, {})
             flip = rot in (1, 3)
-            m = {"size": size, "tex": base, "flip": flip, "s": 1.0 / K, "o": [round(o[0], 1), round(o[1], 1)],
+            m = {"size": size, "tex": base, "flip": flip, "s": 1.0 / kt, "o": [round(o[0], 1), round(o[1], 1)],
                  "w": [im.width, im.height], "height": old.get("height", 0), "points": {}}
             for key in ("door_g", "entry_g"):
                 if key in old:
@@ -142,7 +155,7 @@ def main(sheet, grid, ids, levels=3, fill=0.92):
             # the shadow file is already drawn for its side: never mirrored, offset kept as it is
             m["sh2"] = {"tex": base + ("_shf" if flip else "_sh"), "o": [so[0], so[1]], "w": [st.width, st.height], "flip": False}
             meta[name] = m
-        print(bid, lvl, im.size, "windows", nwin)
+        print(bid, lvl, im.size, "x%.2f" % kt, "windows", nwin)
     # the old pictures of these buildings go away
     removed = 0
     for bid in ids:
