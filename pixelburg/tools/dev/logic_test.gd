@@ -274,6 +274,16 @@ func _ready() -> void:
 	for hid in ["house_american", "house_tajik", "house_asian", "dacha", "sky_villa"]:
 		check(Data.ORDER.has(hid) and Data.B[hid].cat == "home", "new home type " + hid)
 	check(Data.NEWS.size() > 0 and Data.NEWS_VERSION != "", "what's new list for this update")
+	var kit_ok := true
+	for k in ["panel", "card", "slot", "time", "shield", "tray", "badge", "bar_bg", "bar_fill", "toast"]:
+		kit_ok = kit_ok and Assets.tex("ui/kit/" + k) != null
+	for bc in ["navy", "green", "orange", "red", "blue", "purple", "grey", "gold"]:
+		kit_ok = kit_ok and Assets.tex("ui/round_" + bc) != null and Assets.tex("ui/round_%s_p" % bc) != null
+	check(kit_ok, "drawn UI kit: panels and buttons")
+	var ranks_ok := true
+	for r in Data.RANKS.size():
+		ranks_ok = ranks_ok and Assets.tex("ui/ranks/rank_%d" % r) != null
+	check(ranks_ok, "an emblem for every mayor rank")
 	Game.settings["news"] = ""
 	city.hud.panels.whats_new()
 	check(Game.settings.news == Data.NEWS_VERSION and city.hud.modal.visible, "what's new window shows once")

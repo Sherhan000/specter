@@ -56,6 +56,11 @@ func _ready() -> void:
 	Game.day = 1
 	Game.day_time = 0.4
 	city.holiday_view.refresh()
+	await _wait(0.6)
+	await _shot("u0_hud")
+	if OS.get_environment("UI_HUD_ONLY") != "":
+		get_tree().quit()
+		return
 	hud.toggle_build_menu()
 	await _wait(0.6)
 	await _shot("u1_build")

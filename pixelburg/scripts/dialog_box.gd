@@ -40,7 +40,7 @@ func _ready() -> void:
 	_box = PanelContainer.new()
 	_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_box)
-	var sb: StyleBoxFlat = hud._sb("panel", 0, 12)
+	var sb: StyleBox = hud._sb("panel", 0, 12)
 	sb.content_margin_top = 16
 	_box.add_theme_stylebox_override("panel", sb)
 	var v := VBoxContainer.new()
@@ -103,7 +103,7 @@ func _show_line() -> void:
 	_plate.get_theme_stylebox("panel").bg_color = CHAR_COLORS.get(line.who, Color("2f74d6"))
 	_think.text = Loc.t("thinking") if expr == "think" else ""
 	_think.visible = expr == "think"
-	_text.add_theme_color_override("font_color", Color("4a5060") if expr == "think" else Color("2b2f3a"))
+	_text.add_theme_color_override("font_color", Color("aab4c8") if expr == "think" else Color("eef1f6"))
 	_full = Events.fmt(line.text)
 	_shown = 0.0
 	_text.text = ""

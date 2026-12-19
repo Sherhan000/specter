@@ -18,7 +18,13 @@ var root: Control
 var safe: Control
 var level_label: Label
 var rank_label: Label
-var xp_bar: ColorRect
+var xp_bar: Control
+var rank_icon: TextureRect
+var side_col: VFlowContainer
+var top_bar: HBoxContainer
+var top_right: VBoxContainer
+var time_box: PanelContainer
+const XP_W := 54.0
 var pill_labels := {}
 var pills := {}
 var happy_icon: TextureRect
@@ -27,7 +33,7 @@ var clock_label: Label
 var weather_icon: TextureRect
 var main_buttons: Control
 var badges := {}
-var side_buttons: VFlowContainer
+var side_buttons: Control
 var mode_bar: PanelContainer
 var mode_title: Label
 var mode_sub: Label
@@ -204,7 +210,7 @@ func step_ui_scale(dir: int) -> void:
 
 
 # ====================================================================== theme + widgets
-const INK := Color("2b2f3a")          ## body text on light panels
+const INK := Color("eef1f6")          ## body text on the dark navy panels
 const PAPER := Color("fbf8f2")
 const LINE := Color("ddd5c6")
 const BTN := {"blue": ["3d86e8", "2a66c0"], "green": ["2fae62", "1f8a4c"], "red": ["e2544a", "b83a32"],
@@ -265,65 +271,37 @@ func _build_theme() -> void:
 	ui_theme.set_stylebox("scroll", "VScrollBar", track)
 
 
-## Rounded panel styles: "panel" (light window), "panel_dark", "pill" (dark chip on the map),
-## "card" and "card_sel" (light tiles inside windows).
-func _sb(kind: String, _margin: int, content: int) -> StyleBoxFlat:
-	var sb := StyleBoxFlat.new()
-	sb.anti_aliasing = true
-	sb.set_content_margin_all(content)
+## Panel styles from the drawn UI kit (assets/ui/kit): "panel" (window), "panel_dark" (toast),
+## "pill" (chip on the map), "card" and "card_sel" (tiles inside windows).
+func _sb(kind: String, _margin: int, content: int) -> StyleBox:
+	var sb: KitBox
 	match kind:
 		"panel":
-			sb.bg_color = PAPER
-			sb.set_corner_radius_all(12)
-			sb.set_border_width_all(1)
-			sb.border_color = LINE
-			sb.shadow_color = Color(0, 0, 0, 0.28)
-			sb.shadow_size = 8
-			sb.shadow_offset = Vector2(0, 3)
+			sb = KitBox.make("ui/kit/panel", 34, 14, content)
 		"panel_dark":
-			sb.bg_color = Color(0.11, 0.12, 0.16, 0.92)
-			sb.set_corner_radius_all(12)
-			sb.shadow_color = Color(0, 0, 0, 0.3)
-			sb.shadow_size = 6
+			sb = KitBox.make("ui/kit/toast", 30, 11, content)
 		"pill":
-			sb.bg_color = Color(0.1, 0.11, 0.15, 0.78)
-			sb.set_corner_radius_all(11)
-			sb.set_border_width_all(1)
-			sb.border_color = Color(1, 1, 1, 0.12)
-			sb.content_margin_left = content + 3
-			sb.content_margin_right = content + 4
-		"card", "card_sel":
-			sb.bg_color = Color("ffffff") if kind == "card" else Color("fff6e2")
-			sb.set_corner_radius_all(9)
-			sb.set_border_width_all(1 if kind == "card" else 2)
-			sb.border_color = Color("e2dbcd") if kind == "card" else Color("f0a030")
-			sb.shadow_color = Color(0, 0, 0, 0.08)
-			sb.shadow_size = 2
-			sb.shadow_offset = Vector2(0, 1)
+			sb = KitBox.make("ui/kit/slot", 44, 11, content)
+			sb.content_margin_left = content + 4
+			sb.content_margin_right = content + 5
+		"card_sel":
+			sb = KitBox.make("ui/kit/card", 34, 10, content, Color(1.35, 1.2, 0.85))
 		_:
-			sb.bg_color = PAPER
-			sb.set_corner_radius_all(8)
+			sb = KitBox.make("ui/kit/card", 34, 10, content)
 	return sb
 
 
+## Buttons are the drawn rounded squares (assets/ui/round_<color>.png, pressed: _p).
 func _btn_sb(color: String, state: String) -> StyleBox:
 	if state == "focus":
 		return StyleBoxEmpty.new()
-	var c: Array = BTN.get("grey" if state == "disabled" else color, BTN.blue)
-	var sb := StyleBoxFlat.new()
-	sb.anti_aliasing = true
-	sb.bg_color = Color(c[0])
-	if state == "hover":
-		sb.bg_color = sb.bg_color.lightened(0.08)
-	elif state == "pressed":
-		sb.bg_color = Color(c[1])
-	sb.set_corner_radius_all(8)
-	sb.border_width_bottom = 0 if state == "pressed" else 2
-	sb.border_color = Color(c[1]).darkened(0.1)
-	sb.content_margin_left = 10
-	sb.content_margin_right = 10
+	var c := "grey" if state == "disabled" else color
+	var path := "ui/round_%s%s" % [c, "_p" if state == "pressed" else ""]
+	var sb := KitBox.make(path, 56, 9, 0, Color(1.1, 1.1, 1.1) if state == "hover" else Color.WHITE)
+	sb.content_margin_left = 11
+	sb.content_margin_right = 11
 	sb.content_margin_top = 5 if state != "pressed" else 6
-	sb.content_margin_bottom = 5 if state != "pressed" else 4
+	sb.content_margin_bottom = 6 if state != "pressed" else 5
 	return sb
 
 
@@ -364,12 +342,14 @@ func title(t: String, parent: Node, size := 15, col := Color("7a2a1a")) -> Label
 ## The old warm browns become neutral modern inks; other colours stay as they are.
 func _ink(c: Color) -> Color:
 	match c.to_html(false):
-		"3a2a1e":
+		"3a2a1e", "2b2f3a":
 			return INK
-		"7a2a1a":
-			return Color("1f2633")
+		"7a2a1a", "1f2633":
+			return Color("f2c94c")
 		"8a5a2a", "8a4a2a":
-			return Color("6b5a44")
+			return Color("c9bfae")
+	if c.get_luminance() < 0.5:
+		return Color.from_hsv(c.h, minf(c.s, 0.5), 0.93, c.a)
 	return c
 
 
@@ -463,11 +443,11 @@ func price_row(coins: int, gems: int, dark := true, parent: Node = null) -> HBox
 	if coins > 0 or gems == 0:
 		icon_rect("coin", h)
 		var l := _label(Loc.num(coins), h)
-		l.add_theme_color_override("font_color", (Color("3a2a1e") if dark else Color.WHITE) if Game.coins >= coins else Color("d83a2a"))
+		l.add_theme_color_override("font_color", _ink((Color("3a2a1e") if dark else Color.WHITE) if Game.coins >= coins else Color("ff7a6a")))
 	if gems > 0:
 		icon_rect("gem", h)
 		var l := _label(str(gems), h)
-		l.add_theme_color_override("font_color", (Color("1e6a3a") if dark else Color.WHITE) if Game.gems >= gems else Color("d83a2a"))
+		l.add_theme_color_override("font_color", _ink((Color("1e6a3a") if dark else Color.WHITE) if Game.gems >= gems else Color("ff7a6a")))
 	if parent:
 		parent.add_child(h)
 	return h
@@ -498,98 +478,171 @@ func _pill(icon_name: String, key: String, min_w := 44) -> PanelContainer:
 # ====================================================================== top / side / bottom
 func _build_top() -> void:
 	var bar := HBoxContainer.new()
-	bar.add_theme_constant_override("separation", 3)
+	bar.add_theme_constant_override("separation", 4)
 	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	safe.add_child(bar)
+	# level shield: rank emblem, level, xp bar and rank name (the point of the shield stays a point)
 	var lv := PanelContainer.new()
-	lv.add_theme_stylebox_override("panel", _sb("pill", 6, 4))
+	var shield := KitBox.make("ui/kit/shield", 60, 11)
+	shield.src_b = 120
+	shield.dst_b = 22
+	shield.keep_mid = true
+	shield.content_margin_left = 8
+	shield.content_margin_right = 8
+	shield.content_margin_top = 4
+	shield.content_margin_bottom = 13
+	lv.add_theme_stylebox_override("panel", shield)
+	lv.custom_minimum_size = Vector2(82, 0)
+	lv.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	bar.add_child(lv)
 	var lvbox := VBoxContainer.new()
 	lvbox.add_theme_constant_override("separation", 2)
+	lvbox.alignment = BoxContainer.ALIGNMENT_CENTER
 	lv.add_child(lvbox)
 	var lvrow := HBoxContainer.new()
+	lvrow.add_theme_constant_override("separation", 3)
 	lvbox.add_child(lvrow)
-	icon_rect("star", lvrow)
-	level_label = _label("1", lvrow)
+	rank_icon = icon_rect("star", lvrow, 18)
+	level_label = _label("1", lvrow, 11)
 	level_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	var xp_bg := ColorRect.new()
-	xp_bg.color = Color("1a1622")
-	xp_bg.custom_minimum_size = Vector2(36, 3)
+	var xp_bg := Panel.new()
+	xp_bg.add_theme_stylebox_override("panel", KitBox.make("ui/kit/bar_bg", 30, 3))
+	xp_bg.custom_minimum_size = Vector2(XP_W, 5)
+	xp_bg.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	xp_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	lvbox.add_child(xp_bg)
-	rank_label = text("", lvbox, 9, Color("f8c840"))
-	xp_bar = ColorRect.new()
-	xp_bar.color = Color("f8c840")
-	xp_bar.size = Vector2(0, 3)
+	xp_bar = Panel.new()
+	xp_bar.add_theme_stylebox_override("panel", KitBox.make("ui/kit/bar_fill", 30, 3))
+	xp_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	xp_bar.size = Vector2(0, 5)
 	xp_bg.add_child(xp_bar)
-	bar.add_child(_pill("coin", "coins", 50))
-	bar.add_child(_pill("gem", "gems", 16))
-	bar.add_child(_pill("goods", "goods", 30))
-	bar.add_child(_pill("pop", "pop", 30))
-	bar.add_child(_pill("happy", "happy", 26))
-	bar.add_child(_pill("reputation", "rep", 18))
-
-	var right := HBoxContainer.new()
-	right.add_theme_constant_override("separation", 3)
-	safe.add_child(right)
+	rank_label = text("", lvbox, 9, Color("f2c94c"))
+	rank_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	rank_label.custom_minimum_size = Vector2(66, 0)
+	# time and weather next to it
 	var ph := PanelContainer.new()
-	ph.add_theme_stylebox_override("panel", _sb("pill", 6, 3))
+	var tsb := KitBox.make("ui/kit/time", 44, 11, 4)
+	tsb.content_margin_left = 7
+	tsb.content_margin_right = 10
+	ph.add_theme_stylebox_override("panel", tsb)
+	time_box = ph
+	top_bar = bar
 	ph.mouse_filter = Control.MOUSE_FILTER_STOP
+	ph.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	ph.gui_input.connect(func(ev):
 		if ev is InputEventMouseButton and ev.pressed:
 			toast(Loc.t("weather_" + Game.weather) + " · " + Loc.t(Game.season)))
-	right.add_child(ph)
+	bar.add_child(ph)
 	var phh := HBoxContainer.new()
-	phh.add_theme_constant_override("separation", 3)
+	phh.add_theme_constant_override("separation", 4)
 	ph.add_child(phh)
-	weather_icon = icon_rect("sun", phh)
+	weather_icon = icon_rect("sun", phh, 20)
 	var dv := VBoxContainer.new()
-	dv.add_theme_constant_override("separation", 1)
+	dv.add_theme_constant_override("separation", 0)
 	phh.add_child(dv)
 	clock_label = _label("", dv)
-	date_label = text("", dv, 11, Color("d8d0e8"))
-	var gear := round_btn("gear", "grey", func(): panels.settings(), 28)
+	date_label = text("", dv, 10, Color("c8d0e0"))
+
+	# resources: one framed strip on the right, settings at its end
+	top_right = VBoxContainer.new()
+	top_right.add_theme_constant_override("separation", 4)
+	top_right.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	safe.add_child(top_right)
+	var right := HBoxContainer.new()
+	right.add_theme_constant_override("separation", 4)
+	top_right.add_child(right)
+	var frame := PanelContainer.new()
+	frame.add_theme_stylebox_override("panel", KitBox.make("ui/kit/time", 44, 11, 3))
+	right.add_child(frame)
+	var res := HBoxContainer.new()
+	res.add_theme_constant_override("separation", 2)
+	frame.add_child(res)
+	res.add_child(_pill("coin", "coins", 44))
+	res.add_child(_pill("gem", "gems", 14))
+	res.add_child(_pill("goods", "goods", 26))
+	res.add_child(_pill("pop", "pop", 26))
+	res.add_child(_pill("happy", "happy", 26))
+	res.add_child(_pill("reputation", "rep", 16))
+	var gear := round_btn("gear", "navy", func(): panels.settings(), 30)
 	gear.name = "SettingsButton"
+	gear.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	right.add_child(gear)
 	_gated.append(gear)
-	right.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-	right.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	top_right.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	top_right.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 
 
+## On a narrow screen the time panel moves from beside the shield to under the resources.
+func _place_time() -> void:
+	if time_box == null:
+		return
+	var shield_w: float = top_bar.get_child(0).get_combined_minimum_size().x
+	var res_w: float = top_right.get_child(0).get_combined_minimum_size().x
+	var wide := shield_w + time_box.get_combined_minimum_size().x + res_w + 16.0 <= safe.size.x
+	var want: Node = top_bar if wide else top_right
+	if time_box.get_parent() != want:
+		time_box.get_parent().remove_child(time_box)
+		want.add_child(time_box)
+		time_box.size_flags_horizontal = Control.SIZE_SHRINK_END if not wide else Control.SIZE_FILL
+
+
+## Left: a column of navy buttons (mail, missions, finance, laws, awards; the holiday calendar when
+## there is one). Bottom right: see-through and photo mode.
 func _build_side() -> void:
-	side_buttons = VFlowContainer.new()
-	side_buttons.add_theme_constant_override("v_separation", 4)
-	side_buttons.add_theme_constant_override("h_separation", 4)
+	side_buttons = Control.new()
+	side_buttons.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	side_buttons.set_anchors_preset(Control.PRESET_FULL_RECT)
 	safe.add_child(side_buttons)
-	for spec in [["mail", "orange", func(): panels.inbox()], ["finance", "green", func(): panels.finance()],
-			["mission", "blue", func(): panels.missions()], ["law", "purple", func(): panels.city_info()],
-			["trophy", "orange", func(): panels.achievements()]]:
-		var b := round_btn(spec[0], spec[1], spec[2], 34)
+	side_col = VFlowContainer.new()
+	side_col.add_theme_constant_override("v_separation", 5)
+	side_col.add_theme_constant_override("h_separation", 5)
+	side_buttons.add_child(side_col)
+	for spec in [["mail", func(): panels.inbox()], ["mission", func(): panels.missions()],
+			["finance", func(): panels.finance()], ["law", func(): panels.city_info()],
+			["trophy", func(): panels.achievements()]]:
+		var b := round_btn(spec[0], "navy", spec[1], 36)
 		b.name = (spec[0] as String).capitalize() + "Button"
-		side_buttons.add_child(b)
+		side_col.add_child(b)
 		_gated.append(b)
-		var badge := _label("", b, 16, 5)
-		badge.add_theme_color_override("font_color", Color("ffe060"))
-		badge.position = Vector2(24, -4)
+		var badge := _label("", b, 9)
+		badge.add_theme_color_override("font_color", Color.WHITE)
+		badge.add_theme_stylebox_override("normal", KitBox.make("ui/kit/badge", 180, 7))
+		badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		badge.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		badge.custom_minimum_size = Vector2(14, 14)
+		badge.position = Vector2(26, -4)
+		badge.visible = false
 		badges[spec[0]] = badge
+	holiday_btn = round_btn("calendar", "purple", func(): panels.holiday(), 36)
+	holiday_btn.name = "HolidayButton"
+	side_col.add_child(holiday_btn)
+	holiday_btn.visible = Game.holiday() != ""
+	Game.day_passed.connect(func(_d): holiday_btn.visible = Game.holiday() != "")
+	Game.day_passed.connect(func(_d): _place_side())
 	# see-through tall buildings, to look at what stands behind them
 	var xray_cb := func():
 		city.set_xray(not city.xray)
 		Game.sfx("tap")
 		toast(Loc.t("xray_on" if city.xray else "xray_off"))
-	holiday_btn = round_btn("calendar", "purple", func(): panels.holiday(), 34)
-	holiday_btn.name = "HolidayButton"
-	side_buttons.add_child(holiday_btn)
-	holiday_btn.visible = Game.holiday() != ""
-	Game.day_passed.connect(func(_d): holiday_btn.visible = Game.holiday() != "")
-	var xb := round_btn("eye", "blue", xray_cb, 34)
+	var corner := HBoxContainer.new()
+	corner.add_theme_constant_override("separation", 5)
+	side_buttons.add_child(corner)
+	var xb := round_btn("eye", "navy", xray_cb, 38)
 	xb.name = "XrayButton"
-	side_buttons.add_child(xb)
-	var pb := round_btn("camera", "orange", func(): city.photo.enter(), 34)
+	corner.add_child(xb)
+	var pb := round_btn("camera", "navy", func(): city.photo.enter(), 38)
 	pb.name = "PhotoButton"
-	side_buttons.add_child(pb)
-	side_buttons.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	side_buttons.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	corner.add_child(pb)
+	corner.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	corner.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	corner.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_place_side()
+
+
+func _set_badge(key: String, t: String) -> void:
+	var l: Label = badges[key]
+	l.text = t
+	l.visible = t != ""
 
 
 ## In a friend's city: whose city it is and the way back home (nothing done here is kept).
@@ -600,7 +653,7 @@ func _show_visit_bar() -> void:
 	var pc := PanelContainer.new()
 	pc.add_child(box)
 	var lab := _label(Loc.t("visit_bar") % Game.visiting, box, 11)
-	lab.add_theme_color_override("font_color", Color("3a2a1e"))
+	lab.add_theme_color_override("font_color", INK)
 	lab.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	box.add_child(button(Loc.t("visit_home"), "home", "green", func():
 		Game.go_home()
@@ -615,60 +668,68 @@ func _show_visit_bar() -> void:
 	toast(Loc.t("visit_hint"))
 
 
-## The side column sits mid-right between the top bar and the build button; with big buttons
+## The left column starts under the level shield and ends above the dock; with big buttons
 ## on a short screen it wraps into a second column instead of covering them.
 func _place_side() -> void:
-	if side_buttons == null:
+	_place_time()
+	if side_col == null:
 		return
-	var col := -4.0
-	for b in side_buttons.get_children():
-		col += (b as Control).get_combined_minimum_size().y + 4.0
-	var top := 40.0
-	var bottom := safe.size.y - 60.0
-	var h := minf(col, bottom - top)
-	side_buttons.offset_top = clampf(safe.size.y / 2.0 - col / 2.0, top, maxf(top, bottom - h))
-	side_buttons.offset_bottom = side_buttons.offset_top + h
-	side_buttons.offset_right = 0.0
-	side_buttons.offset_left = 0.0
+	var col := -5.0
+	for b in side_col.get_children():
+		if (b as Control).visible:
+			col += (b as Control).get_combined_minimum_size().y + 5.0
+	var top := 78.0
+	var bottom := safe.size.y - 4.0
+	side_col.offset_left = 0.0
+	side_col.offset_top = top
+	side_col.offset_bottom = top + minf(col, maxf(40.0, bottom - top))
+	side_col.offset_right = 90.0
 
 
+## The dock at the bottom centre: land, animals, demolish, roads and the big build (shop) button.
 func _build_bottom() -> void:
 	main_buttons = Control.new()
 	main_buttons.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	main_buttons.set_anchors_preset(Control.PRESET_FULL_RECT)
 	safe.add_child(main_buttons)
-	var right := HBoxContainer.new()
-	right.add_theme_constant_override("separation", 6)
-	right.alignment = BoxContainer.ALIGNMENT_END
-	main_buttons.add_child(right)
-	var dem := round_btn("demolish", "red", func(): city.start_demolish(), 38)
-	var road := round_btn("road", "grey", func(): city.start_road(), 38)
-	var build := round_btn("shop", "orange", toggle_build_menu, 54)
-	build.name = "BuildButton"
-	road.name = "RoadButton"
-	for b in [dem, road]:
-		b.size_flags_vertical = Control.SIZE_SHRINK_END
-	right.add_child(dem)
-	right.add_child(road)
-	right.add_child(build)
-	right.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
-	right.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	right.grow_vertical = Control.GROW_DIRECTION_BEGIN
-
-	var left := HBoxContainer.new()
-	left.add_theme_constant_override("separation", 6)
-	main_buttons.add_child(left)
-	var land := round_btn("land", "green", func(): city.start_land(), 38)
+	var holder := HBoxContainer.new()
+	holder.alignment = BoxContainer.ALIGNMENT_CENTER
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	main_buttons.add_child(holder)
+	holder.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	holder.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	var dock := HBoxContainer.new()
+	dock.add_theme_constant_override("separation", -10)
+	dock.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	holder.add_child(dock)
+	var tray := PanelContainer.new()
+	var tsb := KitBox.make("ui/kit/tray", 40, 12)
+	tsb.content_margin_left = 9
+	tsb.content_margin_right = 16
+	tsb.content_margin_top = 5
+	tsb.content_margin_bottom = 6
+	tray.add_theme_stylebox_override("panel", tsb)
+	tray.size_flags_vertical = Control.SIZE_SHRINK_END
+	dock.add_child(tray)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	tray.add_child(row)
+	var land := round_btn("land", "green", func(): city.start_land(), 40)
 	land.name = "LandButton"
-	dem.name = "DemolishButton"
-	left.add_child(land)
-	var paw := round_btn("paw", "orange", func(): panels.animals(), 38)
+	var paw := round_btn("paw", "orange", func(): panels.animals(), 40)
 	paw.name = "AnimalsButton"
-	left.add_child(paw)
+	var dem := round_btn("demolish", "orange", func(): city.start_demolish(), 40)
+	dem.name = "DemolishButton"
+	var road := round_btn("road", "navy", func(): city.start_road(), 40)
+	road.name = "RoadButton"
+	for b in [land, paw, dem, road]:
+		row.add_child(b)
+	var build := round_btn("shop", "gold", toggle_build_menu, 58)
+	build.name = "BuildButton"
+	build.size_flags_vertical = Control.SIZE_SHRINK_END
+	dock.add_child(build)
 	for b in [dem, road, build, land, paw]:
 		_gated.append(b)
-	left.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
-	left.grow_vertical = Control.GROW_DIRECTION_BEGIN
 
 
 func _build_mode_bar() -> void:
@@ -917,14 +978,11 @@ func _set_cat(cat: String) -> void:
 		var b: Button = build_tabs[c]
 		for st in ["normal", "hover", "pressed"]:
 			if c == cat:
-				b.add_theme_stylebox_override(st, _btn_sb("blue", st))
+				b.add_theme_stylebox_override(st, _btn_sb("gold", st))
 			else:
-				var sb := _btn_sb("blue", st) as StyleBoxFlat
-				sb.bg_color = Color("ebe6dc") if st != "hover" else Color("e2dccf")
-				sb.border_color = Color("d4ccbc")
-				b.add_theme_stylebox_override(st, sb)
-		b.add_theme_color_override("font_color", Color.WHITE if c == cat else INK)
-		b.add_theme_color_override("font_hover_color", Color.WHITE if c == cat else INK)
+				b.add_theme_stylebox_override(st, _btn_sb("navy", st))
+		b.add_theme_color_override("font_color", Color("3a2408") if c == cat else INK)
+		b.add_theme_color_override("font_hover_color", Color("3a2408") if c == cat else INK)
 	for c in build_cards.get_children():
 		c.queue_free()
 	if cat == "hotel":
@@ -1001,7 +1059,7 @@ func _card(id: String) -> Button:
 		v.add_child(row)
 		icon_rect("lock", row)
 		var l := _label(Loc.t("lvl_short") + " " + str(d.lvl), row)
-		l.add_theme_color_override("font_color", Color("a83a2a"))
+		l.add_theme_color_override("font_color", Color("ff8a7a"))
 		pic.modulate = Color(0.2, 0.2, 0.25, 0.8)
 	elif no_road:
 		var row := HBoxContainer.new()
@@ -1009,7 +1067,7 @@ func _card(id: String) -> Button:
 		v.add_child(row)
 		icon_rect("lock", row)
 		var l := _label(Loc.t("cat_hotel"), row)
-		l.add_theme_color_override("font_color", Color("a83a2a"))
+		l.add_theme_color_override("font_color", Color("ff8a7a"))
 		pic.modulate = Color(0.45, 0.45, 0.5, 0.85)
 	else:
 		var pr := price_row(d.cost, d.get("gems", 0))
@@ -1472,13 +1530,15 @@ func _process(delta: float) -> void:
 	pill_labels.happy.text = "%d%%" % int(Game.happy)
 	happy_icon.texture = Assets.ui_icon("happy" if Game.happy >= 45 else "unhappy")
 	var n := Game.ready_missions()
-	badges.mission.text = str(n) if n > 0 else ""
+	_set_badge("mission", str(n) if n > 0 else "")
 
 
 func _update() -> void:
 	level_label.text = str(Game.level)
 	rank_label.text = Game.rank_name()
-	xp_bar.size.x = roundf(36.0 * Game.xp / Data.xp_for_level(Game.level))
+	xp_bar.size = Vector2(roundf(XP_W * clampf(float(Game.xp) / Data.xp_for_level(Game.level), 0.0, 1.0)), 5)
+	var ri := "ui/ranks/rank_%d" % Game.rank
+	rank_icon.texture = Assets.tex(ri) if ResourceLoader.exists("res://assets/" + ri + ".png") else Assets.ui_icon("star")
 	pill_labels.coins.text = Loc.num(Game.coins)
 	pill_labels.coins.add_theme_color_override("font_color", Color("ff7a6a") if Game.coins < 0 else Color("fff8e8"))
 	pill_labels.gems.text = str(Game.gems)
@@ -1490,9 +1550,9 @@ func _update() -> void:
 
 func _update_badges() -> void:
 	var u := Events.unread()
-	badges.mail.text = str(u) if u > 0 else ""
+	_set_badge("mail", str(u) if u > 0 else "")
 	var br := Game.broken_rules()
-	badges.law.text = "!" if br > 0 else ""
+	_set_badge("law", "!" if br > 0 else "")
 
 
 func _rebuild_texts() -> void:
