@@ -79,6 +79,20 @@ func _ready() -> void:
 	city.camera.position = Iso.center(Vector2i(Data.LAND0 - 6, Data.CENTER))
 	await _wait(1.5)
 	await _shot("g4_forest")
+	# the nearest real woods (forest weight in the terrain map), close up
+	var woods := Vector2i(Data.CENTER, Data.CENTER)
+	var best := 1e9
+	for y in range(0, 200, 3):
+		for x in range(0, 200, 3):
+			var t := Vector2i(x, y)
+			var d := Vector2(t - Vector2i(Data.CENTER, Data.CENTER)).length()
+			if city.ground.terrain_at(t).r > 0.6 and d > 14 and d < best:
+				best = d
+				woods = t
+	city.camera.zoom = Vector2(1.3, 1.3)
+	city.camera.position = Iso.center(woods)
+	await _wait(1.5)
+	await _shot("g4b_woods")
 	city.camera.position = Iso.center(Vector2i(Data.CENTER + 2, Data.CENTER))
 	city.camera.zoom = Vector2(1.2, 1.2)
 	city.hud.toggle_build_menu()
