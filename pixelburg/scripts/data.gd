@@ -134,6 +134,8 @@ const NEWS_VERSION := "1.5.0"
 const NEWS := [
 	["Новый интерфейс: тёмно-синие окна с золотой рамкой, объёмные кнопки, щит уровня со значком звания (у каждого из 9 званий свой герб) и часы слева вверху, ресурсы одной панелью справа, кнопки писем, заданий, финансов, законов и наград — колонкой слева, строительство — в нижнем доке.",
 	 "New interface: dark navy windows with a gold frame, glossy buttons, a level shield with your rank emblem (each of the 9 ranks has its own crest) and the clock at the top left, resources in one strip on the right, mail, missions, finance, laws and awards in a column on the left, building tools in the bottom dock."],
+	["Новая земля: трава, лесная подстилка, пашня, песок, асфальт, тротуары и брусчатка нарисованы заново — в два раза чётче и теплее.",
+	 "New ground: grass, forest floor, farmland, sand, asphalt, sidewalks and cobblestones are redrawn — twice as sharp and warmer."],
 	["Новый вид: все 80 иконок интерфейса нарисованы заново — объёмные, яркие и лучше читаются на маленьком экране.",
 	 "New look: all 80 interface icons are redrawn — glossy, bright and easier to read on a small screen."],
 ]
