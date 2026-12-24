@@ -1,19 +1,21 @@
-# Промпты Gemini для всех зданий Пиксельбурга
+# Промпты Gemini для всего Пиксельбурга
 
-Как отправлять: одно сообщение = 3 картинки. К каждому сообщению прикладывайте фото-референс
-(`docs/style_ref.webp`). Сразу после ответа Gemini, в том же чате, отправьте сообщение «Ночь» под ним.
-Скачивайте картинки кнопкой загрузки (полный размер). Присылайте мне картинки и номер сообщения.
+Одно сообщение = до 3 картинок. К каждому сообщению прикладывайте фото-референс (`docs/style_ref.webp`).
+Где есть блок «Ночь», отправьте его в том же чате сразу после ответа Gemini. Где его нет, ночь не нужна.
+Скачивайте кнопкой загрузки (полный размер). Присылайте мне картинки и номер сообщения.
 
-Готово: 12 домов (листы домов 1–4). Ниже всё остальное, 78 листов в 26 сообщениях.
+Чтобы лимит картинок кончался медленнее: на листе 4 здания вместо 3, украшения и фонари одной картинкой на все
+уровни и без ночи, машины без ночи (фары рисует игра). Всего 123 картинок вместо примерно 160.
+
+Уже готово или уже у вас: 12 домов (листы домов 1–4) и 18 домов из прошлых промптов. Если вы их уже
+сгенерировали, присылайте; если нет, они есть ниже в новом, более экономном виде.
 
 ## Сообщение 1
-
-Здания: `dacha, bungalow, townhouse; khrushchevka, villa, dorm; apartments, bakery, cafe`
 
 ```
 Use the attached screenshot as the style reference: soft 3D city-builder render, warm sunny light from the top-left, rich colors, clean details.
 
-Generate 3 SEPARATE images, square 2048x2048, grid 3 columns x 3 rows. In every image: Flat solid pure magenta #FF00FF background everywhere, NO shadows on the ground, no ground tile, no grass plate, no road, no text, no letters or numbers on signs, no logos with words, no magenta or pink in the buildings. Camera: classic 2:1 isometric game view (about 30 degrees from above), the same angle for every building; the front corner of each building points straight down, the main entrance is on the LEFT front wall. Each building is centered in its own equal cell with empty magenta space around it, nothing touches the cell borders. Small details only right next to the walls.
+Generate 3 SEPARATE images, square 2048x2048, grid 3 columns x 4 rows (12 equal square cells). In every image: Flat solid pure magenta #FF00FF background everywhere, NO shadows on the ground, no ground tile, no grass plate, no road, no text, no letters or numbers on signs, no logos with words, no magenta or pink in the buildings. Camera: classic 2:1 isometric game view (about 30 degrees from above), the same angle for every building; the front corner of each building points straight down, the main entrance is on the LEFT front wall. Each building is centered in its own equal cell with empty magenta space around it, nothing touches the cell borders. Small details only right next to the walls.
 
 Each ROW is one building type and its 3 upgrade levels from left to right: level 1 basic, level 2 the same building improved (more details, plants, nicer materials), level 3 the same building grown bigger and grander. Keep the same colors and style across a row.
 
@@ -21,16 +23,19 @@ IMAGE 1:
 Row 1: Russian dacha, small wooden country house painted green, carved window frames, veranda, vegetable beds, a large building for a 2x2 lot.
 Row 2: modern house, white and dark grey cubes, flat roof, big glass windows, wooden accents.
 Row 3: row of three joined narrow terraced houses in different pastel colors, pitched roofs, a large building for a 2x2 lot.
+Row 4: Soviet five-storey panel apartment block, light beige panels, small balconies, a large building for a 2x2 lot.
 
 IMAGE 2:
-Row 1: Soviet five-storey panel apartment block, light beige panels, small balconies, a large building for a 2x2 lot.
-Row 2: luxury villa, white walls, wide terraces, a small swimming pool, a large building for a 2x2 lot.
-Row 3: student dormitory, long brick building with many identical windows, a large building for a 2x2 lot.
+Row 1: luxury villa, white walls, wide terraces, a small swimming pool, a large building for a 2x2 lot.
+Row 2: student dormitory, long brick building with many identical windows, a large building for a 2x2 lot.
+Row 3: modern apartment building, 6-8 floors, warm brick and glass, a large building for a 2x2 lot.
+Row 4: Bakery (Пекарня), a business building.
 
 IMAGE 3:
-Row 1: modern apartment building, 6-8 floors, warm brick and glass, a large building for a 2x2 lot.
-Row 2: Bakery (Пекарня), a business building.
-Row 3: Cafe (Кафе), a business building.
+Row 1: Cafe (Кафе), a business building.
+Row 2: Coffee Kiosk (Кофейня-киоск), a business building.
+Row 3: Shawarma Grill (Шаурма), a business building.
+Row 4: Donut Shop (Пончиковая), a business building.
 ```
 
 **Ночь (в том же чате):**
@@ -41,29 +46,30 @@ Now make a night version of each of these 3 images: exactly the same buildings i
 
 ## Сообщение 2
 
-Здания: `coffee_kiosk, shawarma, donut_shop; burger_bar, ice_cream, food_trucks; chaikhana, drive_thru, flowershop`
-
 ```
 Use the attached screenshot as the style reference: soft 3D city-builder render, warm sunny light from the top-left, rich colors, clean details.
 
-Generate 3 SEPARATE images, square 2048x2048, grid 3 columns x 3 rows. In every image: Flat solid pure magenta #FF00FF background everywhere, NO shadows on the ground, no ground tile, no grass plate, no road, no text, no letters or numbers on signs, no logos with words, no magenta or pink in the buildings. Camera: classic 2:1 isometric game view (about 30 degrees from above), the same angle for every building; the front corner of each building points straight down, the main entrance is on the LEFT front wall. Each building is centered in its own equal cell with empty magenta space around it, nothing touches the cell borders. Small details only right next to the walls.
+Generate 3 SEPARATE images, square 2048x2048, grid 3 columns x 4 rows (12 equal square cells). In every image: Flat solid pure magenta #FF00FF background everywhere, NO shadows on the ground, no ground tile, no grass plate, no road, no text, no letters or numbers on signs, no logos with words, no magenta or pink in the buildings. Camera: classic 2:1 isometric game view (about 30 degrees from above), the same angle for every building; the front corner of each building points straight down, the main entrance is on the LEFT front wall. Each building is centered in its own equal cell with empty magenta space around it, nothing touches the cell borders. Small details only right next to the walls.
 
 Each ROW is one building type and its 3 upgrade levels from left to right: level 1 basic, level 2 the same building improved (more details, plants, nicer materials), level 3 the same building grown bigger and grander. Keep the same colors and style across a row.
 
 IMAGE 1:
-Row 1: Coffee Kiosk (Кофейня-киоск), a business building.
-Row 2: Shawarma Grill (Шаурма), a business building.
-Row 3: Donut Shop (Пончиковая), a business building.
-
-IMAGE 2:
 Row 1: Burger Bar (Бургерная), a business building.
 Row 2: Ice Cream Parlour (Кафе-мороженое), a business building.
 Row 3: Food Truck Court (Дворик фудтраков), a business building, a large building for a 2x2 lot.
+Row 4: Teahouse (Chaikhana) (Чайхана), a business building, a large building for a 2x2 lot.
+
+IMAGE 2:
+Row 1: Drive-Thru (Фастфуд с автоокном), a business building, a large building for a 2x2 lot.
+Row 2: Flower Shop (Цветочный), a business building.
+Row 3: Pharmacy (Аптека), a business building.
+Row 4: Bookshop (Книжный магазин), a business building.
 
 IMAGE 3:
-Row 1: Teahouse (Chaikhana) (Чайхана), a business building, a large building for a 2x2 lot.
-Row 2: Drive-Thru (Фастфуд с автоокном), a business building, a large building for a 2x2 lot.
-Row 3: Flower Shop (Цветочный), a business building.
+Row 1: Barber Shop (Парикмахерская), a business building.
+Row 2: Pizzeria (Пиццерия), a business building.
+Row 3: Gas Station (Заправка), a business building.
+Row 4: EV Charging Station (Электрозаправка), a business building.
 ```
 
 **Ночь (в том же чате):**
@@ -74,29 +80,30 @@ Now make a night version of each of these 3 images: exactly the same buildings i
 
 ## Сообщение 3
 
-Здания: `pharmacy, bookshop, barber; pizzeria, gas_station, ev_station; gas_highway, car_wash, auto_repair`
-
 ```
 Use the attached screenshot as the style reference: soft 3D city-builder render, warm sunny light from the top-left, rich colors, clean details.
 
-Generate 3 SEPARATE images, square 2048x2048, grid 3 columns x 3 rows. In every image: Flat solid pure magenta #FF00FF background everywhere, NO shadows on the ground, no ground tile, no grass plate, no road, no text, no letters or numbers on signs, no logos with words, no magenta or pink in the buildings. Camera: classic 2:1 isometric game view (about 30 degrees from above), the same angle for every building; the front corner of each building points straight down, the main entrance is on the LEFT front wall. Each building is centered in its own equal cell with empty magenta space around it, nothing touches the cell borders. Small details only right next to the walls.
+Generate 3 SEPARATE images, square 2048x2048, grid 3 columns x 4 rows (12 equal square cells). In every image: Flat solid pure magenta #FF00FF background everywhere, NO shadows on the ground, no ground tile, no grass plate, no road, no text, no letters or numbers on signs, no logos with words, no magenta or pink in the buildings. Camera: classic 2:1 isometric game view (about 30 degrees from above), the same angle for every building; the front corner of each building points straight down, the main entrance is on the LEFT front wall. Each building is centered in its own equal cell with empty magenta space around it, nothing touches the cell borders. Small details only right next to the walls.
 
 Each ROW is one building type and its 3 upgrade levels from left to right: level 1 basic, level 2 the same building improved (more details, plants, nicer materials), level 3 the same building grown bigger and grander. Keep the same colors and style across a row.
 
 IMAGE 1:
-Row 1: Pharmacy (Аптека), a business building.
-Row 2: Bookshop (Книжный магазин), a business building.
-Row 3: Barber Shop (Парикмахерская), a business building.
-
-IMAGE 2:
-Row 1: Pizzeria (Пиццерия), a business building.
-Row 2: Gas Station (Заправка), a business building.
-Row 3: EV Charging Station (Электрозаправка), a business building.
-
-IMAGE 3:
 Row 1: Highway Fuel Stop (Заправка у трассы), a business building, a large building for a 2x2 lot.
 Row 2: Car Wash (Автомойка), a business building.
 Row 3: Auto Repair (Автосервис), a business building.
+Row 4: Car Dealership (Автосалон), a business building, a large building for a 2x2 lot.
+
+IMAGE 2:
+Row 1: Boutique (Бутик), a business building.
+Row 2: Supermarket (Супермаркет), a business building, a large building for a 2x2 lot.
+Row 3: Amid Supermarket (Супермаркет «Амид»), a business building, a large building for a 2x2 lot.
+Row 4: Anis Supermarket (Супермаркет «Анис»), a business building, a large building for a 2x2 lot.
+
+IMAGE 3:
+Row 1: Yovar Supermarket (Супермаркет «Ёвар»), a business building, a large building for a 2x2 lot.
+Row 2: Market Stall (Рыночный прилавок), a business building.
+Row 3: Market (Рынок), a business building, a large building for a 2x2 lot.
+Row 4: Covered Bazaar (Крытый базар), a business building, a very large building for a 3x3 lot.
 ```
 
 **Ночь (в том же чате):**
@@ -107,29 +114,30 @@ Now make a night version of each of these 3 images: exactly the same buildings i
 
 ## Сообщение 4
 
-Здания: `car_dealer, boutique, supermarket; amid, anis, yovar; market_stall, market, bazaar`
-
 ```
 Use the attached screenshot as the style reference: soft 3D city-builder render, warm sunny light from the top-left, rich colors, clean details.
 
-Generate 3 SEPARATE images, square 2048x2048, grid 3 columns x 3 rows. In every image: Flat solid pure magenta #FF00FF background everywhere, NO shadows on the ground, no ground tile, no grass plate, no road, no text, no letters or numbers on signs, no logos with words, no magenta or pink in the buildings. Camera: classic 2:1 isometric game view (about 30 degrees from above), the same angle for every building; the front corner of each building points straight down, the main entrance is on the LEFT front wall. Each building is centered in its own equal cell with empty magenta space around it, nothing touches the cell borders. Small details only right next to the walls.
+Generate 3 SEPARATE images, square 2048x2048, grid 3 columns x 4 rows (12 equal square cells). In every image: Flat solid pure magenta #FF00FF background everywhere, NO shadows on the ground, no ground tile, no grass plate, no road, no text, no letters or numbers on signs, no logos with words, no magenta or pink in the buildings. Camera: classic 2:1 isometric game view (about 30 degrees from above), the same angle for every building; the front corner of each building points straight down, the main entrance is on the LEFT front wall. Each building is centered in its own equal cell with empty magenta space around it, nothing touches the cell borders. Small details only right next to the walls.
 
 Each ROW is one building type and its 3 upgrade levels from left to right: level 1 basic, level 2 the same building improved (more details, plants, nicer materials), level 3 the same building grown bigger and grander. Keep the same colors and style across a row.
 
 IMAGE 1:
-Row 1: Car Dealership (Автосалон), a business building, a large building for a 2x2 lot.
-Row 2: Boutique (Бутик), a business building.
-Row 3: Supermarket (Супермаркет), a business building, a large building for a 2x2 lot.
+Row 1: Restaurant (Ресторан), a business building, a large building for a 2x2 lot.
+Row 2: Cinema (Кинотеатр), a business building, a large building for a 2x2 lot.
+Row 3: Boutique Hotel (Бутик-отель), a business building, a large building for a 2x2 lot.
+Row 4: Beach Bar (Пляжный бар), a business building, a large building for a 2x2 lot.
 
 IMAGE 2:
-Row 1: Amid Supermarket (Супермаркет «Амид»), a business building, a large building for a 2x2 lot.
-Row 2: Anis Supermarket (Супермаркет «Анис»), a business building, a large building for a 2x2 lot.
-Row 3: Yovar Supermarket (Супермаркет «Ёвар»), a business building, a large building for a 2x2 lot.
+Row 1: Sweet Hedgehog Kiosk (Киоск «Сладкий Ёж»), a business building.
+Row 2: Sweet Hedgehog Shop (Магазин «Сладкий Ёж»), a business building.
+Row 3: Sweet Hedgehog Flagship (Флагман «Сладкий Ёж»), a business building, a large building for a 2x2 lot.
+Row 4: Perky Cat Kiosk (Киоск «Бодрый Кот»), a business building.
 
 IMAGE 3:
-Row 1: Market Stall (Рыночный прилавок), a business building.
-Row 2: Market (Рынок), a business building, a large building for a 2x2 lot.
-Row 3: Covered Bazaar (Крытый базар), a business building, a very large building for a 3x3 lot.
+Row 1: Perky Cat Shop (Магазин «Бодрый Кот»), a business building.
+Row 2: Perky Cat Flagship (Флагман «Бодрый Кот»), a business building, a large building for a 2x2 lot.
+Row 3: Leafy Kiosk (Киоск «Листик»), a business building.
+Row 4: Leafy Shop (Магазин «Листик»), a business building.
 ```
 
 **Ночь (в том же чате):**
@@ -140,29 +148,30 @@ Now make a night version of each of these 3 images: exactly the same buildings i
 
 ## Сообщение 5
 
-Здания: `restaurant, cinema, hotel_boutique; beach_bar, ezhik_kiosk, ezhik_shop; ezhik_flag, kot_kiosk, kot_shop`
-
 ```
 Use the attached screenshot as the style reference: soft 3D city-builder render, warm sunny light from the top-left, rich colors, clean details.
 
-Generate 3 SEPARATE images, square 2048x2048, grid 3 columns x 3 rows. In every image: Flat solid pure magenta #FF00FF background everywhere, NO shadows on the ground, no ground tile, no grass plate, no road, no text, no letters or numbers on signs, no logos with words, no magenta or pink in the buildings. Camera: classic 2:1 isometric game view (about 30 degrees from above), the same angle for every building; the front corner of each building points straight down, the main entrance is on the LEFT front wall. Each building is centered in its own equal cell with empty magenta space around it, nothing touches the cell borders. Small details only right next to the walls.
+Generate 3 SEPARATE images, square 2048x2048, grid 3 columns x 4 rows (12 equal square cells). In every image: Flat solid pure magenta #FF00FF background everywhere, NO shadows on the ground, no ground tile, no grass plate, no road, no text, no letters or numbers on signs, no logos with words, no magenta or pink in the buildings. Camera: classic 2:1 isometric game view (about 30 degrees from above), the same angle for every building; the front corner of each building points straight down, the main entrance is on the LEFT front wall. Each building is centered in its own equal cell with empty magenta space around it, nothing touches the cell borders. Small details only right next to the walls.
 
 Each ROW is one building type and its 3 upgrade levels from left to right: level 1 basic, level 2 the same building improved (more details, plants, nicer materials), level 3 the same building grown bigger and grander. Keep the same colors and style across a row.
 
 IMAGE 1:
-Row 1: Restaurant (Ресторан), a business building, a large building for a 2x2 lot.
-Row 2: Cinema (Кинотеатр), a business building, a large building for a 2x2 lot.
-Row 3: Boutique Hotel (Бутик-отель), a business building, a large building for a 2x2 lot.
+Row 1: Leafy Flagship (Флагман «Листик»), a business building, a large building for a 2x2 lot.
+Row 2: Zaryadik Kiosk (Киоск «Зарядик»), a business building.
+Row 3: Zaryadik Shop (Магазин «Зарядик»), a business building.
+Row 4: Zaryadik Flagship (Флагман «Зарядик»), a business building, a large building for a 2x2 lot.
 
 IMAGE 2:
-Row 1: Beach Bar (Пляжный бар), a business building, a large building for a 2x2 lot.
-Row 2: Sweet Hedgehog Kiosk (Киоск «Сладкий Ёж»), a business building.
-Row 3: Sweet Hedgehog Shop (Магазин «Сладкий Ёж»), a business building.
+Row 1: Nitka Kiosk (Киоск «Нитка»), a business building.
+Row 2: Nitka Shop (Магазин «Нитка»), a business building.
+Row 3: Nitka Flagship (Флагман «Нитка»), a business building, a large building for a 2x2 lot.
+Row 4: Pixelburger Kiosk (Киоск «Пиксельбургер»), a business building.
 
 IMAGE 3:
-Row 1: Sweet Hedgehog Flagship (Флагман «Сладкий Ёж»), a business building, a large building for a 2x2 lot.
-Row 2: Perky Cat Kiosk (Киоск «Бодрый Кот»), a business building.
-Row 3: Perky Cat Shop (Магазин «Бодрый Кот»), a business building.
+Row 1: Pixelburger Shop (Магазин «Пиксельбургер»), a business building.
+Row 2: Pixelburger Flagship (Флагман «Пиксельбургер»), a business building, a large building for a 2x2 lot.
+Row 3: Solar Panels (Солнечные панели), a city service building.
+Row 4: Power Plant (Электростанция), a city service building, a large building for a 2x2 lot.
 ```
 
 **Ночь (в том же чате):**
@@ -173,29 +182,30 @@ Now make a night version of each of these 3 images: exactly the same buildings i
 
 ## Сообщение 6
 
-Здания: `kot_flag, listik_kiosk, listik_shop; listik_flag, zaryadik_kiosk, zaryadik_shop; zaryadik_flag, nitka_kiosk, nitka_shop`
-
 ```
 Use the attached screenshot as the style reference: soft 3D city-builder render, warm sunny light from the top-left, rich colors, clean details.
 
-Generate 3 SEPARATE images, square 2048x2048, grid 3 columns x 3 rows. In every image: Flat solid pure magenta #FF00FF background everywhere, NO shadows on the ground, no ground tile, no grass plate, no road, no text, no letters or numbers on signs, no logos with words, no magenta or pink in the buildings. Camera: classic 2:1 isometric game view (about 30 degrees from above), the same angle for every building; the front corner of each building points straight down, the main entrance is on the LEFT front wall. Each building is centered in its own equal cell with empty magenta space around it, nothing touches the cell borders. Small details only right next to the walls.
+Generate 3 SEPARATE images, square 2048x2048, grid 3 columns x 4 rows (12 equal square cells). In every image: Flat solid pure magenta #FF00FF background everywhere, NO shadows on the ground, no ground tile, no grass plate, no road, no text, no letters or numbers on signs, no logos with words, no magenta or pink in the buildings. Camera: classic 2:1 isometric game view (about 30 degrees from above), the same angle for every building; the front corner of each building points straight down, the main entrance is on the LEFT front wall. Each building is centered in its own equal cell with empty magenta space around it, nothing touches the cell borders. Small details only right next to the walls.
 
 Each ROW is one building type and its 3 upgrade levels from left to right: level 1 basic, level 2 the same building improved (more details, plants, nicer materials), level 3 the same building grown bigger and grander. Keep the same colors and style across a row.
 
 IMAGE 1:
-Row 1: Perky Cat Flagship (Флагман «Бодрый Кот»), a business building, a large building for a 2x2 lot.
-Row 2: Leafy Kiosk (Киоск «Листик»), a business building.
-Row 3: Leafy Shop (Магазин «Листик»), a business building.
+Row 1: Water Station (Водонапорная станция), a city service building, a large building for a 2x2 lot.
+Row 2: Kindergarten (Детский сад), a city service building.
+Row 3: School (Школа), a city service building, a large building for a 2x2 lot.
+Row 4: IT School «it-run» (IT-школа «it-run»), a city service building, a large building for a 2x2 lot.
 
 IMAGE 2:
-Row 1: Leafy Flagship (Флагман «Листик»), a business building, a large building for a 2x2 lot.
-Row 2: Zaryadik Kiosk (Киоск «Зарядик»), a business building.
-Row 3: Zaryadik Shop (Магазин «Зарядик»), a business building.
+Row 1: Post Office (Почта), a city service building.
+Row 2: Fire Station (Пожарная часть), a city service building, a large building for a 2x2 lot.
+Row 3: Police (Полиция), a city service building, a large building for a 2x2 lot.
+Row 4: Police Post (Пост полиции), a city service building.
 
 IMAGE 3:
-Row 1: Zaryadik Flagship (Флагман «Зарядик»), a business building, a large building for a 2x2 lot.
-Row 2: Nitka Kiosk (Киоск «Нитка»), a business building.
-Row 3: Nitka Shop (Магазин «Нитка»), a business building.
+Row 1: Watchtower (Дозорная башня), a city service building.
+Row 2: Sports Centre (Спорткомплекс), a city service building, a large building for a 2x2 lot.
+Row 3: Bank (Банк), a city service building, a large building for a 2x2 lot.
+Row 4: Shield Guards (Охрана «Щит»), a city service building.
 ```
 
 **Ночь (в том же чате):**
@@ -206,29 +216,30 @@ Now make a night version of each of these 3 images: exactly the same buildings i
 
 ## Сообщение 7
 
-Здания: `nitka_flag, pixelburger_kiosk, pixelburger_shop; pixelburger_flag, solar_panel, power_plant; water_station, kindergarten, school`
-
 ```
 Use the attached screenshot as the style reference: soft 3D city-builder render, warm sunny light from the top-left, rich colors, clean details.
 
-Generate 3 SEPARATE images, square 2048x2048, grid 3 columns x 3 rows. In every image: Flat solid pure magenta #FF00FF background everywhere, NO shadows on the ground, no ground tile, no grass plate, no road, no text, no letters or numbers on signs, no logos with words, no magenta or pink in the buildings. Camera: classic 2:1 isometric game view (about 30 degrees from above), the same angle for every building; the front corner of each building points straight down, the main entrance is on the LEFT front wall. Each building is centered in its own equal cell with empty magenta space around it, nothing touches the cell borders. Small details only right next to the walls.
+Generate 3 SEPARATE images, square 2048x2048, grid 3 columns x 4 rows (12 equal square cells). In every image: Flat solid pure magenta #FF00FF background everywhere, NO shadows on the ground, no ground tile, no grass plate, no road, no text, no letters or numbers on signs, no logos with words, no magenta or pink in the buildings. Camera: classic 2:1 isometric game view (about 30 degrees from above), the same angle for every building; the front corner of each building points straight down, the main entrance is on the LEFT front wall. Each building is centered in its own equal cell with empty magenta space around it, nothing touches the cell borders. Small details only right next to the walls.
 
 Each ROW is one building type and its 3 upgrade levels from left to right: level 1 basic, level 2 the same building improved (more details, plants, nicer materials), level 3 the same building grown bigger and grander. Keep the same colors and style across a row.
 
 IMAGE 1:
-Row 1: Nitka Flagship (Флагман «Нитка»), a business building, a large building for a 2x2 lot.
-Row 2: Pixelburger Kiosk (Киоск «Пиксельбургер»), a business building.
-Row 3: Pixelburger Shop (Магазин «Пиксельбургер»), a business building.
+Row 1: Prison (Тюрьма), a city service building, a large building for a 2x2 lot.
+Row 2: Library (Библиотека), a city service building, a large building for a 2x2 lot.
+Row 3: Courthouse (Суд), a city service building, a large building for a 2x2 lot.
+Row 4: Hospital (Больница), a city service building, a large building for a 2x2 lot.
 
 IMAGE 2:
-Row 1: Pixelburger Flagship (Флагман «Пиксельбургер»), a business building, a large building for a 2x2 lot.
-Row 2: Solar Panels (Солнечные панели), a city service building.
-Row 3: Power Plant (Электростанция), a city service building, a large building for a 2x2 lot.
+Row 1: Clinic (Поликлиника), a city service building.
+Row 2: Maternity Hospital (Роддом), a city service building, a large building for a 2x2 lot.
+Row 3: Bus Stop (Автобусная остановка), a city service building.
+Row 4: Simple Bus Shelter (Остановка-навес), a city service building.
 
 IMAGE 3:
-Row 1: Water Station (Водонапорная станция), a city service building, a large building for a 2x2 lot.
-Row 2: Kindergarten (Детский сад), a city service building.
-Row 3: School (Школа), a city service building, a large building for a 2x2 lot.
+Row 1: Glass Bus Stop (Стеклянная остановка), a city service building.
+Row 2: Bus Stop with Ads (Остановка с рекламой), a city service building.
+Row 3: Village Bus Stop (Деревенская остановка), a city service building.
+Row 4: Small TV Studio (Маленькая телестудия), a city service building, a large building for a 2x2 lot.
 ```
 
 **Ночь (в том же чате):**
@@ -239,29 +250,30 @@ Now make a night version of each of these 3 images: exactly the same buildings i
 
 ## Сообщение 8
 
-Здания: `it_run, post_office, fire_station; police, police_post, watchtower; gym, bank, security_office`
-
 ```
 Use the attached screenshot as the style reference: soft 3D city-builder render, warm sunny light from the top-left, rich colors, clean details.
 
-Generate 3 SEPARATE images, square 2048x2048, grid 3 columns x 3 rows. In every image: Flat solid pure magenta #FF00FF background everywhere, NO shadows on the ground, no ground tile, no grass plate, no road, no text, no letters or numbers on signs, no logos with words, no magenta or pink in the buildings. Camera: classic 2:1 isometric game view (about 30 degrees from above), the same angle for every building; the front corner of each building points straight down, the main entrance is on the LEFT front wall. Each building is centered in its own equal cell with empty magenta space around it, nothing touches the cell borders. Small details only right next to the walls.
+Generate 3 SEPARATE images, square 2048x2048, grid 3 columns x 4 rows (12 equal square cells). In every image: Flat solid pure magenta #FF00FF background everywhere, NO shadows on the ground, no ground tile, no grass plate, no road, no text, no letters or numbers on signs, no logos with words, no magenta or pink in the buildings. Camera: classic 2:1 isometric game view (about 30 degrees from above), the same angle for every building; the front corner of each building points straight down, the main entrance is on the LEFT front wall. Each building is centered in its own equal cell with empty magenta space around it, nothing touches the cell borders. Small details only right next to the walls.
 
 Each ROW is one building type and its 3 upgrade levels from left to right: level 1 basic, level 2 the same building improved (more details, plants, nicer materials), level 3 the same building grown bigger and grander. Keep the same colors and style across a row.
 
 IMAGE 1:
-Row 1: IT School «it-run» (IT-школа «it-run»), a city service building, a large building for a 2x2 lot.
-Row 2: Post Office (Почта), a city service building.
-Row 3: Fire Station (Пожарная часть), a city service building, a large building for a 2x2 lot.
+Row 1: Newsstand (Газетный киоск), a city service building.
+Row 2: Newspaper Office (Редакция газеты), a city service building, a large building for a 2x2 lot.
+Row 3: Garbage Depot (Станция вывоза мусора), a city service building, a large building for a 2x2 lot.
+Row 4: Metro Station (Станция метро), a city service building.
 
 IMAGE 2:
-Row 1: Police (Полиция), a city service building, a large building for a 2x2 lot.
-Row 2: Police Post (Пост полиции), a city service building.
-Row 3: Watchtower (Дозорная башня), a city service building.
+Row 1: Car Park (Парковка), a city service building, a large building for a 2x2 lot.
+Row 2: Multi-Storey Car Park (Многоэтажная парковка), a city service building, a large building for a 2x2 lot.
+Row 3: Automated Parking Tower (Автоматическая башня-парковка), a city service building.
+Row 4: Green Car Park (Зелёная парковка), a city service building, a large building for a 2x2 lot.
 
 IMAGE 3:
-Row 1: Sports Centre (Спорткомплекс), a city service building, a large building for a 2x2 lot.
-Row 2: Bank (Банк), a city service building, a large building for a 2x2 lot.
-Row 3: Shield Guards (Охрана «Щит»), a city service building.
+Row 1: Spiral Car Park (Круглая парковка-спираль), a city service building, a large building for a 2x2 lot.
+Row 2: Airport (Аэропорт), a city service building, a huge landmark for a 4x4 lot.
+Row 3: Farm (Ферма), a industrial building, a large building for a 2x2 lot.
+Row 4: Apiary (Пасека), a industrial building.
 ```
 
 **Ночь (в том же чате):**
@@ -272,29 +284,30 @@ Now make a night version of each of these 3 images: exactly the same buildings i
 
 ## Сообщение 9
 
-Здания: `prison, library, court; hospital, clinic, maternity; bus_stop, bus_stop_simple, bus_stop_modern`
-
 ```
 Use the attached screenshot as the style reference: soft 3D city-builder render, warm sunny light from the top-left, rich colors, clean details.
 
-Generate 3 SEPARATE images, square 2048x2048, grid 3 columns x 3 rows. In every image: Flat solid pure magenta #FF00FF background everywhere, NO shadows on the ground, no ground tile, no grass plate, no road, no text, no letters or numbers on signs, no logos with words, no magenta or pink in the buildings. Camera: classic 2:1 isometric game view (about 30 degrees from above), the same angle for every building; the front corner of each building points straight down, the main entrance is on the LEFT front wall. Each building is centered in its own equal cell with empty magenta space around it, nothing touches the cell borders. Small details only right next to the walls.
+Generate 3 SEPARATE images, square 2048x2048, grid 3 columns x 4 rows (12 equal square cells). In every image: Flat solid pure magenta #FF00FF background everywhere, NO shadows on the ground, no ground tile, no grass plate, no road, no text, no letters or numbers on signs, no logos with words, no magenta or pink in the buildings. Camera: classic 2:1 isometric game view (about 30 degrees from above), the same angle for every building; the front corner of each building points straight down, the main entrance is on the LEFT front wall. Each building is centered in its own equal cell with empty magenta space around it, nothing touches the cell borders. Small details only right next to the walls.
 
 Each ROW is one building type and its 3 upgrade levels from left to right: level 1 basic, level 2 the same building improved (more details, plants, nicer materials), level 3 the same building grown bigger and grander. Keep the same colors and style across a row.
 
 IMAGE 1:
-Row 1: Prison (Тюрьма), a city service building, a large building for a 2x2 lot.
-Row 2: Library (Библиотека), a city service building, a large building for a 2x2 lot.
-Row 3: Courthouse (Суд), a city service building, a large building for a 2x2 lot.
+Row 1: Orchard (Сад), a industrial building, a large building for a 2x2 lot.
+Row 2: Poultry Farm (Птичник), a industrial building, a large building for a 2x2 lot.
+Row 3: Greenhouse (Теплица), a industrial building, a large building for a 2x2 lot.
+Row 4: Melon Field (Бахча), a industrial building, a large building for a 2x2 lot.
 
 IMAGE 2:
-Row 1: Hospital (Больница), a city service building, a large building for a 2x2 lot.
-Row 2: Clinic (Поликлиника), a city service building.
-Row 3: Maternity Hospital (Роддом), a city service building, a large building for a 2x2 lot.
+Row 1: Warehouse (Склад), a industrial building, a large building for a 2x2 lot.
+Row 2: Ranch (Ранчо), a industrial building, a large building for a 2x2 lot.
+Row 3: Vineyard (Виноградник), a industrial building, a large building for a 2x2 lot.
+Row 4: Windmill (Мельница), a industrial building, a large building for a 2x2 lot.
 
 IMAGE 3:
-Row 1: Bus Stop (Автобусная остановка), a city service building.
-Row 2: Simple Bus Shelter (Остановка-навес), a city service building.
-Row 3: Glass Bus Stop (Стеклянная остановка), a city service building.
+Row 1: Fish Farm (Рыбное хозяйство), a industrial building, a large building for a 2x2 lot.
+Row 2: Dairy (Молочная ферма), a industrial building, a very large building for a 3x3 lot.
+Row 3: Sawmill (Лесопилка), a industrial building, a large building for a 2x2 lot.
+Row 4: Workshop (Мастерская), a industrial building, a large building for a 2x2 lot.
 ```
 
 **Ночь (в том же чате):**
@@ -305,29 +318,30 @@ Now make a night version of each of these 3 images: exactly the same buildings i
 
 ## Сообщение 10
 
-Здания: `bus_stop_ad, bus_stop_village, tv_studio; newsstand, newspaper, garbage_depot; metro_station, parking, parking_deck`
-
 ```
 Use the attached screenshot as the style reference: soft 3D city-builder render, warm sunny light from the top-left, rich colors, clean details.
 
-Generate 3 SEPARATE images, square 2048x2048, grid 3 columns x 3 rows. In every image: Flat solid pure magenta #FF00FF background everywhere, NO shadows on the ground, no ground tile, no grass plate, no road, no text, no letters or numbers on signs, no logos with words, no magenta or pink in the buildings. Camera: classic 2:1 isometric game view (about 30 degrees from above), the same angle for every building; the front corner of each building points straight down, the main entrance is on the LEFT front wall. Each building is centered in its own equal cell with empty magenta space around it, nothing touches the cell borders. Small details only right next to the walls.
+Generate 3 SEPARATE images, square 2048x2048, grid 3 columns x 4 rows (12 equal square cells). In every image: Flat solid pure magenta #FF00FF background everywhere, NO shadows on the ground, no ground tile, no grass plate, no road, no text, no letters or numbers on signs, no logos with words, no magenta or pink in the buildings. Camera: classic 2:1 isometric game view (about 30 degrees from above), the same angle for every building; the front corner of each building points straight down, the main entrance is on the LEFT front wall. Each building is centered in its own equal cell with empty magenta space around it, nothing touches the cell borders. Small details only right next to the walls.
 
 Each ROW is one building type and its 3 upgrade levels from left to right: level 1 basic, level 2 the same building improved (more details, plants, nicer materials), level 3 the same building grown bigger and grander. Keep the same colors and style across a row.
 
 IMAGE 1:
-Row 1: Bus Stop with Ads (Остановка с рекламой), a city service building.
-Row 2: Village Bus Stop (Деревенская остановка), a city service building.
-Row 3: Small TV Studio (Маленькая телестудия), a city service building, a large building for a 2x2 lot.
+Row 1: Textile Mill (Текстильная фабрика), a industrial building, a large building for a 2x2 lot.
+Row 2: Factory (Фабрика), a industrial building, a large building for a 2x2 lot.
+Row 3: Museum (Музей), a leisure place, a large building for a 2x2 lot.
+Row 4: Ancient Temple (Античный храм), a leisure place, a large building for a 2x2 lot.
 
 IMAGE 2:
-Row 1: Newsstand (Газетный киоск), a city service building.
-Row 2: Newspaper Office (Редакция газеты), a city service building, a large building for a 2x2 lot.
-Row 3: Garbage Depot (Станция вывоза мусора), a city service building, a large building for a 2x2 lot.
+Row 1: Domed Mausoleum (Мавзолей с куполом), a leisure place, a large building for a 2x2 lot.
+Row 2: Pagoda (Пагода), a leisure place, a large building for a 2x2 lot.
+Row 3: Night Club (Ночной клуб), a leisure place, a large building for a 2x2 lot.
+Row 4: Night Market (Ночной рынок), a leisure place, a large building for a 2x2 lot.
 
 IMAGE 3:
-Row 1: Metro Station (Станция метро), a city service building.
-Row 2: Car Park (Парковка), a city service building, a large building for a 2x2 lot.
-Row 3: Multi-Storey Car Park (Многоэтажная парковка), a city service building, a large building for a 2x2 lot.
+Row 1: Karaoke Bar (Караоке-бар), a leisure place, a large building for a 2x2 lot.
+Row 2: Bowling Alley (Боулинг), a leisure place, a large building for a 2x2 lot.
+Row 3: Mini Golf (Мини-гольф), a leisure place, a large building for a 2x2 lot.
+Row 4: Open-Air Stage (Летняя сцена), a leisure place, a large building for a 2x2 lot.
 ```
 
 **Ночь (в том же чате):**
@@ -338,29 +352,30 @@ Now make a night version of each of these 3 images: exactly the same buildings i
 
 ## Сообщение 11
 
-Здания: `parking_tower, parking_green, parking_spiral; airport, farm, apiary; orchard, chicken_farm, greenhouse`
-
 ```
 Use the attached screenshot as the style reference: soft 3D city-builder render, warm sunny light from the top-left, rich colors, clean details.
 
-Generate 3 SEPARATE images, square 2048x2048, grid 3 columns x 3 rows. In every image: Flat solid pure magenta #FF00FF background everywhere, NO shadows on the ground, no ground tile, no grass plate, no road, no text, no letters or numbers on signs, no logos with words, no magenta or pink in the buildings. Camera: classic 2:1 isometric game view (about 30 degrees from above), the same angle for every building; the front corner of each building points straight down, the main entrance is on the LEFT front wall. Each building is centered in its own equal cell with empty magenta space around it, nothing touches the cell borders. Small details only right next to the walls.
+Generate 3 SEPARATE images, square 2048x2048, grid 3 columns x 4 rows (12 equal square cells). In every image: Flat solid pure magenta #FF00FF background everywhere, NO shadows on the ground, no ground tile, no grass plate, no road, no text, no letters or numbers on signs, no logos with words, no magenta or pink in the buildings. Camera: classic 2:1 isometric game view (about 30 degrees from above), the same angle for every building; the front corner of each building points straight down, the main entrance is on the LEFT front wall. Each building is centered in its own equal cell with empty magenta space around it, nothing touches the cell borders. Small details only right next to the walls.
 
 Each ROW is one building type and its 3 upgrade levels from left to right: level 1 basic, level 2 the same building improved (more details, plants, nicer materials), level 3 the same building grown bigger and grander. Keep the same colors and style across a row.
 
 IMAGE 1:
-Row 1: Automated Parking Tower (Автоматическая башня-парковка), a city service building.
-Row 2: Green Car Park (Зелёная парковка), a city service building, a large building for a 2x2 lot.
-Row 3: Spiral Car Park (Круглая парковка-спираль), a city service building, a large building for a 2x2 lot.
+Row 1: Skate Park (Скейт-парк), a leisure place, a large building for a 2x2 lot.
+Row 2: small street kiosk of the brand selling sweet shops, brand color #e87aa8, emblem a heart.
+Row 3: brand shop on the corner of the brand selling sweet shops, brand color #e87aa8, emblem a heart.
+Row 4: big flagship store with a small parking lot and a tall advertising pylon (no letters) of the brand selling sweet shops, brand color #e87aa8, emblem a heart.
 
 IMAGE 2:
-Row 1: Airport (Аэропорт), a city service building, a huge landmark for a 4x4 lot.
-Row 2: Farm (Ферма), a industrial building, a large building for a 2x2 lot.
-Row 3: Apiary (Пасека), a industrial building.
+Row 1: small street kiosk of the brand selling coffee houses, brand color #2a7a6a, emblem a coffee cup.
+Row 2: brand shop on the corner of the brand selling coffee houses, brand color #2a7a6a, emblem a coffee cup.
+Row 3: big flagship store with a small parking lot and a tall advertising pylon (no letters) of the brand selling coffee houses, brand color #2a7a6a, emblem a coffee cup.
+Row 4: small street kiosk of the brand selling grocery stores, brand color #3a9a4a, emblem a green leaf.
 
 IMAGE 3:
-Row 1: Orchard (Сад), a industrial building, a large building for a 2x2 lot.
-Row 2: Poultry Farm (Птичник), a industrial building, a large building for a 2x2 lot.
-Row 3: Greenhouse (Теплица), a industrial building, a large building for a 2x2 lot.
+Row 1: brand shop on the corner of the brand selling grocery stores, brand color #3a9a4a, emblem a green leaf.
+Row 2: big flagship store with a small parking lot and a tall advertising pylon (no letters) of the brand selling grocery stores, brand color #3a9a4a, emblem a green leaf.
+Row 3: small street kiosk of the brand selling electronics stores, brand color #2a5ad8, emblem a lightning bolt.
+Row 4: brand shop on the corner of the brand selling electronics stores, brand color #2a5ad8, emblem a lightning bolt.
 ```
 
 **Ночь (в том же чате):**
@@ -371,222 +386,20 @@ Now make a night version of each of these 3 images: exactly the same buildings i
 
 ## Сообщение 12
 
-Здания: `melon_field, warehouse, ranch; vineyard, windmill, fish_farm; dairy, sawmill, workshop`
-
 ```
 Use the attached screenshot as the style reference: soft 3D city-builder render, warm sunny light from the top-left, rich colors, clean details.
 
-Generate 3 SEPARATE images, square 2048x2048, grid 3 columns x 3 rows. In every image: Flat solid pure magenta #FF00FF background everywhere, NO shadows on the ground, no ground tile, no grass plate, no road, no text, no letters or numbers on signs, no logos with words, no magenta or pink in the buildings. Camera: classic 2:1 isometric game view (about 30 degrees from above), the same angle for every building; the front corner of each building points straight down, the main entrance is on the LEFT front wall. Each building is centered in its own equal cell with empty magenta space around it, nothing touches the cell borders. Small details only right next to the walls.
+Generate 2 SEPARATE images, square 2048x2048, grid 3 columns x 4 rows (12 equal square cells). In every image: Flat solid pure magenta #FF00FF background everywhere, NO shadows on the ground, no ground tile, no grass plate, no road, no text, no letters or numbers on signs, no logos with words, no magenta or pink in the buildings. Camera: classic 2:1 isometric game view (about 30 degrees from above), the same angle for every building; the front corner of each building points straight down, the main entrance is on the LEFT front wall. Each building is centered in its own equal cell with empty magenta space around it, nothing touches the cell borders. Small details only right next to the walls.
 
 Each ROW is one building type and its 3 upgrade levels from left to right: level 1 basic, level 2 the same building improved (more details, plants, nicer materials), level 3 the same building grown bigger and grander. Keep the same colors and style across a row.
 
 IMAGE 1:
-Row 1: Melon Field (Бахча), a industrial building, a large building for a 2x2 lot.
-Row 2: Warehouse (Склад), a industrial building, a large building for a 2x2 lot.
-Row 3: Ranch (Ранчо), a industrial building, a large building for a 2x2 lot.
+Row 1: big flagship store with a small parking lot and a tall advertising pylon (no letters) of the brand selling electronics stores, brand color #2a5ad8, emblem a lightning bolt.
+Row 2: small street kiosk of the brand selling clothing stores, brand color #7a3a9a, emblem a diamond.
+Row 3: brand shop on the corner of the brand selling clothing stores, brand color #7a3a9a, emblem a diamond.
+Row 4: big flagship store with a small parking lot and a tall advertising pylon (no letters) of the brand selling clothing stores, brand color #7a3a9a, emblem a diamond.
 
 IMAGE 2:
-Row 1: Vineyard (Виноградник), a industrial building, a large building for a 2x2 lot.
-Row 2: Windmill (Мельница), a industrial building, a large building for a 2x2 lot.
-Row 3: Fish Farm (Рыбное хозяйство), a industrial building, a large building for a 2x2 lot.
-
-IMAGE 3:
-Row 1: Dairy (Молочная ферма), a industrial building, a very large building for a 3x3 lot.
-Row 2: Sawmill (Лесопилка), a industrial building, a large building for a 2x2 lot.
-Row 3: Workshop (Мастерская), a industrial building, a large building for a 2x2 lot.
-```
-
-**Ночь (в том же чате):**
-
-```
-Now make a night version of each of these 3 images: exactly the same buildings in the same positions, same magenta background. Dark blue night light on the walls and roofs, warm yellow light glowing in every window and lamp. Change nothing else.
-```
-
-## Сообщение 13
-
-Здания: `textile_mill, factory, museum; ancient_temple, mausoleum, pagoda; nightclub, night_market, karaoke`
-
-```
-Use the attached screenshot as the style reference: soft 3D city-builder render, warm sunny light from the top-left, rich colors, clean details.
-
-Generate 3 SEPARATE images, square 2048x2048, grid 3 columns x 3 rows. In every image: Flat solid pure magenta #FF00FF background everywhere, NO shadows on the ground, no ground tile, no grass plate, no road, no text, no letters or numbers on signs, no logos with words, no magenta or pink in the buildings. Camera: classic 2:1 isometric game view (about 30 degrees from above), the same angle for every building; the front corner of each building points straight down, the main entrance is on the LEFT front wall. Each building is centered in its own equal cell with empty magenta space around it, nothing touches the cell borders. Small details only right next to the walls.
-
-Each ROW is one building type and its 3 upgrade levels from left to right: level 1 basic, level 2 the same building improved (more details, plants, nicer materials), level 3 the same building grown bigger and grander. Keep the same colors and style across a row.
-
-IMAGE 1:
-Row 1: Textile Mill (Текстильная фабрика), a industrial building, a large building for a 2x2 lot.
-Row 2: Factory (Фабрика), a industrial building, a large building for a 2x2 lot.
-Row 3: Museum (Музей), a leisure place, a large building for a 2x2 lot.
-
-IMAGE 2:
-Row 1: Ancient Temple (Античный храм), a leisure place, a large building for a 2x2 lot.
-Row 2: Domed Mausoleum (Мавзолей с куполом), a leisure place, a large building for a 2x2 lot.
-Row 3: Pagoda (Пагода), a leisure place, a large building for a 2x2 lot.
-
-IMAGE 3:
-Row 1: Night Club (Ночной клуб), a leisure place, a large building for a 2x2 lot.
-Row 2: Night Market (Ночной рынок), a leisure place, a large building for a 2x2 lot.
-Row 3: Karaoke Bar (Караоке-бар), a leisure place, a large building for a 2x2 lot.
-```
-
-**Ночь (в том же чате):**
-
-```
-Now make a night version of each of these 3 images: exactly the same buildings in the same positions, same magenta background. Dark blue night light on the walls and roofs, warm yellow light glowing in every window and lamp. Change nothing else.
-```
-
-## Сообщение 14
-
-Здания: `bowling, mini_golf, open_stage; skate_park, flowerbed, bench; gazebo, picnic, flag_pole`
-
-```
-Use the attached screenshot as the style reference: soft 3D city-builder render, warm sunny light from the top-left, rich colors, clean details.
-
-Generate 3 SEPARATE images, square 2048x2048, grid 3 columns x 3 rows. In every image: Flat solid pure magenta #FF00FF background everywhere, NO shadows on the ground, no ground tile, no grass plate, no road, no text, no letters or numbers on signs, no logos with words, no magenta or pink in the buildings. Camera: classic 2:1 isometric game view (about 30 degrees from above), the same angle for every building; the front corner of each building points straight down, the main entrance is on the LEFT front wall. Each building is centered in its own equal cell with empty magenta space around it, nothing touches the cell borders. Small details only right next to the walls.
-
-Each ROW is one building type and its 3 upgrade levels from left to right: level 1 basic, level 2 the same building improved (more details, plants, nicer materials), level 3 the same building grown bigger and grander. Keep the same colors and style across a row.
-
-IMAGE 1:
-Row 1: Bowling Alley (Боулинг), a leisure place, a large building for a 2x2 lot.
-Row 2: Mini Golf (Мини-гольф), a leisure place, a large building for a 2x2 lot.
-Row 3: Open-Air Stage (Летняя сцена), a leisure place, a large building for a 2x2 lot.
-
-IMAGE 2:
-Row 1: Skate Park (Скейт-парк), a leisure place, a large building for a 2x2 lot.
-Row 2: Flower Garden (Цветник), a park and street decoration.
-Row 3: small cosy square with benches, flower pots and a lamp on paving stones.
-
-IMAGE 3:
-Row 1: Gazebo (Беседка), a park and street decoration.
-Row 2: Picnic Spot (Место для пикника), a park and street decoration.
-Row 3: Flagpole (Флагшток), a park and street decoration.
-```
-
-**Ночь (в том же чате):**
-
-```
-Now make a night version of each of these 3 images: exactly the same buildings in the same positions, same magenta background. Dark blue night light on the walls and roofs, warm yellow light glowing in every window and lamp. Change nothing else.
-```
-
-## Сообщение 15
-
-Здания: `bike_rental, playground, fountain; park, pond, plaza; statue, art_sculpture, clock_tower`
-
-```
-Use the attached screenshot as the style reference: soft 3D city-builder render, warm sunny light from the top-left, rich colors, clean details.
-
-Generate 3 SEPARATE images, square 2048x2048, grid 3 columns x 3 rows. In every image: Flat solid pure magenta #FF00FF background everywhere, NO shadows on the ground, no ground tile, no grass plate, no road, no text, no letters or numbers on signs, no logos with words, no magenta or pink in the buildings. Camera: classic 2:1 isometric game view (about 30 degrees from above), the same angle for every building; the front corner of each building points straight down, the main entrance is on the LEFT front wall. Each building is centered in its own equal cell with empty magenta space around it, nothing touches the cell borders. Small details only right next to the walls.
-
-Each ROW is one building type and its 3 upgrade levels from left to right: level 1 basic, level 2 the same building improved (more details, plants, nicer materials), level 3 the same building grown bigger and grander. Keep the same colors and style across a row.
-
-IMAGE 1:
-Row 1: Bike Rental (Прокат велосипедов), a park and street decoration.
-Row 2: Playground (Детская площадка), a park and street decoration.
-Row 3: Fountain (Фонтан), a park and street decoration.
-
-IMAGE 2:
-Row 1: Park (Парк), a park and street decoration, a large building for a 2x2 lot.
-Row 2: Pond (Пруд), a park and street decoration, a large building for a 2x2 lot.
-Row 3: Plaza (Площадь), a park and street decoration, a large building for a 2x2 lot.
-
-IMAGE 3:
-Row 1: Statue (Статуя), a park and street decoration.
-Row 2: Art Sculpture (Арт-объект), a park and street decoration.
-Row 3: Clock Tower (Часовая башня), a park and street decoration.
-```
-
-**Ночь (в том же чате):**
-
-```
-Now make a night version of each of these 3 images: exactly the same buildings in the same positions, same magenta background. Dark blue night light on the walls and roofs, warm yellow light glowing in every window and lamp. Change nothing else.
-```
-
-## Сообщение 16
-
-Здания: `triumph_arch, minaret, site_small; site_house, site_crane, beach_umbrella; lifeguard_tower`
-
-```
-Use the attached screenshot as the style reference: soft 3D city-builder render, warm sunny light from the top-left, rich colors, clean details.
-
-Generate 3 SEPARATE images, square 2048x2048, grid 3 columns x 3 rows. In every image: Flat solid pure magenta #FF00FF background everywhere, NO shadows on the ground, no ground tile, no grass plate, no road, no text, no letters or numbers on signs, no logos with words, no magenta or pink in the buildings. Camera: classic 2:1 isometric game view (about 30 degrees from above), the same angle for every building; the front corner of each building points straight down, the main entrance is on the LEFT front wall. Each building is centered in its own equal cell with empty magenta space around it, nothing touches the cell borders. Small details only right next to the walls.
-
-Each ROW is one building type and its 3 upgrade levels from left to right: level 1 basic, level 2 the same building improved (more details, plants, nicer materials), level 3 the same building grown bigger and grander. Keep the same colors and style across a row.
-
-IMAGE 1:
-Row 1: Triumphal Arch (Триумфальная арка), a park and street decoration.
-Row 2: Minaret (Минарет), a park and street decoration.
-Row 3: construction site: a low brick wall being laid, bricks on pallets, a cement mixer.
-
-IMAGE 2:
-Row 1: unfinished house: brick walls without a roof, scaffolding, stacks of planks, a large building for a 2x2 lot.
-Row 2: big construction site with a yellow tower crane, concrete frame, fences, a large building for a 2x2 lot.
-Row 3: Beach Umbrella (Пляжный зонт), a park and street decoration.
-
-IMAGE 3:
-Row 1: Lifeguard Tower (Спасательная вышка), a park and street decoration.
-```
-
-**Ночь (в том же чате):**
-
-```
-Now make a night version of each of these 3 images: exactly the same buildings in the same positions, same magenta background. Dark blue night light on the walls and roofs, warm yellow light glowing in every window and lamp. Change nothing else.
-```
-
-## Сообщение 17
-
-Здания: `ezhik_kiosk, ezhik_shop, ezhik_flag; kot_kiosk, kot_shop, kot_flag; listik_kiosk, listik_shop, listik_flag`
-
-```
-Use the attached screenshot as the style reference: soft 3D city-builder render, warm sunny light from the top-left, rich colors, clean details.
-
-Generate 3 SEPARATE images, square 2048x2048, grid 3 columns x 3 rows. In every image: Flat solid pure magenta #FF00FF background everywhere, NO shadows on the ground, no ground tile, no grass plate, no road, no text, no letters or numbers on signs, no logos with words, no magenta or pink in the buildings. Camera: classic 2:1 isometric game view (about 30 degrees from above), the same angle for every building; the front corner of each building points straight down, the main entrance is on the LEFT front wall. Each building is centered in its own equal cell with empty magenta space around it, nothing touches the cell borders. Small details only right next to the walls.
-
-Each ROW is one building type and its 3 upgrade levels from left to right: level 1 basic, level 2 the same building improved (more details, plants, nicer materials), level 3 the same building grown bigger and grander. Keep the same colors and style across a row.
-
-IMAGE 1:
-Row 1: small street kiosk of the brand selling sweet shops, brand color #e87aa8, emblem a heart.
-Row 2: brand shop on the corner of the brand selling sweet shops, brand color #e87aa8, emblem a heart.
-Row 3: big flagship store with a small parking lot and a tall advertising pylon (no letters) of the brand selling sweet shops, brand color #e87aa8, emblem a heart.
-
-IMAGE 2:
-Row 1: small street kiosk of the brand selling coffee houses, brand color #2a7a6a, emblem a coffee cup.
-Row 2: brand shop on the corner of the brand selling coffee houses, brand color #2a7a6a, emblem a coffee cup.
-Row 3: big flagship store with a small parking lot and a tall advertising pylon (no letters) of the brand selling coffee houses, brand color #2a7a6a, emblem a coffee cup.
-
-IMAGE 3:
-Row 1: small street kiosk of the brand selling grocery stores, brand color #3a9a4a, emblem a green leaf.
-Row 2: brand shop on the corner of the brand selling grocery stores, brand color #3a9a4a, emblem a green leaf.
-Row 3: big flagship store with a small parking lot and a tall advertising pylon (no letters) of the brand selling grocery stores, brand color #3a9a4a, emblem a green leaf.
-```
-
-**Ночь (в том же чате):**
-
-```
-Now make a night version of each of these 3 images: exactly the same buildings in the same positions, same magenta background. Dark blue night light on the walls and roofs, warm yellow light glowing in every window and lamp. Change nothing else.
-```
-
-## Сообщение 18
-
-Здания: `zaryadik_kiosk, zaryadik_shop, zaryadik_flag; nitka_kiosk, nitka_shop, nitka_flag; pixelburger_kiosk, pixelburger_shop, pixelburger_flag`
-
-```
-Use the attached screenshot as the style reference: soft 3D city-builder render, warm sunny light from the top-left, rich colors, clean details.
-
-Generate 3 SEPARATE images, square 2048x2048, grid 3 columns x 3 rows. In every image: Flat solid pure magenta #FF00FF background everywhere, NO shadows on the ground, no ground tile, no grass plate, no road, no text, no letters or numbers on signs, no logos with words, no magenta or pink in the buildings. Camera: classic 2:1 isometric game view (about 30 degrees from above), the same angle for every building; the front corner of each building points straight down, the main entrance is on the LEFT front wall. Each building is centered in its own equal cell with empty magenta space around it, nothing touches the cell borders. Small details only right next to the walls.
-
-Each ROW is one building type and its 3 upgrade levels from left to right: level 1 basic, level 2 the same building improved (more details, plants, nicer materials), level 3 the same building grown bigger and grander. Keep the same colors and style across a row.
-
-IMAGE 1:
-Row 1: small street kiosk of the brand selling electronics stores, brand color #2a5ad8, emblem a lightning bolt.
-Row 2: brand shop on the corner of the brand selling electronics stores, brand color #2a5ad8, emblem a lightning bolt.
-Row 3: big flagship store with a small parking lot and a tall advertising pylon (no letters) of the brand selling electronics stores, brand color #2a5ad8, emblem a lightning bolt.
-
-IMAGE 2:
-Row 1: small street kiosk of the brand selling clothing stores, brand color #7a3a9a, emblem a diamond.
-Row 2: brand shop on the corner of the brand selling clothing stores, brand color #7a3a9a, emblem a diamond.
-Row 3: big flagship store with a small parking lot and a tall advertising pylon (no letters) of the brand selling clothing stores, brand color #7a3a9a, emblem a diamond.
-
-IMAGE 3:
 Row 1: small street kiosk of the brand selling burger bars, brand color #d83a2a, emblem a star.
 Row 2: brand shop on the corner of the brand selling burger bars, brand color #d83a2a, emblem a star.
 Row 3: big flagship store with a small parking lot and a tall advertising pylon (no letters) of the brand selling burger bars, brand color #d83a2a, emblem a star.
@@ -595,12 +408,10 @@ Row 3: big flagship store with a small parking lot and a tall advertising pylon 
 **Ночь (в том же чате):**
 
 ```
-Now make a night version of each of these 3 images: exactly the same buildings in the same positions, same magenta background. Dark blue night light on the walls and roofs, warm yellow light glowing in every window and lamp. Change nothing else.
+Now make a night version of each of these 2 images: exactly the same buildings in the same positions, same magenta background. Dark blue night light on the walls and roofs, warm yellow light glowing in every window and lamp. Change nothing else.
 ```
 
-## Сообщение 19 (высокие здания)
-
-Здания: `panel_block, condo; highrise, round_tower; tower, deco_tower`
+## Сообщение 13 (высокие здания)
 
 ```
 Use the attached screenshot as the style reference: soft 3D city-builder render, warm sunny light from the top-left, rich colors, clean details.
@@ -628,9 +439,7 @@ Row 2: Art Deco tower, golden beige stone, stepped setbacks, decorative golden c
 Now make a night version of each of these 3 images: exactly the same buildings in the same positions, same magenta background. Dark blue night light on the walls and roofs, warm yellow light glowing in every window and lamp. Change nothing else.
 ```
 
-## Сообщение 20 (высокие здания)
-
-Здания: `stack_tower, sky_villa; twin_towers, sky_home; dushanbe_home, office`
+## Сообщение 14 (высокие здания)
 
 ```
 Use the attached screenshot as the style reference: soft 3D city-builder render, warm sunny light from the top-left, rich colors, clean details.
@@ -658,9 +467,7 @@ Row 2: Office Block (Бизнес-центр), a business building, a large buil
 Now make a night version of each of these 3 images: exactly the same buildings in the same positions, same magenta background. Dark blue night light on the walls and roofs, warm yellow light glowing in every window and lamp. Change nothing else.
 ```
 
-## Сообщение 21 (высокие здания)
-
-Здания: `hotel, mall; sky_office, sky_heli; tower_stepped, tower_twin`
+## Сообщение 15 (высокие здания)
 
 ```
 Use the attached screenshot as the style reference: soft 3D city-builder render, warm sunny light from the top-left, rich colors, clean details.
@@ -688,9 +495,7 @@ Row 2: Twin Towers (Башни-близнецы), a business building, a very la
 Now make a night version of each of these 3 images: exactly the same buildings in the same positions, same magenta background. Dark blue night light on the walls and roofs, warm yellow light glowing in every window and lamp. Change nothing else.
 ```
 
-## Сообщение 22 (высокие здания)
-
-Здания: `tower_pyramid, tower_gold; tower_green, tower_deco; tower_wind, tower_dome`
+## Сообщение 16 (высокие здания)
 
 ```
 Use the attached screenshot as the style reference: soft 3D city-builder render, warm sunny light from the top-left, rich colors, clean details.
@@ -718,9 +523,7 @@ Row 2: Observatory Tower (Башня с обсерваторией), a business 
 Now make a night version of each of these 3 images: exactly the same buildings in the same positions, same magenta background. Dark blue night light on the walls and roofs, warm yellow light glowing in every window and lamp. Change nothing else.
 ```
 
-## Сообщение 23 (высокие здания)
-
-Здания: `tower_slim, tower_cross; tower_sail, tower_ring; tower_solar, tower_tripod`
+## Сообщение 17 (высокие здания)
 
 ```
 Use the attached screenshot as the style reference: soft 3D city-builder render, warm sunny light from the top-left, rich colors, clean details.
@@ -748,9 +551,7 @@ Row 2: Trio Tower (Тройная башня), a business building, a very large
 Now make a night version of each of these 3 images: exactly the same buildings in the same positions, same magenta background. Dark blue night light on the walls and roofs, warm yellow light glowing in every window and lamp. Change nothing else.
 ```
 
-## Сообщение 24 (высокие здания)
-
-Здания: `tower_crown, dushanbe_tower; hotel_resort, hotel_palace; hotel_sail, hotel_grand`
+## Сообщение 18 (высокие здания)
 
 ```
 Use the attached screenshot as the style reference: soft 3D city-builder render, warm sunny light from the top-left, rich colors, clean details.
@@ -778,9 +579,7 @@ Row 2: Grand Hotel (Гранд-отель), a business building, a very large bu
 Now make a night version of each of these 3 images: exactly the same buildings in the same positions, same magenta background. Dark blue night light on the walls and roofs, warm yellow light glowing in every window and lamp. Change nothing else.
 ```
 
-## Сообщение 25 (высокие здания)
-
-Здания: `sport_tower, town_hall; tv_center, tv_tower; recycling_plant, car_plant`
+## Сообщение 19 (высокие здания)
 
 ```
 Use the attached screenshot as the style reference: soft 3D city-builder render, warm sunny light from the top-left, rich colors, clean details.
@@ -808,9 +607,7 @@ Row 2: Car Plant (Автозавод), a industrial building, a very large build
 Now make a night version of each of these 3 images: exactly the same buildings in the same positions, same magenta background. Dark blue night light on the walls and roofs, warm yellow light glowing in every window and lamp. Change nothing else.
 ```
 
-## Сообщение 26 (высокие здания)
-
-Здания: `logistics, castle; khujand_fortress, zoo; funfair, stadium`
+## Сообщение 20 (высокие здания)
 
 ```
 Use the attached screenshot as the style reference: soft 3D city-builder render, warm sunny light from the top-left, rich colors, clean details.
@@ -837,3 +634,121 @@ Row 2: Stadium (Стадион), a leisure place, a very large building for a 3x
 ```
 Now make a night version of each of these 3 images: exactly the same buildings in the same positions, same magenta background. Dark blue night light on the walls and roofs, warm yellow light glowing in every window and lamp. Change nothing else.
 ```
+
+## Сообщение 21 (украшения, фонари, стройки — без ночи)
+
+```
+Use the attached screenshot as the style reference: soft 3D city-builder render, warm sunny light from the top-left, rich colors, clean details.
+
+Generate 2 SEPARATE images, square 2048x2048, grid 4 columns x 4 rows (16 equal square cells). In every image: Flat solid pure magenta #FF00FF background everywhere, NO shadows on the ground, no ground tile, no grass plate, no road, no text, no letters or numbers on signs, no logos with words, no magenta or pink in the buildings. Camera: classic 2:1 isometric game view (about 30 degrees from above), the same angle for every building; the front corner of each building points straight down, the main entrance is on the LEFT front wall. Each building is centered in its own equal cell with empty magenta space around it, nothing touches the cell borders. Small details only right next to the walls.
+
+Each cell is ONE separate object (no upgrade levels), all at the same scale as they would stand in one city, centered in its own equal square cell.
+
+IMAGE 1:
+1 Flower Garden (Цветник);
+2 small cosy square with benches, flower pots and a lamp on paving stones;
+3 Gazebo (Беседка);
+4 Picnic Spot (Место для пикника);
+5 Flagpole (Флагшток);
+6 Bike Rental (Прокат велосипедов);
+7 Art Sculpture (Арт-объект);
+8 Playground (Детская площадка);
+9 Fountain (Фонтан);
+10 Park (Парк);
+11 Pond (Пруд);
+12 Plaza (Площадь);
+13 Statue (Статуя);
+14 Beach Umbrella (Пляжный зонт);
+15 Lifeguard Tower (Спасательная вышка);
+16 Clock Tower (Часовая башня);
+
+IMAGE 2:
+1 Triumphal Arch (Триумфальная арка);
+2 Minaret (Минарет);
+3 construction site: a low brick wall being laid, bricks on pallets, a cement mixer;
+4 unfinished house: brick walls without a roof, scaffolding, stacks of planks;
+5 big construction site with a yellow tower crane, concrete frame, fences;
+6 bus stop shelter with a bench and a glass roof;
+7 classic black cast-iron street lamp;
+8 modern slim grey street lamp with an LED head;
+9 old lantern street lamp on a carved post;
+10 traffic light on a pole;
+11 small A-frame sale sign board without letters;
+12 construction scaffolding with green safety net for a small 1x1 lot;
+13 construction scaffolding with green safety net and a small crane for a 2x2 lot;
+14 big construction site with scaffolding and a tower crane for a 3x3 lot;
+15 huge construction site with two tower cranes for a 4x4 lot;
+16 a few protest placards on sticks without letters;
+```
+
+## Сообщение 22 (машины — без ночи)
+
+```
+Use the attached screenshot as the style reference: soft 3D city-builder render, warm sunny light from the top-left, rich colors, clean details.
+
+Generate 3 SEPARATE images, square 2048x2048, grid 4 columns x 4 rows (16 equal square cells). In every image: Flat solid pure magenta #FF00FF background everywhere, NO shadows on the ground, no ground tile, no grass plate, no road, no text, no letters or numbers on signs, no logos with words, no magenta or pink in the buildings. Camera: classic 2:1 isometric game view (about 30 degrees from above), the same angle for every building; the front corner of each building points straight down, every vehicle is about the same scale as a real car next to a small house. Each building is centered in its own equal cell with empty magenta space around it, nothing touches the cell borders. Small details only right next to the walls.
+
+Each cell is ONE separate object (no upgrade levels), all at the same scale as they would stand in one city, centered in its own equal square cell.
+
+IMAGE 1:
+1 sedan driving towards the bottom-left (we see its front and left side);
+2 the same sedan driving towards the top-left (we see its back and left side);
+3 small hatchback driving towards the bottom-left (we see its front and left side);
+4 the same small hatchback driving towards the top-left (we see its back and left side);
+5 suv driving towards the bottom-left (we see its front and left side);
+6 the same suv driving towards the top-left (we see its back and left side);
+7 minivan driving towards the bottom-left (we see its front and left side);
+8 the same minivan driving towards the top-left (we see its back and left side);
+9 pickup driving towards the bottom-left (we see its front and left side);
+10 the same pickup driving towards the top-left (we see its back and left side);
+11 van driving towards the bottom-left (we see its front and left side);
+12 the same van driving towards the top-left (we see its back and left side);
+13 taxi driving towards the bottom-left (we see its front and left side);
+14 the same taxi driving towards the top-left (we see its back and left side);
+15 police driving towards the bottom-left (we see its front and left side);
+16 the same police driving towards the top-left (we see its back and left side);
+
+IMAGE 2:
+1 ambulance driving towards the bottom-left (we see its front and left side);
+2 the same ambulance driving towards the top-left (we see its back and left side);
+3 red fire engine driving towards the bottom-left (we see its front and left side);
+4 the same red fire engine driving towards the top-left (we see its back and left side);
+5 garbage truck driving towards the bottom-left (we see its front and left side);
+6 the same garbage truck driving towards the top-left (we see its back and left side);
+7 yellow city bus driving towards the bottom-left (we see its front and left side);
+8 the same yellow city bus driving towards the top-left (we see its back and left side);
+9 tiny city microcar driving towards the bottom-left (we see its front and left side);
+10 the same tiny city microcar driving towards the top-left (we see its back and left side);
+11 open convertible driving towards the bottom-left (we see its front and left side);
+12 the same open convertible driving towards the top-left (we see its back and left side);
+13 red sports car driving towards the bottom-left (we see its front and left side);
+14 the same red sports car driving towards the top-left (we see its back and left side);
+15 black limousine driving towards the bottom-left (we see its front and left side);
+16 the same black limousine driving towards the top-left (we see its back and left side);
+
+IMAGE 3:
+1 retro car from the 1960s driving towards the bottom-left (we see its front and left side);
+2 the same retro car from the 1960s driving towards the top-left (we see its back and left side);
+3 ice cream van driving towards the bottom-left (we see its front and left side);
+4 the same ice cream van driving towards the top-left (we see its back and left side);
+5 delivery van driving towards the bottom-left (we see its front and left side);
+6 the same delivery van driving towards the top-left (we see its back and left side);
+7 concrete mixer truck driving towards the bottom-left (we see its front and left side);
+8 the same concrete mixer truck driving towards the top-left (we see its back and left side);
+9 truck driving towards the bottom-left (we see its front and left side);
+10 the same truck driving towards the top-left (we see its back and left side);
+```
+
+## На будущее: новое здание
+
+Когда в игре появится новое здание, я пришлю его строку. Шаблон — как в сообщениях выше, только с одной
+строкой; лучше копить по 4 новых здания и отправлять одним листом.
+
+## На будущее: новые иконки
+
+```
+Make a new sticker sheet in exactly the same format as the second attached image (free-standing glossy icons on a flat magenta background). Use the first attached image only as the color and mood reference. Square image 2048x2048, flat solid pure magenta #FF00FF background, 16 free-standing icons in 4 rows of 4, evenly spaced, all the same size. Style: glossy soft 3D cartoon icons like stickers, rounded chunky shapes, thin dark outline. Forbidden: square tiles, plates, frames, white background, text, letters, numbers, magenta inside the icons. Icons, left to right, top to bottom: <список>
+```
+
+Не нарисуют нейросетью нормально (оставляю как есть): анимированные человечки и звери
+(у них по 12 кадров движения), облака и эффекты.

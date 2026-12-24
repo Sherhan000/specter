@@ -92,52 +92,112 @@ def row_text(b):
     return look + big.get(b["size"], "")
 
 
+# no levels and no windows: one picture serves all three levels, no night version needed
+SINGLE = ["flowerbed", "bench", "gazebo", "picnic", "flag_pole", "bike_rental", "art_sculpture", "playground", "fountain",
+          "park", "pond", "plaza", "statue", "beach_umbrella", "lifeguard_tower", "clock_tower", "triumph_arch", "minaret",
+          "site_small", "site_house", "site_crane"]
+PROPS = [("bus_stop", "bus stop shelter with a bench and a glass roof"), ("lamp_classic", "classic black cast-iron street lamp"),
+         ("lamp_modern", "modern slim grey street lamp with an LED head"), ("lamp_lantern", "old lantern street lamp on a carved post"),
+         ("tlight", "traffic light on a pole"), ("sale_sign", "small A-frame sale sign board without letters"),
+         ("scaffold_1", "construction scaffolding with green safety net for a small 1x1 lot"),
+         ("scaffold_2", "construction scaffolding with green safety net and a small crane for a 2x2 lot"),
+         ("scaffold_3", "big construction site with scaffolding and a tower crane for a 3x3 lot"),
+         ("scaffold_4", "huge construction site with two tower cranes for a 4x4 lot"), ("placards", "a few protest placards on sticks without letters")]
+CARS = ["sedan", "hatch", "suv", "minivan", "pickup", "van", "taxi", "police", "ambulance", "fire", "garbage", "bus", "micro",
+        "cabrio", "sports", "limo", "retro", "icecream", "delivery", "mixer", "truck"]
+CAR_LOOK = {"hatch": "small hatchback", "micro": "tiny city microcar", "cabrio": "open convertible", "fire": "red fire engine",
+            "garbage": "garbage truck", "icecream": "ice cream van", "delivery": "delivery van", "mixer": "concrete mixer truck",
+            "bus": "yellow city bus", "retro": "retro car from the 1960s", "limo": "black limousine", "sports": "red sports car"}
+SINGLES_TXT = ("Each cell is ONE separate object (no upgrade levels), all at the same scale as they would stand in one "
+               "city, centered in its own equal square cell.")
+
+
 def main():
     blds, brands = buildings()
-    sheets = []
-    wide = [b for b in blds if not tall(b["id"])]
-    high = [b for b in blds if tall(b["id"])]
-    for group, portrait in ((wide, False), (high, True)):
-        per = 2 if portrait else 3
-        for i in range(0, len(group), per):
-            part = group[i:i + per]
-            sheets.append({"ids": [b["id"] for b in part], "rows": [row_text(b) for b in part], "portrait": portrait})
+    blds = [b for b in blds if b["id"] not in SINGLE]
+    rows = [{"id": b["id"], "text": row_text(b), "tall": tall(b["id"])} for b in blds]
     for bid, ru, en, sells, color in brands:
-        rows = ["%s of the brand selling %s, brand color #%s, emblem %s" % (BRAND_KIND[k], sells, color, EMBLEM.get(bid, "a star"))
-                for k in ("kiosk", "shop", "flag")]
-        sheets.append({"ids": ["%s_%s" % (bid, k) for k in ("kiosk", "shop", "flag")], "rows": rows, "portrait": False, "brand": en})
-    # messages of 3 images (portrait sheets together)
+        for k in ("kiosk", "shop", "flag"):
+            rows.append({"id": "%s_%s" % (bid, k), "text": "%s of the brand selling %s, brand color #%s, emblem %s"
+                         % (BRAND_KIND[k], sells, color, EMBLEM.get(bid, "a star")), "tall": False})
+    sheets = []
+    wide = [r for r in rows if not r["tall"]]
+    high = [r for r in rows if r["tall"]]
+    for i in range(0, len(wide), 4):
+        sheets.append({"kind": "levels", "grid": "3x4", "rows": wide[i:i + 4]})
+    for i in range(0, len(high), 2):
+        sheets.append({"kind": "tall", "grid": "3x2", "rows": high[i:i + 2]})
+    singles = [{"id": b, "text": LOOK.get(b) or next(("%s (%s)" % (x["en"], x["ru"]) for x in buildings()[0] if x["id"] == b), b)}
+               for b in SINGLE]
+    singles += [{"id": k, "text": t} for k, t in PROPS]
+    for i in range(0, len(singles), 16):
+        sheets.append({"kind": "single", "grid": "4x4", "cells": singles[i:i + 16]})
+    cells = []
+    for c in CARS:
+        look = CAR_LOOK.get(c, c)
+        cells.append({"id": "car_%s_a" % c, "text": "%s driving towards the bottom-left (we see its front and left side)" % look})
+        cells.append({"id": "car_%s_b" % c, "text": "the same %s driving towards the top-left (we see its back and left side)" % look})
+    for i in range(0, len(cells), 16):
+        sheets.append({"kind": "cars", "grid": "4x4", "cells": cells[i:i + 16]})
+    # messages: up to 3 images of the same kind; night only for buildings with windows
     msgs = []
-    for portrait in (False, True):
-        group = [s for s in sheets if s["portrait"] == portrait]
+    for kind in ("levels", "tall", "single", "cars"):
+        group = [s for s in sheets if s["kind"] == kind]
         for i in range(0, len(group), 3):
             msgs.append(group[i:i + 3])
-    lines = ["# Промпты Gemini для всех зданий Пиксельбурга", "",
-             "Как отправлять: одно сообщение = 3 картинки. К каждому сообщению прикладывайте фото-референс",
-             "(`docs/style_ref.webp`). Сразу после ответа Gemini, в том же чате, отправьте сообщение «Ночь» под ним.",
-             "Скачивайте картинки кнопкой загрузки (полный размер). Присылайте мне картинки и номер сообщения.",
-             "", "Готово: 12 домов (листы домов 1–4). Ниже всё остальное, %d листов в %d сообщениях." % (len(sheets), len(msgs)), ""]
+    head = {"levels": "square 2048x2048, grid 3 columns x 4 rows (12 equal square cells)",
+            "tall": "portrait 1536x2048, grid 3 columns x 2 rows, each tall cell shows the whole building from base to top",
+            "single": "square 2048x2048, grid 4 columns x 4 rows (16 equal square cells)",
+            "cars": "square 2048x2048, grid 4 columns x 4 rows (16 equal square cells)"}
+    total_imgs = sum(len(m) * (2 if m[0]["kind"] in ("levels", "tall") else 1) for m in msgs)
+    lines = ["# Промпты Gemini для всего Пиксельбурга", "",
+             "Одно сообщение = до 3 картинок. К каждому сообщению прикладывайте фото-референс (`docs/style_ref.webp`).",
+             "Где есть блок «Ночь», отправьте его в том же чате сразу после ответа Gemini. Где его нет, ночь не нужна.",
+             "Скачивайте кнопкой загрузки (полный размер). Присылайте мне картинки и номер сообщения.", "",
+             "Чтобы лимит картинок кончался медленнее: на листе 4 здания вместо 3, украшения и фонари одной картинкой на все",
+             "уровни и без ночи, машины без ночи (фары рисует игра). Всего %d картинок вместо примерно 160." % total_imgs, "",
+             "Уже готово или уже у вас: 12 домов (листы домов 1–4) и 18 домов из прошлых промптов. Если вы их уже",
+             "сгенерировали, присылайте; если нет, они есть ниже в новом, более экономном виде.", ""]
     plan = []
-    n = 0
     for mi, msg in enumerate(msgs, 1):
-        portrait = msg[0]["portrait"]
-        size_txt = ("portrait 1536x2048, grid 3 columns x 2 rows, each tall cell shows the whole building from base to top"
-                    if portrait else "square 2048x2048, grid 3 columns x 3 rows")
-        body = [STYLE, "", "Generate %d SEPARATE images, %s. In every image: %s" % (len(msg), size_txt, RULES), "", LEVELS, ""]
+        kind = msg[0]["kind"]
+        body = [STYLE if kind != "cars" else STYLE.replace("building", "vehicle"), "",
+                "Generate %d SEPARATE images, %s. In every image: %s" % (len(msg), head[kind],
+                RULES if kind != "cars" else RULES.replace("the main entrance is on the LEFT front wall", "every vehicle is about the same scale as a real car next to a small house")),
+                ""]
+        body.append(LEVELS if kind in ("levels", "tall") else SINGLES_TXT)
+        body.append("")
         for ii, sh in enumerate(msg, 1):
             body.append("IMAGE %d:" % ii)
-            for ri, r in enumerate(sh["rows"], 1):
-                body.append("Row %d: %s." % (ri, r))
+            if kind in ("levels", "tall"):
+                for ri, r in enumerate(sh["rows"], 1):
+                    body.append("Row %d: %s." % (ri, r["text"]))
+                ids = [r["id"] for r in sh["rows"]]
+            else:
+                for ci, c in enumerate(sh["cells"], 1):
+                    body.append("%d %s;" % (ci, c["text"]))
+                ids = [c["id"] for c in sh["cells"]]
             body.append("")
-            n += 1
-            plan.append({"message": mi, "image": ii, "grid": "3x2" if portrait else "3x3", "ids": sh["ids"]})
-        title = ", ".join(sorted({c for sh in msg for c in [sh.get("brand") and "бренд " + sh["brand"] or None] if c}))
-        names = "; ".join(", ".join(sh["ids"]) for sh in msg)
-        lines += ["## Сообщение %d%s" % (mi, " (высокие здания)" if portrait else ""), "", "Здания: `%s`" % names, "",
-                  "```", "\n".join(body).strip(), "```", "", "**Ночь (в том же чате):**", "", "```", NIGHT.format(n=len(msg)), "```", ""]
+            plan.append({"message": mi, "image": ii, "kind": kind, "grid": sh["grid"], "ids": ids})
+        title = {"levels": "", "tall": " (высокие здания)", "single": " (украшения, фонари, стройки — без ночи)",
+                 "cars": " (машины — без ночи)"}[kind]
+        lines += ["## Сообщение %d%s" % (mi, title), "", "```", "\n".join(body).strip(), "```", ""]
+        if kind in ("levels", "tall"):
+            lines += ["**Ночь (в том же чате):**", "", "```", NIGHT.format(n=len(msg)), "```", ""]
+    lines += ["## На будущее: новое здание", "",
+              "Когда в игре появится новое здание, я пришлю его строку. Шаблон — как в сообщениях выше, только с одной",
+              "строкой; лучше копить по 4 новых здания и отправлять одним листом.", "",
+              "## На будущее: новые иконки", "", "```",
+              "Make a new sticker sheet in exactly the same format as the second attached image (free-standing glossy icons "
+              "on a flat magenta background). Use the first attached image only as the color and mood reference. Square "
+              "image 2048x2048, flat solid pure magenta #FF00FF background, 16 free-standing icons in 4 rows of 4, evenly "
+              "spaced, all the same size. Style: glossy soft 3D cartoon icons like stickers, rounded chunky shapes, thin "
+              "dark outline. Forbidden: square tiles, plates, frames, white background, text, letters, numbers, magenta "
+              "inside the icons. Icons, left to right, top to bottom: <список>",
+              "```", "", "Не нарисуют нейросетью нормально (оставляю как есть): анимированные человечки и звери", "(у них по 12 кадров движения), облака и эффекты.", ""]
     open(os.path.join(ROOT, "docs", "GEMINI_PROMPTS.md"), "w", encoding="utf-8").write("\n".join(lines))
     json.dump(plan, open(os.path.join(HERE, "gemini_sheets.json"), "w"), indent=1, ensure_ascii=False)
-    print(len(blds), "buildings +", len(brands), "brands ->", len(sheets), "sheets in", len(msgs), "messages")
+    print(len(rows), "rows,", len(sheets), "sheets,", len(msgs), "messages,", total_imgs, "images with nights")
 
 
 if __name__ == "__main__":
