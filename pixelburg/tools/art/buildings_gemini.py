@@ -1,6 +1,6 @@
 """Buildings redrawn by Gemini: one picture per level, mirrored for the other side.
 
-    python3 tools/art/buildings_gemini.py SHEET COLSxROWS id1,id2,... [levels=3] [fill=0.92]
+    python3 tools/art/buildings_gemini.py SHEET COLSxROWS id1,id2,... [levels=3] [fill=0.92] [night=NIGHT_SHEET]
 
 The sheet has one building type per row and its levels in the columns (art_src/buildings/*.jpg).
 For every level it writes assets/buildings/g_<id>_<lvl>.png (2x the world size, drawn at scale 0.5),
@@ -28,10 +28,28 @@ TILE_W = 320.0   # world width of one tile (Iso.TW)
 HY = 80.0
 
 
-def cells(sheet, cols, rows):
-    img = np.asarray(Image.open(sheet).convert("RGB")).astype(float)
+def load_sheet(path, size=None):
+    """RGB of a sheet, cropped to the magenta area (a screenshot may carry a frame around it)."""
+    img = np.asarray(Image.open(path).convert("RGB")).astype(float)
+    r, g, b = img[..., 0], img[..., 1], img[..., 2]
+    mag = (r > 180) & (b > 180) & (g < 90)
+    rows = np.nonzero(mag.mean(1) > 0.2)[0]
+    cols = np.nonzero(mag.mean(0) > 0.2)[0]
+    img = img[rows.min():rows.max() + 1, cols.min():cols.max() + 1]
+    if size and (img.shape[1], img.shape[0]) != size:
+        img = np.asarray(Image.fromarray(img.astype(np.uint8)).resize(size, Image.LANCZOS)).astype(float)
+    return img
+
+
+def cells(sheet, cols, rows, night=None):
+    """Yields (row, col, keyed building, its night picture lined up with it or None)."""
+    img = load_sheet(sheet)
     h, w = img.shape[:2]
     rgb, alpha = key_magenta(img)
+    nrgb = nalpha = None
+    if night:
+        nimg = load_sheet(night, (w, h))
+        nrgb, nalpha = key_magenta(nimg)
     for r in range(rows):
         for c in range(cols):
             y0, y1 = int(h * r / rows), int(h * (r + 1) / rows)
@@ -39,14 +57,55 @@ def cells(sheet, cols, rows):
             a = alpha[y0:y1, x0:x1]
             lab, n = ndimage.label(a > 0.5)
             if n == 0:
-                yield r, c, None
+                yield r, c, None, None
                 continue
             sizes = ndimage.sum(np.ones_like(a), lab, range(1, n + 1))
             keep = np.isin(lab, [k + 1 for k, s in enumerate(sizes) if s > sizes.max() * 0.01])
             a = a * ndimage.binary_dilation(keep, iterations=3)
             ys, xs = np.where(a > 0.05)
-            part = np.dstack([rgb[y0:y1, x0:x1], a * 255])[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
-            yield r, c, despill(Image.fromarray(np.clip(part, 0, 255).astype(np.uint8), "RGBA"))
+            by0, by1, bx0, bx1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+            part = np.dstack([rgb[y0:y1, x0:x1], a * 255])[by0:by1, bx0:bx1]
+            im = despill(Image.fromarray(np.clip(part, 0, 255).astype(np.uint8), "RGBA"))
+            npart = None
+            if nrgb is not None:
+                # the night picture is redrawn by Gemini: find the small shift that lines it up
+                best, bd = (0, 0), 1e9
+                ref = a[by0:by1, bx0:bx1] > 0.5
+                for dy in range(-12, 13, 2):
+                    for dx in range(-12, 13, 2):
+                        yy0, xx0 = y0 + by0 + dy, x0 + bx0 + dx
+                        if yy0 < 0 or xx0 < 0 or yy0 + ref.shape[0] > h or xx0 + ref.shape[1] > w:
+                            continue
+                        d = np.mean(ref != (nalpha[yy0:yy0 + ref.shape[0], xx0:xx0 + ref.shape[1]] > 0.5))
+                        if d < bd:
+                            bd, best = d, (dx, dy)
+                for dy in range(best[1] - 1, best[1] + 2):
+                    for dx in range(best[0] - 1, best[0] + 2):
+                        yy0, xx0 = y0 + by0 + dy, x0 + bx0 + dx
+                        if yy0 < 0 or xx0 < 0 or yy0 + ref.shape[0] > h or xx0 + ref.shape[1] > w:
+                            continue
+                        d = np.mean(ref != (nalpha[yy0:yy0 + ref.shape[0], xx0:xx0 + ref.shape[1]] > 0.5))
+                        if d < bd:
+                            bd, best = d, (dx, dy)
+                yy0, xx0 = y0 + by0 + best[1], x0 + bx0 + best[0]
+                npart = nrgb[yy0:yy0 + ref.shape[0], xx0:xx0 + ref.shape[1]]
+                print("   night %d,%d shift %s mismatch %.3f" % (r, c, best, bd))
+            yield r, c, im, npart
+
+
+def night_windows(day, night):
+    """Lit windows: warm bright pixels of the night picture that are not just as bright by day."""
+    d = np.asarray(day).astype(float)
+    n = night
+    lum_d = d[..., :3] @ [0.3, 0.59, 0.11]
+    lum_n = n @ [0.3, 0.59, 0.11]
+    warm = (n[..., 0] > 165) & (n[..., 1] > 105) & (n[..., 0] > n[..., 2] + 45)
+    lit = warm & (lum_n > 120) & (lum_n > lum_d * 0.8) & (d[..., 3] > 128)
+    lit = ndimage.binary_opening(lit, iterations=1)
+    out = np.zeros(d.shape, np.uint8)
+    out[..., :3] = np.clip(n * 1.05, 0, 255).astype(np.uint8)
+    out[..., 3] = (ndimage.gaussian_filter(lit.astype(float), 0.7) * 240).clip(0, 255).astype(np.uint8)
+    return Image.fromarray(out, "RGBA"), int(lit.sum())
 
 
 def shadow(im, anchor, flip, kt):
@@ -141,7 +200,7 @@ def door(im, anchor, kt, size, fill):
     return [mx_ - 9, my_ - 4.5], [mx_ + 9, my_ + 4.5], [mx_ - 9, my_ - 30.5]
 
 
-def main(sheet, grid, ids, levels=3, fill=0.92):
+def main(sheet, grid, ids, levels=3, fill=0.92, night=None):
     cols, rows = (int(v) for v in grid.lower().split("x"))
     meta_path = os.path.join(OUT, "meta.json")
     meta = json.load(open(meta_path))
@@ -151,7 +210,7 @@ def main(sheet, grid, ids, levels=3, fill=0.92):
         i = data_src.index('"%s": {' % bid)
         j = data_src.index('"size": ', i)
         sizes[bid] = int(data_src[j + 8:j + 9])
-    for r, c, im in cells(sheet, cols, rows):
+    for r, c, im, npart in cells(sheet, cols, rows, night):
         if im is None or r >= len(ids) or c >= levels:
             continue
         bid, lvl = ids[r], c + 1
@@ -160,12 +219,14 @@ def main(sheet, grid, ids, levels=3, fill=0.92):
         world_w = fill * size * TILE_W
         kt = min(K, max(1.0, im.width / world_w))
         k = world_w * kt / im.width
+        glow, nwin = night_windows(im, npart) if npart is not None else (None, 0)
         im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
         # anchor = the front corner of the footprint: middle of the picture, a little below its lowest point
         anchor = (im.width / 2.0, im.height - 1 + 0.05 * size * HY * kt)
         base = "g_%s_%d" % (bid, lvl)
         im.save(os.path.join(OUT, base + ".png"))
-        glow, nwin = windows(im)
+        if glow is not None:
+            glow = glow.resize(im.size, Image.LANCZOS)
         if nwin:
             glow.save(os.path.join(OUT, base + "_glow.png"))
         sh_img, sh_o = shadow(im, anchor, False, kt)
@@ -205,4 +266,5 @@ def main(sheet, grid, ids, levels=3, fill=0.92):
 
 if __name__ == "__main__":
     opts = dict(a.split("=", 1) for a in sys.argv[4:] if "=" in a)
-    main(sys.argv[1], sys.argv[2], sys.argv[3].split(","), int(opts.get("levels", 3)), float(opts.get("fill", 0.92)))
+    main(sys.argv[1], sys.argv[2], sys.argv[3].split(","), int(opts.get("levels", 3)), float(opts.get("fill", 0.92)),
+         opts.get("night"))

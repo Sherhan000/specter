@@ -621,7 +621,7 @@ func _ready() -> void:
 	# cafes and fast food: each kind is a working shop with its own sprite, residents eat there
 	for fid in ["coffee_kiosk", "shawarma", "donut_shop", "burger_bar", "food_trucks", "chaikhana", "drive_thru"]:
 		check(Data.B.has(fid) and Data.ORDER.has(fid) and Data.B[fid].cat == "shop" and Data.B[fid].income > 0, "%s is a shop in the list" % fid)
-		check(FileAccess.file_exists("res://assets/buildings/%s_1_0.png" % fid) and FileAccess.file_exists("res://assets/buildings/%s_3_3.png" % fid), "%s has its own sprites" % fid)
+		check(Assets.tex(Assets.btex("%s_1_0" % fid)) != null and Assets.tex(Assets.btex("%s_3_3" % fid)) != null, "%s has its own sprites" % fid)
 		var food_b := Game._add_building(fid, spots[3].x, spots[3].y, true)
 		check(food_b != 0 and Game.buildings.has(food_b), "%s can be placed" % fid)
 		if food_b != 0:
@@ -630,7 +630,7 @@ func _ready() -> void:
 	check(Data.B.has("gas_station") and Data.ORDER.has("gas_station"), "the old gas station is still there")
 	for gid in ["ev_station", "gas_highway"]:
 		check(Data.B.has(gid) and Data.ORDER.has(gid) and Data.B[gid].cat == "shop" and Data.B[gid].income > 0, "%s is a shop in the list" % gid)
-		check(FileAccess.file_exists("res://assets/buildings/%s_1_0.png" % gid) and FileAccess.file_exists("res://assets/buildings/%s_3_3.png" % gid), "%s has its own sprites" % gid)
+		check(Assets.tex(Assets.btex("%s_1_0" % gid)) != null and Assets.tex(Assets.btex("%s_3_3" % gid)) != null, "%s has its own sprites" % gid)
 		check(Life.SHOPS.has(gid), "residents refuel at %s" % gid)
 		var fuel_b := Game._add_building(gid, spots[3].x, spots[3].y, true)
 		check(fuel_b != 0 and Game.buildings.has(fuel_b), "%s can be placed" % gid)
@@ -639,7 +639,7 @@ func _ready() -> void:
 	# new farm buildings: each one produces goods in the farm zone and has its own sprite
 	for fid in ["apiary", "chicken_farm", "melon_field", "vineyard", "windmill", "fish_farm", "dairy"]:
 		check(Data.B.has(fid) and Data.ORDER.has(fid) and Data.B[fid].cat == "ind" and Data.B[fid].out > 0 and Data.B[fid].zones == ["farm"], "%s is a farm building in the list" % fid)
-		check(FileAccess.file_exists("res://assets/buildings/%s_1_0.png" % fid) and FileAccess.file_exists("res://assets/buildings/%s_3_3.png" % fid), "%s has its own sprites" % fid)
+		check(Assets.tex(Assets.btex("%s_1_0" % fid)) != null and Assets.tex(Assets.btex("%s_3_3" % fid)) != null, "%s has its own sprites" % fid)
 		check(Game.place_problem(fid, c - 4, c + 2) == "wrong_zone", "%s is not allowed in the city zone" % fid)
 		var farm_b := Game._add_building(fid, c + 10, c - 6, true)
 		check(farm_b != 0 and Game.buildings.has(farm_b), "%s can be placed in farmland" % fid)
@@ -648,7 +648,7 @@ func _ready() -> void:
 	# new kinds of trees: decoration with their own sprites, and they grow in the wild too
 	for tid in ["tree_birch", "tree_pine", "tree_poplar", "tree_apple", "tree_autumn", "tree_willow", "tree_sakura", "tree_palm", "tree_chinar"]:
 		check(Data.B.has(tid) and Data.ORDER.has(tid) and Data.B[tid].cat == "decor" and int(Data.B[tid].size) == 1 and Data.B[tid].happy > 0, "%s is a tree in the decor list" % tid)
-		check(FileAccess.file_exists("res://assets/buildings/%s_1_0.png" % tid) and FileAccess.file_exists("res://assets/buildings/%s_3_3.png" % tid), "%s has its own sprites" % tid)
+		check(Assets.tex(Assets.btex("%s_1_0" % tid)) != null and Assets.tex(Assets.btex("%s_3_3" % tid)) != null, "%s has its own sprites" % tid)
 		var tree_b := Game._add_building(tid, c - 4, c + 2, true)
 		check(tree_b != 0 and Game.buildings.has(tree_b), "%s can be placed in the city" % tid)
 		if tree_b != 0:
@@ -859,7 +859,7 @@ func _ready() -> void:
 	# ------------------------------------------------ multi-storey car parks
 	for pid in ["parking_deck", "parking_tower", "parking_green", "parking_spiral"]:
 		check(Data.B.has(pid) and Data.ORDER.has(pid) and Data.B[pid].svc == "parking" and int(Data.B[pid].park) > 0, "%s is a car park in the list" % pid)
-		check(FileAccess.file_exists("res://assets/buildings/%s_1_0.png" % pid) and FileAccess.file_exists("res://assets/buildings/%s_3_3.png" % pid), "%s has its own sprites" % pid)
+		check(Assets.tex(Assets.btex("%s_1_0" % pid)) != null and Assets.tex(Assets.btex("%s_3_3" % pid)) != null, "%s has its own sprites" % pid)
 	check(Data.B.has("parking") and not Data.B.parking.has("park"), "the old open car park stays as it was")
 	check(Data.stat("parking_spiral", "park", 3) > Data.stat("parking_spiral", "park", 1), "car park holds more cars at a higher level")
 	var lf: Life = city.life
@@ -944,7 +944,7 @@ func _ready() -> void:
 	for hid in ["castle", "khujand_fortress", "mausoleum", "pagoda", "ancient_temple", "minaret", "triumph_arch"]:
 		check(Data.B.has(hid) and Data.ORDER.has(hid) and int(Data.B[hid].get("hist", 0)) > 0 and Data.B[hid].happy > 0, "%s is a historic sight in the list" % hid)
 		check(Data.B[hid].cat == ("decor" if hid in ["minaret", "triumph_arch"] else "fun"), "%s sits in its tab" % hid)
-		check(FileAccess.file_exists("res://assets/buildings/%s_1_0.png" % hid) and FileAccess.file_exists("res://assets/buildings/%s_3_3.png" % hid), "%s has its own sprites" % hid)
+		check(Assets.tex(Assets.btex("%s_1_0" % hid)) != null and Assets.tex(Assets.btex("%s_3_3" % hid)) != null, "%s has its own sprites" % hid)
 		check(Life.OUTINGS.has(hid), "residents go out to see %s" % hid)
 	check(Data.B.castle.size == 3 and Data.B.castle.income > 0, "the castle is a big 3x3 sight that sells tickets")
 	var hpos := Vector2i(-1, -1)
@@ -988,7 +988,7 @@ func _ready() -> void:
 		check(Data.B.has(hid) and Data.B[hid].cat == "home" and Data.B[hid].size == 1, "%s is a small home" % hid)
 		check(int(Data.B[hid].lvl) <= 3 and int(Data.B[hid].cost) < int(Data.B.cottage.cost) and int(Data.B[hid].get("gems", 0)) == 0, "%s is cheap and opens early" % hid)
 		check(Data.ORDER.find(hid) < Data.ORDER.find("cottage") or hid == "house_duplex", "%s is listed among the first homes" % hid)
-		check(FileAccess.file_exists("res://assets/buildings/%s_1_0.png" % hid) and FileAccess.file_exists("res://assets/buildings/%s_3_3.png" % hid), "%s has its own sprites" % hid)
+		check(Assets.tex(Assets.btex("%s_1_0" % hid)) != null and Assets.tex(Assets.btex("%s_3_3" % hid)) != null, "%s has its own sprites" % hid)
 		check(not Assets.meta(Assets.building_sprite(hid, 1, 0)).is_empty(), "%s sprite has a door and an entrance" % hid)
 		var spos := Vector2i(-1, -1)
 		for yy in range(c - 16, c + 16):
@@ -1051,7 +1051,7 @@ func _ready() -> void:
 	check(new_bld.size() + new_roads.size() + new_cars.size() == 30, "thirty new objects")
 	for hid in new_bld:
 		check(Data.B.has(hid) and Data.ORDER.has(hid) and Data.B[hid].cat == new_bld[hid], "%s is in the %s tab" % [hid, new_bld[hid]])
-		check(FileAccess.file_exists("res://assets/buildings/%s_1_0.png" % hid) and FileAccess.file_exists("res://assets/buildings/%s_3_3.png" % hid), "%s has its own sprites" % hid)
+		check(Assets.tex(Assets.btex("%s_1_0" % hid)) != null and Assets.tex(Assets.btex("%s_3_3" % hid)) != null, "%s has its own sprites" % hid)
 		if not "city" in Data.B[hid].zones:
 			check(Data.B[hid].zones == ["industry"] and Game.place_problem(hid, c + 3, c - 1) != "", "%s stays out of the city" % hid)
 			continue
@@ -1079,7 +1079,7 @@ func _ready() -> void:
 		for br_kd in Data.BRAND_KINDS:
 			var br_kid: String = br_bk + "_" + br_kd
 			check(Data.B.has(br_kid) and Data.brand_of(br_kid) == br_bk and not Data.ORDER.has(br_kid) and Data.B[br_kid].cat == "shop", "%s belongs to the brand only" % br_kid)
-			check(FileAccess.file_exists("res://assets/buildings/%s_1_0.png" % br_kid) and FileAccess.file_exists("res://assets/buildings/%s_3_3.png" % br_kid), "%s has its own sprites" % br_kid)
+			check(Assets.tex(Assets.btex("%s_1_0" % br_kid)) != null and Assets.tex(Assets.btex("%s_3_3" % br_kid)) != null, "%s has its own sprites" % br_kid)
 			var br_food: bool = Data.BRANDS[br_bk].sector == "food"
 			check((Life.FOOD.has(br_kid) if br_food else Life.SHOPS.has(br_kid)), "residents use %s" % br_kid)
 	check(Data.brand_of("bakery") == "" and Data.brand_name("kot") != "", "ordinary shops have no brand")
@@ -1150,7 +1150,7 @@ func _ready() -> void:
 	for sm_id in ["amid", "anis", "yovar"]:
 		check(Data.B.has(sm_id) and sm_id in Data.ORDER and Data.tab_of(sm_id) == "shop", "%s is in the shop list" % sm_id)
 		check(Data.B[sm_id].size == 2 and Data.B[sm_id].income > 0 and Data.B[sm_id].jobs > 0, "%s has jobs and income" % sm_id)
-		check(FileAccess.file_exists("res://assets/buildings/%s_1_0.png" % sm_id) and FileAccess.file_exists("res://assets/buildings/%s_3_3.png" % sm_id), "%s has its own sprites" % sm_id)
+		check(Assets.tex(Assets.btex("%s_1_0" % sm_id)) != null and Assets.tex(Assets.btex("%s_3_3" % sm_id)) != null, "%s has its own sprites" % sm_id)
 		check(sm_id in Life.SHOPS, "residents go shopping at %s" % sm_id)
 		sm_look[FileAccess.get_md5("res://assets/buildings/%s_2_0.png" % sm_id)] = true
 	check(sm_look.size() == 3, "the three supermarkets look different")
@@ -1159,7 +1159,7 @@ func _ready() -> void:
 	# ------------------------------------------------ crime: bank heists, the mayor in prison (ROADMAP 25)
 	for cr_id in ["security_office", "prison"]:
 		check(Data.B.has(cr_id) and cr_id in Data.ORDER and Data.tab_of(cr_id) == "service", "%s is in the service list" % cr_id)
-		check(FileAccess.file_exists("res://assets/buildings/%s_1_0.png" % cr_id) and FileAccess.file_exists("res://assets/buildings/%s_3_3.png" % cr_id), "%s has its own sprites" % cr_id)
+		check(Assets.tex(Assets.btex("%s_1_0" % cr_id)) != null and Assets.tex(Assets.btex("%s_3_3" % cr_id)) != null, "%s has its own sprites" % cr_id)
 	check(Data.B.security_office.svc == "guard" and Data.B.prison.svc == "prison", "guards and prison have their services")
 	var cr_lvl_keep := Game.level
 	Game.level = 30

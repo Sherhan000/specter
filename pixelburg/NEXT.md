@@ -25,7 +25,15 @@
   из новых деревьев (14..19 — хвойные). Текстуры 2x, meta "s": 0.5 (scenery._tree_sprite ставит scale). Тени рисует скрипт (вправо, как солнце).
   despill убирает маджентовый ореол (у сакуры и розовых цветов только по краю). Scenery: FOREST_UNDER, MEADOW_UNDER (на лугах 1–2 на каждой 3-й клетке), REEDS у воды.
   shot.gd снимает g4b_woods (ближайший лес).
-- Дальше 55: дома (1.5.1). Нужен конвейер зданий: один ракурс + зеркало, base/sh из силуэта, glow по окнам.
+- 55 (дома, 1.5.1) идёт: tools/art/buildings_gemini.py SHEET 3x3 id1,id2,id3 night=NIGHT_SHEET (строка = дом, столбцы = уровни 1–3).
+  Пишет assets/buildings/g_<id>_<lvl>.png (+_sh, _shf, _glow), meta всех 4 поворотов: tex, flip (повороты 1 и 3 — зеркало), s, o, w,
+  sh2/glow2 {tex,o,w,flip}, points door_a/b/t (дверь ищется по картинке), door_g/entry_g как были. Старые спрайты id удаляются.
+  Код: Assets.btex/place_body/place_layer, building_view (_sc), city ghost, hud card, scenery village. Ночь: Gemini перерисовывает лист ночью
+  (тот же лист), окна = тёплые яркие пиксели ночной картинки; сдвиг подбирается сам. load_sheet обрезает рамку скриншота.
+  Готово 12 домов: house_small, house_american, house_tajik, house_log, house_adobe, house_brick, house_aframe, house_container, house_med,
+  house_duplex, house_asian, cottage (art_src/buildings/homes_1..4[_night].jpg; картинки Gemini 1024 px → текстуры 1x, не 2x).
+  Осталось: bungalow, dacha, townhouse, khrushchevka, dorm, villa, apartments, panel_block, condo, dushanbe_home, высотки (tower, highrise,
+  sky_home, sky_villa, round_tower, deco_tower, stack_tower, twin_towers).
 - Размер: assets/buildings 474 МБ (4 поворота × main/base/glow/sh). Новые здания — один поворот + зеркало, тень/base из силуэта; PAD не нужен.
 
 ## Что есть в игре (кратко, где искать)
