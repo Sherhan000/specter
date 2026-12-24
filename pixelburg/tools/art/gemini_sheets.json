@@ -1,0 +1,756 @@
+[
+ {
+  "message": 1,
+  "image": 1,
+  "grid": "3x3",
+  "ids": [
+   "dacha",
+   "bungalow",
+   "townhouse"
+  ]
+ },
+ {
+  "message": 1,
+  "image": 2,
+  "grid": "3x3",
+  "ids": [
+   "khrushchevka",
+   "villa",
+   "dorm"
+  ]
+ },
+ {
+  "message": 1,
+  "image": 3,
+  "grid": "3x3",
+  "ids": [
+   "apartments",
+   "bakery",
+   "cafe"
+  ]
+ },
+ {
+  "message": 2,
+  "image": 1,
+  "grid": "3x3",
+  "ids": [
+   "coffee_kiosk",
+   "shawarma",
+   "donut_shop"
+  ]
+ },
+ {
+  "message": 2,
+  "image": 2,
+  "grid": "3x3",
+  "ids": [
+   "burger_bar",
+   "ice_cream",
+   "food_trucks"
+  ]
+ },
+ {
+  "message": 2,
+  "image": 3,
+  "grid": "3x3",
+  "ids": [
+   "chaikhana",
+   "drive_thru",
+   "flowershop"
+  ]
+ },
+ {
+  "message": 3,
+  "image": 1,
+  "grid": "3x3",
+  "ids": [
+   "pharmacy",
+   "bookshop",
+   "barber"
+  ]
+ },
+ {
+  "message": 3,
+  "image": 2,
+  "grid": "3x3",
+  "ids": [
+   "pizzeria",
+   "gas_station",
+   "ev_station"
+  ]
+ },
+ {
+  "message": 3,
+  "image": 3,
+  "grid": "3x3",
+  "ids": [
+   "gas_highway",
+   "car_wash",
+   "auto_repair"
+  ]
+ },
+ {
+  "message": 4,
+  "image": 1,
+  "grid": "3x3",
+  "ids": [
+   "car_dealer",
+   "boutique",
+   "supermarket"
+  ]
+ },
+ {
+  "message": 4,
+  "image": 2,
+  "grid": "3x3",
+  "ids": [
+   "amid",
+   "anis",
+   "yovar"
+  ]
+ },
+ {
+  "message": 4,
+  "image": 3,
+  "grid": "3x3",
+  "ids": [
+   "market_stall",
+   "market",
+   "bazaar"
+  ]
+ },
+ {
+  "message": 5,
+  "image": 1,
+  "grid": "3x3",
+  "ids": [
+   "restaurant",
+   "cinema",
+   "hotel_boutique"
+  ]
+ },
+ {
+  "message": 5,
+  "image": 2,
+  "grid": "3x3",
+  "ids": [
+   "beach_bar",
+   "ezhik_kiosk",
+   "ezhik_shop"
+  ]
+ },
+ {
+  "message": 5,
+  "image": 3,
+  "grid": "3x3",
+  "ids": [
+   "ezhik_flag",
+   "kot_kiosk",
+   "kot_shop"
+  ]
+ },
+ {
+  "message": 6,
+  "image": 1,
+  "grid": "3x3",
+  "ids": [
+   "kot_flag",
+   "listik_kiosk",
+   "listik_shop"
+  ]
+ },
+ {
+  "message": 6,
+  "image": 2,
+  "grid": "3x3",
+  "ids": [
+   "listik_flag",
+   "zaryadik_kiosk",
+   "zaryadik_shop"
+  ]
+ },
+ {
+  "message": 6,
+  "image": 3,
+  "grid": "3x3",
+  "ids": [
+   "zaryadik_flag",
+   "nitka_kiosk",
+   "nitka_shop"
+  ]
+ },
+ {
+  "message": 7,
+  "image": 1,
+  "grid": "3x3",
+  "ids": [
+   "nitka_flag",
+   "pixelburger_kiosk",
+   "pixelburger_shop"
+  ]
+ },
+ {
+  "message": 7,
+  "image": 2,
+  "grid": "3x3",
+  "ids": [
+   "pixelburger_flag",
+   "solar_panel",
+   "power_plant"
+  ]
+ },
+ {
+  "message": 7,
+  "image": 3,
+  "grid": "3x3",
+  "ids": [
+   "water_station",
+   "kindergarten",
+   "school"
+  ]
+ },
+ {
+  "message": 8,
+  "image": 1,
+  "grid": "3x3",
+  "ids": [
+   "it_run",
+   "post_office",
+   "fire_station"
+  ]
+ },
+ {
+  "message": 8,
+  "image": 2,
+  "grid": "3x3",
+  "ids": [
+   "police",
+   "police_post",
+   "watchtower"
+  ]
+ },
+ {
+  "message": 8,
+  "image": 3,
+  "grid": "3x3",
+  "ids": [
+   "gym",
+   "bank",
+   "security_office"
+  ]
+ },
+ {
+  "message": 9,
+  "image": 1,
+  "grid": "3x3",
+  "ids": [
+   "prison",
+   "library",
+   "court"
+  ]
+ },
+ {
+  "message": 9,
+  "image": 2,
+  "grid": "3x3",
+  "ids": [
+   "hospital",
+   "clinic",
+   "maternity"
+  ]
+ },
+ {
+  "message": 9,
+  "image": 3,
+  "grid": "3x3",
+  "ids": [
+   "bus_stop",
+   "bus_stop_simple",
+   "bus_stop_modern"
+  ]
+ },
+ {
+  "message": 10,
+  "image": 1,
+  "grid": "3x3",
+  "ids": [
+   "bus_stop_ad",
+   "bus_stop_village",
+   "tv_studio"
+  ]
+ },
+ {
+  "message": 10,
+  "image": 2,
+  "grid": "3x3",
+  "ids": [
+   "newsstand",
+   "newspaper",
+   "garbage_depot"
+  ]
+ },
+ {
+  "message": 10,
+  "image": 3,
+  "grid": "3x3",
+  "ids": [
+   "metro_station",
+   "parking",
+   "parking_deck"
+  ]
+ },
+ {
+  "message": 11,
+  "image": 1,
+  "grid": "3x3",
+  "ids": [
+   "parking_tower",
+   "parking_green",
+   "parking_spiral"
+  ]
+ },
+ {
+  "message": 11,
+  "image": 2,
+  "grid": "3x3",
+  "ids": [
+   "airport",
+   "farm",
+   "apiary"
+  ]
+ },
+ {
+  "message": 11,
+  "image": 3,
+  "grid": "3x3",
+  "ids": [
+   "orchard",
+   "chicken_farm",
+   "greenhouse"
+  ]
+ },
+ {
+  "message": 12,
+  "image": 1,
+  "grid": "3x3",
+  "ids": [
+   "melon_field",
+   "warehouse",
+   "ranch"
+  ]
+ },
+ {
+  "message": 12,
+  "image": 2,
+  "grid": "3x3",
+  "ids": [
+   "vineyard",
+   "windmill",
+   "fish_farm"
+  ]
+ },
+ {
+  "message": 12,
+  "image": 3,
+  "grid": "3x3",
+  "ids": [
+   "dairy",
+   "sawmill",
+   "workshop"
+  ]
+ },
+ {
+  "message": 13,
+  "image": 1,
+  "grid": "3x3",
+  "ids": [
+   "textile_mill",
+   "factory",
+   "museum"
+  ]
+ },
+ {
+  "message": 13,
+  "image": 2,
+  "grid": "3x3",
+  "ids": [
+   "ancient_temple",
+   "mausoleum",
+   "pagoda"
+  ]
+ },
+ {
+  "message": 13,
+  "image": 3,
+  "grid": "3x3",
+  "ids": [
+   "nightclub",
+   "night_market",
+   "karaoke"
+  ]
+ },
+ {
+  "message": 14,
+  "image": 1,
+  "grid": "3x3",
+  "ids": [
+   "bowling",
+   "mini_golf",
+   "open_stage"
+  ]
+ },
+ {
+  "message": 14,
+  "image": 2,
+  "grid": "3x3",
+  "ids": [
+   "skate_park",
+   "flowerbed",
+   "bench"
+  ]
+ },
+ {
+  "message": 14,
+  "image": 3,
+  "grid": "3x3",
+  "ids": [
+   "gazebo",
+   "picnic",
+   "flag_pole"
+  ]
+ },
+ {
+  "message": 15,
+  "image": 1,
+  "grid": "3x3",
+  "ids": [
+   "bike_rental",
+   "playground",
+   "fountain"
+  ]
+ },
+ {
+  "message": 15,
+  "image": 2,
+  "grid": "3x3",
+  "ids": [
+   "park",
+   "pond",
+   "plaza"
+  ]
+ },
+ {
+  "message": 15,
+  "image": 3,
+  "grid": "3x3",
+  "ids": [
+   "statue",
+   "art_sculpture",
+   "clock_tower"
+  ]
+ },
+ {
+  "message": 16,
+  "image": 1,
+  "grid": "3x3",
+  "ids": [
+   "triumph_arch",
+   "minaret",
+   "site_small"
+  ]
+ },
+ {
+  "message": 16,
+  "image": 2,
+  "grid": "3x3",
+  "ids": [
+   "site_house",
+   "site_crane",
+   "beach_umbrella"
+  ]
+ },
+ {
+  "message": 16,
+  "image": 3,
+  "grid": "3x3",
+  "ids": [
+   "lifeguard_tower"
+  ]
+ },
+ {
+  "message": 17,
+  "image": 1,
+  "grid": "3x3",
+  "ids": [
+   "ezhik_kiosk",
+   "ezhik_shop",
+   "ezhik_flag"
+  ]
+ },
+ {
+  "message": 17,
+  "image": 2,
+  "grid": "3x3",
+  "ids": [
+   "kot_kiosk",
+   "kot_shop",
+   "kot_flag"
+  ]
+ },
+ {
+  "message": 17,
+  "image": 3,
+  "grid": "3x3",
+  "ids": [
+   "listik_kiosk",
+   "listik_shop",
+   "listik_flag"
+  ]
+ },
+ {
+  "message": 18,
+  "image": 1,
+  "grid": "3x3",
+  "ids": [
+   "zaryadik_kiosk",
+   "zaryadik_shop",
+   "zaryadik_flag"
+  ]
+ },
+ {
+  "message": 18,
+  "image": 2,
+  "grid": "3x3",
+  "ids": [
+   "nitka_kiosk",
+   "nitka_shop",
+   "nitka_flag"
+  ]
+ },
+ {
+  "message": 18,
+  "image": 3,
+  "grid": "3x3",
+  "ids": [
+   "pixelburger_kiosk",
+   "pixelburger_shop",
+   "pixelburger_flag"
+  ]
+ },
+ {
+  "message": 19,
+  "image": 1,
+  "grid": "3x2",
+  "ids": [
+   "panel_block",
+   "condo"
+  ]
+ },
+ {
+  "message": 19,
+  "image": 2,
+  "grid": "3x2",
+  "ids": [
+   "highrise",
+   "round_tower"
+  ]
+ },
+ {
+  "message": 19,
+  "image": 3,
+  "grid": "3x2",
+  "ids": [
+   "tower",
+   "deco_tower"
+  ]
+ },
+ {
+  "message": 20,
+  "image": 1,
+  "grid": "3x2",
+  "ids": [
+   "stack_tower",
+   "sky_villa"
+  ]
+ },
+ {
+  "message": 20,
+  "image": 2,
+  "grid": "3x2",
+  "ids": [
+   "twin_towers",
+   "sky_home"
+  ]
+ },
+ {
+  "message": 20,
+  "image": 3,
+  "grid": "3x2",
+  "ids": [
+   "dushanbe_home",
+   "office"
+  ]
+ },
+ {
+  "message": 21,
+  "image": 1,
+  "grid": "3x2",
+  "ids": [
+   "hotel",
+   "mall"
+  ]
+ },
+ {
+  "message": 21,
+  "image": 2,
+  "grid": "3x2",
+  "ids": [
+   "sky_office",
+   "sky_heli"
+  ]
+ },
+ {
+  "message": 21,
+  "image": 3,
+  "grid": "3x2",
+  "ids": [
+   "tower_stepped",
+   "tower_twin"
+  ]
+ },
+ {
+  "message": 22,
+  "image": 1,
+  "grid": "3x2",
+  "ids": [
+   "tower_pyramid",
+   "tower_gold"
+  ]
+ },
+ {
+  "message": 22,
+  "image": 2,
+  "grid": "3x2",
+  "ids": [
+   "tower_green",
+   "tower_deco"
+  ]
+ },
+ {
+  "message": 22,
+  "image": 3,
+  "grid": "3x2",
+  "ids": [
+   "tower_wind",
+   "tower_dome"
+  ]
+ },
+ {
+  "message": 23,
+  "image": 1,
+  "grid": "3x2",
+  "ids": [
+   "tower_slim",
+   "tower_cross"
+  ]
+ },
+ {
+  "message": 23,
+  "image": 2,
+  "grid": "3x2",
+  "ids": [
+   "tower_sail",
+   "tower_ring"
+  ]
+ },
+ {
+  "message": 23,
+  "image": 3,
+  "grid": "3x2",
+  "ids": [
+   "tower_solar",
+   "tower_tripod"
+  ]
+ },
+ {
+  "message": 24,
+  "image": 1,
+  "grid": "3x2",
+  "ids": [
+   "tower_crown",
+   "dushanbe_tower"
+  ]
+ },
+ {
+  "message": 24,
+  "image": 2,
+  "grid": "3x2",
+  "ids": [
+   "hotel_resort",
+   "hotel_palace"
+  ]
+ },
+ {
+  "message": 24,
+  "image": 3,
+  "grid": "3x2",
+  "ids": [
+   "hotel_sail",
+   "hotel_grand"
+  ]
+ },
+ {
+  "message": 25,
+  "image": 1,
+  "grid": "3x2",
+  "ids": [
+   "sport_tower",
+   "town_hall"
+  ]
+ },
+ {
+  "message": 25,
+  "image": 2,
+  "grid": "3x2",
+  "ids": [
+   "tv_center",
+   "tv_tower"
+  ]
+ },
+ {
+  "message": 25,
+  "image": 3,
+  "grid": "3x2",
+  "ids": [
+   "recycling_plant",
+   "car_plant"
+  ]
+ },
+ {
+  "message": 26,
+  "image": 1,
+  "grid": "3x2",
+  "ids": [
+   "logistics",
+   "castle"
+  ]
+ },
+ {
+  "message": 26,
+  "image": 2,
+  "grid": "3x2",
+  "ids": [
+   "khujand_fortress",
+   "zoo"
+  ]
+ },
+ {
+  "message": 26,
+  "image": 3,
+  "grid": "3x2",
+  "ids": [
+   "funfair",
+   "stadium"
+  ]
+ }
+]
