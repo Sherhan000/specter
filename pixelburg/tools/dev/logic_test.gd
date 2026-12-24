@@ -34,7 +34,7 @@ func _ready() -> void:
 			continue
 		for L in [1, 2, 3]:
 			for r in 4:
-				if Assets.tex("buildings/" + Assets.building_sprite(id, L, r)) == null or Assets.meta(Assets.building_sprite(id, L, r)).is_empty():
+				if Assets.tex(Assets.btex(Assets.building_sprite(id, L, r))) == null or Assets.meta(Assets.building_sprite(id, L, r)).is_empty():
 					missing += 1
 					print("     missing sprite ", Assets.building_sprite(id, L, r))
 	check(missing == 0, "every building has 3 levels x 4 sides (%d missing)" % missing)
@@ -170,7 +170,7 @@ func _ready() -> void:
 	Game.rotate_building(turn)
 	await get_tree().process_frame
 	check(int(Game.buildings[turn].rot) == (rot0 + 1) % 4, "building turned to the next side")
-	check(city.views[turn].sprite.texture == Assets.tex("buildings/" + Assets.building_sprite(Game.buildings[turn].id, Game.buildings[turn].lvl, (rot0 + 1) % 4)),
+	check(city.views[turn].sprite.texture == Assets.tex(Assets.btex(Assets.building_sprite(Game.buildings[turn].id, Game.buildings[turn].lvl, (rot0 + 1) % 4))),
 		"the view shows the turned sprite")
 	Game.rotate_building(turn)
 	Game.rotate_building(turn)

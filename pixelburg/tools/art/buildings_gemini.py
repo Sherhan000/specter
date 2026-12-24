@@ -107,6 +107,40 @@ def windows(im):
     return Image.fromarray(out, "RGBA"), int(glass.sum())
 
 
+def door(im, anchor, kt, size, fill):
+    """Door corners a (bottom left), b (bottom right), t (top left) in world units from the anchor:
+    a brown upright blob low on the left wall, else a door in the middle of the left wall."""
+    a = np.asarray(im).astype(float)
+    r, g, b, al = a[..., 0], a[..., 1], a[..., 2], a[..., 3]
+    mx = np.maximum(np.maximum(r, g), b)
+    mn = np.minimum(np.minimum(r, g), b)
+    sat = (mx - mn) / np.maximum(mx, 1)
+    wood = (r > g) & (g > b) & (r - b > 30) & (mx > 55) & (mx < 175) & (sat > 0.3) & (al > 200)
+    lab, n = ndimage.label(ndimage.binary_opening(wood, iterations=1))
+    H, W = wood.shape
+    best = None
+    for k, sl in enumerate(ndimage.find_objects(lab)):
+        if sl is None:
+            continue
+        h, w = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
+        area = int((lab[sl] == k + 1).sum())
+        cx, cy = (sl[1].start + sl[1].stop) / 2, (sl[0].start + sl[0].stop) / 2
+        if h > w * 1.1 and area > W * H * 0.002 and cy > H * 0.45 and cx < W * 0.55 and h < H * 0.3:
+            if best is None or area > best[0]:
+                best = (area, k + 1, sl)
+    if best:
+        blob = lab == best[1]
+        ys, xs = np.nonzero(blob)
+        x0, x1 = xs.min(), xs.max()
+        pa = (x0, ys[xs == x0].max())
+        pb = (x1, ys[xs == x1].max())
+        pt = (x0, ys[xs == x0].min())
+        to_w = lambda p: [round((p[0] - anchor[0]) / kt, 1), round((p[1] - anchor[1]) / kt, 1)]
+        return to_w(pa), to_w(pb), to_w(pt)
+    mx_, my_ = -80.0 * size * fill, -40.0 * size * fill
+    return [mx_ - 9, my_ - 4.5], [mx_ + 9, my_ + 4.5], [mx_ - 9, my_ - 30.5]
+
+
 def main(sheet, grid, ids, levels=3, fill=0.92):
     cols, rows = (int(v) for v in grid.lower().split("x"))
     meta_path = os.path.join(OUT, "meta.json")
@@ -139,12 +173,15 @@ def main(sheet, grid, ids, levels=3, fill=0.92):
         shf_img, shf_o = shadow(im, anchor, True, kt)
         shf_img.save(os.path.join(OUT, base + "_shf.png"))
         o = [-anchor[0], -anchor[1]]
+        da, db, dt = door(im, anchor, kt, size, fill)
         for rot in range(4):
             name = "%s_%d_%d" % (bid, lvl, rot)
             old = meta.get(name, {})
             flip = rot in (1, 3)
             m = {"size": size, "tex": base, "flip": flip, "s": 1.0 / kt, "o": [round(o[0], 1), round(o[1], 1)],
-                 "w": [im.width, im.height], "height": old.get("height", 0), "points": {}}
+                 "w": [im.width, im.height], "height": old.get("height", 0)}
+            mir = (lambda p: [-p[0], p[1]]) if flip else (lambda p: list(p))
+            m["points"] = {"door_a": mir(da), "door_b": mir(db), "door_t": mir(dt)}
             for key in ("door_g", "entry_g"):
                 if key in old:
                     m[key] = old[key]
