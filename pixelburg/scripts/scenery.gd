@@ -256,9 +256,8 @@ func _village_house(v: Dictionary, parent: Node2D) -> void:
 	parent.add_child(node)
 	var shift := Vector2(0, Iso.HY)
 	var body := Sprite2D.new()
-	body.texture = Assets.tex("buildings/" + name)
 	body.centered = false
-	body.offset = Vector2(m.o[0], m.o[1]) + shift
+	Assets.place_body(body, name, shift)
 	body.material = Assets.world_mat
 	node.add_child(body)
 	var anchor := node.position + shift
@@ -270,6 +269,14 @@ func _village_house(v: Dictionary, parent: Node2D) -> void:
 		b.material = Assets.world_mat
 		city.decals.add_child(b)
 		node.tree_exiting.connect(b.queue_free)
+	if m.has("sh2"):
+		var s2 := Sprite2D.new()
+		s2.centered = false
+		s2.position = node.position
+		Assets.place_layer(s2, m.sh2, float(m.get("s", 1.0)), shift)
+		s2.material = Assets.shadow_mat
+		city.shadows.add_child(s2)
+		node.tree_exiting.connect(s2.queue_free)
 	if m.has("sh"):
 		var s := Sprite2D.new()
 		s.texture = Assets.tex("buildings/%s_sh" % name)

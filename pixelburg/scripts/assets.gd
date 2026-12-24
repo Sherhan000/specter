@@ -141,6 +141,36 @@ static func face(who: String, expr: String) -> Texture2D:
 	return _icons[key]
 
 
+## Picture of a building sprite: a redrawn building shares one texture per level ("tex" in its meta)
+## between the rotations, mirrored for half of them ("flip"), kept at 2x and drawn at "s".
+static func btex(name: String) -> String:
+	return "buildings/" + String(meta(name).get("tex", name))
+
+
+static func bscale(name: String) -> float:
+	return float(meta(name).get("s", 1.0))
+
+
+## Puts the body of a building sprite on a Sprite2D whose node sits at the footprint centre;
+## `shift` is centre -> anchor (the front corner), in world units.
+static func place_body(spr: Sprite2D, name: String, shift: Vector2) -> void:
+	var m := meta(name)
+	place_layer(spr, {"tex": m.get("tex", name), "o": m.o, "w": m.get("w", [0, 0]), "flip": m.get("flip", false)},
+		float(m.get("s", 1.0)), shift)
+
+
+## A layer of a redrawn building ("sh2" shadow, "glow2" night windows): {tex, o, w, flip}, at scale s.
+static func place_layer(spr: Sprite2D, d: Dictionary, s: float, shift: Vector2) -> void:
+	var flip := bool(d.get("flip", false))
+	spr.texture = tex("buildings/" + String(d.tex))
+	spr.flip_h = flip
+	spr.scale = Vector2(s, s)
+	var ox := float(d.o[0])
+	if flip:
+		ox = -(ox + float(d.w[0]))
+	spr.offset = Vector2(ox, float(d.o[1])) + shift / s
+
+
 ## Sprite name of a building at a level facing a side (0 +y, 1 +x, 2 -y, 3 -x).
 static func building_sprite(id: String, lvl: int, rot := 0) -> String:
 	return "%s_%d_%d" % [id, lvl, rot]

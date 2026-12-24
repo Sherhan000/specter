@@ -117,11 +117,15 @@ func _set_texture(name: String) -> void:
 	var m := Assets.meta(name)
 	if m.is_empty():
 		return
-	sprite.texture = Assets.tex("buildings/" + name)
-	sprite.offset = Vector2(m.o[0], m.o[1]) + _shift
+	Assets.place_body(sprite, name, _shift)
+	_sc = sprite.scale.x
 	glow.texture = Assets.tex("buildings/%s_glow" % name) if m.has("glow") else null
+	glow.scale = Vector2.ONE
+	glow.flip_h = false
 	if m.has("glow"):
 		glow.offset = Vector2(m.glow[0], m.glow[1]) + _shift
+	elif m.has("glow2"):
+		Assets.place_layer(glow, m.glow2, _sc, _shift)
 	rooms.texture = Assets.tex("buildings/%s_rooms" % name) if m.has("rooms") else null
 	if m.has("rooms"):
 		rooms.position = Vector2(m.rooms[0], m.rooms[1]) + _shift
@@ -131,13 +135,21 @@ func _set_texture(name: String) -> void:
 	if m.has("base"):
 		base.position = a + Vector2(m.base[0], m.base[1])
 	shadow.texture = Assets.tex("buildings/%s_sh" % name) if m.has("sh") else null
+	shadow.offset = Vector2.ZERO
+	shadow.flip_h = false
 	if m.has("sh"):
 		shadow.position = a + Vector2(m.sh[0], m.sh[1])
 		shadow.scale = Vector2(m.sh[2], m.sh[2])
+	elif m.has("sh2"):
+		shadow.position = position
+		Assets.place_layer(shadow, m.sh2, _sc, _shift)
+
+
+var _sc := 1.0   ## drawing scale of the body (redrawn buildings keep 2x textures)
 
 
 func top_y() -> float:
-	return sprite.offset.y
+	return sprite.offset.y * _sc
 
 
 func refresh(animate := true) -> void:
@@ -412,8 +424,10 @@ func _process(delta: float) -> void:
 func contains_point(world_p: Vector2) -> bool:
 	if bubble.visible and (world_p - (global_position + bubble.position + Vector2(0, -25))).length() < 26.0:
 		return true
-	var local := world_p - global_position - sprite.offset
-	var img := Assets.image("buildings/" + tex_name)
+	var local := (world_p - global_position) / _sc - sprite.offset
+	var img := Assets.image(Assets.btex(tex_name))
+	if sprite.flip_h:
+		local.x = img.get_width() - 1 - local.x
 	if local.x < 0 or local.y < 0 or local.x >= img.get_width() or local.y >= img.get_height():
 		return false
 	return img.get_pixel(int(local.x), int(local.y)).a > 0.5
@@ -421,16 +435,16 @@ func contains_point(world_p: Vector2) -> bool:
 
 ## Tall enough to hide what stands behind it (towers, skyscrapers).
 func is_tall() -> bool:
-	return sprite.texture != null and sprite.texture.get_height() > 460
+	return sprite.texture != null and sprite.texture.get_height() * _sc > 460
 
 
 ## Whether a world point falls inside the picture of the building (its bounding box).
 func covers(world_p: Vector2) -> bool:
 	if sprite.texture == null:
 		return false
-	var local := world_p - global_position - sprite.offset
+	var local := (world_p - global_position) / _sc - sprite.offset
 	var sz := sprite.texture.get_size()
-	return local.x >= 0 and local.y >= 0 and local.x < sz.x and local.y < sz.y - size * Iso.HY
+	return local.x >= 0 and local.y >= 0 and local.x < sz.x and local.y < sz.y - size * Iso.HY / _sc
 
 
 var _fade := 1.0
@@ -447,16 +461,16 @@ func faded() -> bool:
 
 func bounce() -> void:
 	var tw := create_tween()
-	sprite.scale = Vector2.ONE
-	tw.tween_property(sprite, "scale", Vector2(1.03, 0.97), 0.07)
-	tw.tween_property(sprite, "scale", Vector2(0.99, 1.01), 0.08)
-	tw.tween_property(sprite, "scale", Vector2.ONE, 0.1)
+	sprite.scale = Vector2.ONE * _sc
+	tw.tween_property(sprite, "scale", Vector2(1.03, 0.97) * _sc, 0.07)
+	tw.tween_property(sprite, "scale", Vector2(0.99, 1.01) * _sc, 0.08)
+	tw.tween_property(sprite, "scale", Vector2.ONE * _sc, 0.1)
 
 
 func pop_in() -> void:
-	sprite.scale = Vector2(1.08, 0.7)
+	sprite.scale = Vector2(1.08, 0.7) * _sc
 	var tw := create_tween()
-	tw.tween_property(sprite, "scale", Vector2.ONE, 0.6).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+	tw.tween_property(sprite, "scale", Vector2.ONE * _sc, 0.6).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 	Game.sfx("done")
 	var dust := CPUParticles2D.new()
 	dust.texture = Assets.tex("fx/puff")
