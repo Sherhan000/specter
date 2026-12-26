@@ -1139,8 +1139,8 @@ func _ready() -> void:
 	# ------------------------------------------------ IT school it-run (ROADMAP 27)
 	check(Data.B.has("it_run") and "it_run" in Data.ORDER and Data.tab_of("it_run") == "service", "it_run is in the service list")
 	check(Data.B.it_run.svc == "edu" and Data.B.it_run.size == 2 and Data.B.it_run.happy > 0 and Data.B.it_run.jobs > 0, "it_run works like a school")
-	check(FileAccess.file_exists("res://assets/buildings/it_run_1_0.png") and FileAccess.file_exists("res://assets/buildings/it_run_3_3.png"), "it_run has its own sprites")
-	check(FileAccess.get_md5("res://assets/buildings/it_run_2_0.png") != FileAccess.get_md5("res://assets/buildings/school_2_0.png"), "it_run looks unlike the school")
+	check(Assets.tex(Assets.btex("it_run_1_0")) != null and Assets.tex(Assets.btex("it_run_3_3")) != null, "it_run has its own sprites")
+	check(FileAccess.get_md5("res://assets/%s.png" % Assets.btex("it_run_2_0")) != FileAccess.get_md5("res://assets/%s.png" % Assets.btex("school_2_0")), "it_run looks unlike the school")
 	check(Life.JOB_KINDS.has("it_run"), "it_run staff have a job look")
 	var it_src := FileAccess.get_file_as_string("res://scripts/life.gd")
 	check(it_src.contains('"kindergarten", "it_run"'), "students are sent to classes at it_run")
@@ -1152,7 +1152,7 @@ func _ready() -> void:
 		check(Data.B[sm_id].size == 2 and Data.B[sm_id].income > 0 and Data.B[sm_id].jobs > 0, "%s has jobs and income" % sm_id)
 		check(Assets.tex(Assets.btex("%s_1_0" % sm_id)) != null and Assets.tex(Assets.btex("%s_3_3" % sm_id)) != null, "%s has its own sprites" % sm_id)
 		check(sm_id in Life.SHOPS, "residents go shopping at %s" % sm_id)
-		sm_look[FileAccess.get_md5("res://assets/buildings/%s_2_0.png" % sm_id)] = true
+		sm_look[FileAccess.get_md5("res://assets/%s.png" % Assets.btex("%s_2_0" % sm_id))] = true
 	check(sm_look.size() == 3, "the three supermarkets look different")
 	check(Data.B.amid.name[0].contains("Амид") and Data.B.anis.name[0].contains("Анис") and Data.B.yovar.name[0].contains("Ёвар"), "supermarket names on the signs")
 

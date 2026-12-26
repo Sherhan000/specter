@@ -36,6 +36,10 @@ def load_sheet(path, size=None):
     rows = np.nonzero(mag.mean(1) > 0.2)[0]
     cols = np.nonzero(mag.mean(0) > 0.2)[0]
     img = img[rows.min():rows.max() + 1, cols.min():cols.max() + 1]
+    # thin darker magenta grid lines between the cells count as background
+    r, g, b = img[..., 0], img[..., 1], img[..., 2]
+    line = (np.minimum(r, b) - g > 90) & (np.abs(r - b) < 70)
+    img[line] = (255, 0, 255)
     if size and (img.shape[1], img.shape[0]) != size:
         img = np.asarray(Image.fromarray(img.astype(np.uint8)).resize(size, Image.LANCZOS)).astype(float)
     return img

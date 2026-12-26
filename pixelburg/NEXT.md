@@ -32,8 +32,10 @@
   (тот же лист), окна = тёплые яркие пиксели ночной картинки; сдвиг подбирается сам. load_sheet обрезает рамку скриншота.
   Готово 12 домов: house_small, house_american, house_tajik, house_log, house_adobe, house_brick, house_aframe, house_container, house_med,
   house_duplex, house_asian, cottage (art_src/buildings/homes_1..4[_night].jpg; картинки Gemini 1024 px → текстуры 1x, не 2x).
-  Осталось: bungalow, dacha, townhouse, khrushchevka, dorm, villa, apartments, panel_block, condo, dushanbe_home, высотки (tower, highrise,
-  sky_home, sky_villa, round_tower, deco_tower, stack_tower, twin_towers).
+  Все промпты: docs/GEMINI_PROMPTS.md (генератор tools/art/gemini_prompts.py, план листов tools/art/gemini_sheets.json:
+  message/image/grid/ids). Листы зданий 3x4 (4 здания × 3 уровня), высокие 3x2, украшения/фонари/стройки и машины 4x4 без уровней и без ночи
+  (для них нарезку ещё надо написать). Картинки сообщения N: art_src/buildings/mN_<image>.jpg и mN_<image>_night.jpg.
+  Готово сообщения 1–4 (40 зданий). load_sheet убирает тёмные линии сетки, которые Gemini иногда рисует.
 - Размер: assets/buildings 474 МБ (4 поворота × main/base/glow/sh). Новые здания — один поворот + зеркало, тень/base из силуэта; PAD не нужен.
 
 ## Что есть в игре (кратко, где искать)
