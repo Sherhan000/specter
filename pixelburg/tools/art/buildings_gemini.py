@@ -204,13 +204,15 @@ def door(im, anchor, kt, size, fill):
     return [mx_ - 9, my_ - 4.5], [mx_ + 9, my_ + 4.5], [mx_ - 9, my_ - 30.5]
 
 
-def main(sheet, grid, ids, levels=3, fill=0.92, night=None):
+def main(sheet, grid, ids, levels=3, fill=0.92, night=None, single=False):
     cols, rows = (int(v) for v in grid.lower().split("x"))
     meta_path = os.path.join(OUT, "meta.json")
     meta = json.load(open(meta_path))
     sizes = {}
     data_src = open(os.path.join(HERE, "..", "..", "scripts", "data.gd")).read()
     for bid in ids:
+        if bid == "-":
+            continue
         if '"%s": {' % bid not in data_src:
             # brand branches are made in code: kiosk and shop 1x1, flagship 2x2
             sizes[bid] = 2 if bid.endswith("_flag") else 1
@@ -218,13 +220,29 @@ def main(sheet, grid, ids, levels=3, fill=0.92, night=None):
         i = data_src.index('"%s": {' % bid)
         j = data_src.index('"size": ', i)
         sizes[bid] = int(data_src[j + 8:j + 9])
+    old_meta = dict(meta)
+    old_path = os.environ.get("OLD_META")
+    if old_path:
+        old_meta = json.load(open(old_path))
     for r, c, im, npart in cells(sheet, cols, rows, night):
-        if im is None or r >= len(ids) or c >= levels:
+        if single:
+            # one object per cell, the same picture for all three levels; "-" skips a cell
+            i = r * cols + c
+            if im is None or i >= len(ids) or ids[i] == "-":
+                continue
+            bid, lvl = ids[i], 1
+        elif im is None or r >= len(ids) or c >= levels:
             continue
-        bid, lvl = ids[r], c + 1
+        else:
+            bid, lvl = ids[r], c + 1
         size = sizes[bid]
         # texture pixels per world pixel: up to K, but never blown up from a small picture
         world_w = fill * size * TILE_W
+        if single and im.height > im.width:
+            # tall thin objects (flagpole, clock tower, minaret): as tall as the old sprite, not as wide as the lot
+            old0 = old_meta.get("%s_1_0" % bid, {})
+            if old0.get("w"):
+                world_w = min(world_w, im.width * old0["w"][1] * float(old0.get("s", 1.0)) / im.height * 1.1)
         kt = min(K, max(1.0, im.width / world_w))
         k = world_w * kt / im.width
         glow, nwin = night_windows(im, npart) if npart is not None else (None, 0)
@@ -243,8 +261,8 @@ def main(sheet, grid, ids, levels=3, fill=0.92, night=None):
         shf_img.save(os.path.join(OUT, base + "_shf.png"))
         o = [-anchor[0], -anchor[1]]
         da, db, dt = door(im, anchor, kt, size, fill)
-        for rot in range(4):
-            name = "%s_%d_%d" % (bid, lvl, rot)
+        for rot, lv in [(r_, l_) for l_ in ((1, 2, 3) if single else (lvl,)) for r_ in range(4)]:
+            name = "%s_%d_%d" % (bid, lv, rot)
             old = meta.get(name, {})
             flip = rot in (1, 3)
             m = {"size": size, "tex": base, "flip": flip, "s": 1.0 / kt, "o": [round(o[0], 1), round(o[1], 1)],
@@ -265,6 +283,8 @@ def main(sheet, grid, ids, levels=3, fill=0.92, night=None):
     # the old pictures of these buildings go away
     removed = 0
     for bid in ids:
+        if bid == "-":
+            continue
         for f in glob.glob(os.path.join(OUT, "%s_[0-9]_[0-9]*" % bid)):
             os.remove(f)
             removed += 1
@@ -275,4 +295,4 @@ def main(sheet, grid, ids, levels=3, fill=0.92, night=None):
 if __name__ == "__main__":
     opts = dict(a.split("=", 1) for a in sys.argv[4:] if "=" in a)
     main(sys.argv[1], sys.argv[2], sys.argv[3].split(","), int(opts.get("levels", 3)), float(opts.get("fill", 0.92)),
-         opts.get("night"))
+         opts.get("night"), opts.get("single") == "1")
