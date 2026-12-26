@@ -43,7 +43,7 @@
   tools/art/upscale_buildings.py LapSRN_x2.pb (нейро-увеличение x2 всех g_*, meta s/2, o/w ×2, "up": 2 — повторно не трогает;
   opencv-contrib-python-headless 4.10, модель с raw.githubusercontent.com/fannymonori/TF-LapSRN/master/export/LapSRN_x2.pb).
   Новые здания в импорте ~93 МБ. Фонари/светофор/табличка: tools/art/props_gemini.py (units/meta props: "s", o в пикселях текстуры).
-  Не сделано: леса строек scaffold_1..4 (лист m21_2 ячейки 11–14), плакаты (атлас кадров), машины (16 направлений + перекраска, Gemini дал 2 вида).
+  Леса строек: tools/art/scaffold_gemini.py (g_scaffold_N, высота как у старых ×1.25). Не сделано: плакаты (атлас кадров), машины (16 направлений + перекраска, Gemini дал 2 вида).
 - Размер: assets/buildings 474 МБ (4 поворота × main/base/glow/sh). Новые здания — один поворот + зеркало, тень/base из силуэта; PAD не нужен.
 
 ## Что есть в игре (кратко, где искать)

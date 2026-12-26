@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d1mhmjcwco828"
-path="res://.godot/imported/scaffold_1.png-d06a2a9b81e39f877eb8ffe43a4c8406.ctex"
+uid="uid://b6dd20y3d4lpl"
+path="res://.godot/imported/g_scaffold_3.png-2899500c5281f16598f3fce55e18296b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/buildings/scaffold_1.png"
-dest_files=["res://.godot/imported/scaffold_1.png-d06a2a9b81e39f877eb8ffe43a4c8406.ctex"]
+source_file="res://assets/buildings/g_scaffold_3.png"
+dest_files=["res://.godot/imported/g_scaffold_3.png-2899500c5281f16598f3fce55e18296b.ctex"]
 
 [params]
 
