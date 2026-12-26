@@ -39,6 +39,11 @@
   Украшения: buildings_gemini.py SHEET 4x4 id,...,- single=1 (одна картинка на 3 уровня; высокие тонкие — по высоте старого спрайта,
   OLD_META=путь к старому meta.json из git). Сообщение 21.2 ячейки 6–16 (остановка-юнит, фонари, светофор, табличка, леса строек,
   плакаты) и 22 (машины, art_src/buildings/m22_*.jpg) ещё НЕ подключены: у них свой код (units/, scaffold_N, car_ атласы).
+- Качество (без Gemini): tools/art/fix_glass.py (лиловое стекло → голубое, только по списку стеклянных зданий; бренд nitka фиолетовый — не трогать),
+  tools/art/upscale_buildings.py LapSRN_x2.pb (нейро-увеличение x2 всех g_*, meta s/2, o/w ×2, "up": 2 — повторно не трогает;
+  opencv-contrib-python-headless 4.10, модель с raw.githubusercontent.com/fannymonori/TF-LapSRN/master/export/LapSRN_x2.pb).
+  Новые здания в импорте ~93 МБ. Фонари/светофор/табличка: tools/art/props_gemini.py (units/meta props: "s", o в пикселях текстуры).
+  Не сделано: леса строек scaffold_1..4 (лист m21_2 ячейки 11–14), плакаты (атлас кадров), машины (16 направлений + перекраска, Gemini дал 2 вида).
 - Размер: assets/buildings 474 МБ (4 поворота × main/base/glow/sh). Новые здания — один поворот + зеркало, тень/base из силуэта; PAD не нужен.
 
 ## Что есть в игре (кратко, где искать)
