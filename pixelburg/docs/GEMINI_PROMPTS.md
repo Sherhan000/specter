@@ -352,6 +352,9 @@ Now make a night version of each of these 3 images: exactly the same buildings i
 
 ## Сообщение 11
 
+> **Не нужно:** бренды здесь повторяются (они уже сделаны в сообщениях 4–5). Из сообщения 11 нужен только скейт-парк, сообщение 12 пропускайте.
+
+
 ```
 Use the attached screenshot as the style reference: soft 3D city-builder render, warm sunny light from the top-left, rich colors, clean details.
 
@@ -384,7 +387,10 @@ Row 4: brand shop on the corner of the brand selling electronics stores, brand c
 Now make a night version of each of these 3 images: exactly the same buildings in the same positions, same magenta background. Dark blue night light on the walls and roofs, warm yellow light glowing in every window and lamp. Change nothing else.
 ```
 
-## Сообщение 12
+## Сообщение 12 (пропустить)
+
+> **Не нужно:** бренды здесь повторяются (они уже сделаны в сообщениях 4–5). Из сообщения 11 нужен только скейт-парк, сообщение 12 пропускайте.
+
 
 ```
 Use the attached screenshot as the style reference: soft 3D city-builder render, warm sunny light from the top-left, rich colors, clean details.
