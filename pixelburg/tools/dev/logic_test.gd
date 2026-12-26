@@ -1517,7 +1517,7 @@ func _ready() -> void:
 	# ------------------------------------------------ night life
 	for nl_id in ["nightclub", "night_market", "karaoke"]:
 		check(Data.B.has(nl_id) and Data.ORDER.has(nl_id) and Data.B[nl_id].get("night", false), "night building %s is defined and listed" % nl_id)
-		check(Assets.tex("buildings/%s_1_0" % nl_id) != null, "night building %s has art" % nl_id)
+		check(Assets.tex(Assets.btex("%s_1_0" % nl_id)) != null, "night building %s has art" % nl_id)
 	check(FireworksFx.active(6, 21) and FireworksFx.active(7, 22) and not FireworksFx.active(3, 21) and not FireworksFx.active(6, 12), "fireworks only on weekend evenings")
 
 	# ------------------------------------------------ citizens: careers, economy, health
@@ -1567,7 +1567,7 @@ func _ready() -> void:
 	for tw_id in Data.B:
 		if str(tw_id).begins_with("tower_"):
 			tw_n += 1
-			check(Data.ORDER.has(tw_id) and Assets.tex("buildings/%s_1_0" % tw_id) != null and Assets.tex("buildings/%s_3_3" % tw_id) != null, "tower %s listed and has art" % tw_id)
+			check(Data.ORDER.has(tw_id) and Assets.tex(Assets.btex("%s_1_0" % tw_id)) != null and Assets.tex(Assets.btex("%s_3_3" % tw_id)) != null, "tower %s listed and has art" % tw_id)
 	check(tw_n == 15, "15 new towers exist")
 
 	# ------------------------------------------------ social network feed
