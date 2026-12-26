@@ -32,8 +32,13 @@
   (тот же лист), окна = тёплые яркие пиксели ночной картинки; сдвиг подбирается сам. load_sheet обрезает рамку скриншота.
   Готово 12 домов: house_small, house_american, house_tajik, house_log, house_adobe, house_brick, house_aframe, house_container, house_med,
   house_duplex, house_asian, cottage (art_src/buildings/homes_1..4[_night].jpg; картинки Gemini 1024 px → текстуры 1x, не 2x).
-  Осталось: bungalow, dacha, townhouse, khrushchevka, dorm, villa, apartments, panel_block, condo, dushanbe_home, высотки (tower, highrise,
-  sky_home, sky_villa, round_tower, deco_tower, stack_tower, twin_towers).
+  Все промпты: docs/GEMINI_PROMPTS.md (генератор tools/art/gemini_prompts.py, план листов tools/art/gemini_sheets.json:
+  message/image/grid/ids). Листы зданий 3x4 (4 здания × 3 уровня), высокие 3x2, украшения/фонари/стройки и машины 4x4 без уровней и без ночи
+  (для них нарезку ещё надо написать). Картинки сообщения N: art_src/buildings/mN_<image>.jpg и mN_<image>_night.jpg.
+  Готово ВСЕ здания из сообщений 1–21 (кроме повторов брендов 11.2–12): 185 зданий + 21 украшение/стройка.
+  Украшения: buildings_gemini.py SHEET 4x4 id,...,- single=1 (одна картинка на 3 уровня; высокие тонкие — по высоте старого спрайта,
+  OLD_META=путь к старому meta.json из git). Сообщение 21.2 ячейки 6–16 (остановка-юнит, фонари, светофор, табличка, леса строек,
+  плакаты) и 22 (машины, art_src/buildings/m22_*.jpg) ещё НЕ подключены: у них свой код (units/, scaffold_N, car_ атласы).
 - Размер: assets/buildings 474 МБ (4 поворота × main/base/glow/sh). Новые здания — один поворот + зеркало, тень/base из силуэта; PAD не нужен.
 
 ## Что есть в игре (кратко, где искать)

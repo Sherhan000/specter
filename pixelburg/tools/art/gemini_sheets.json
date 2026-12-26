@@ -1,0 +1,775 @@
+[
+ {
+  "message": 1,
+  "image": 1,
+  "kind": "levels",
+  "grid": "3x4",
+  "ids": [
+   "dacha",
+   "bungalow",
+   "townhouse",
+   "khrushchevka"
+  ]
+ },
+ {
+  "message": 1,
+  "image": 2,
+  "kind": "levels",
+  "grid": "3x4",
+  "ids": [
+   "villa",
+   "dorm",
+   "apartments",
+   "bakery"
+  ]
+ },
+ {
+  "message": 1,
+  "image": 3,
+  "kind": "levels",
+  "grid": "3x4",
+  "ids": [
+   "cafe",
+   "coffee_kiosk",
+   "shawarma",
+   "donut_shop"
+  ]
+ },
+ {
+  "message": 2,
+  "image": 1,
+  "kind": "levels",
+  "grid": "3x4",
+  "ids": [
+   "burger_bar",
+   "ice_cream",
+   "food_trucks",
+   "chaikhana"
+  ]
+ },
+ {
+  "message": 2,
+  "image": 2,
+  "kind": "levels",
+  "grid": "3x4",
+  "ids": [
+   "drive_thru",
+   "flowershop",
+   "pharmacy",
+   "bookshop"
+  ]
+ },
+ {
+  "message": 2,
+  "image": 3,
+  "kind": "levels",
+  "grid": "3x4",
+  "ids": [
+   "barber",
+   "pizzeria",
+   "gas_station",
+   "ev_station"
+  ]
+ },
+ {
+  "message": 3,
+  "image": 1,
+  "kind": "levels",
+  "grid": "3x4",
+  "ids": [
+   "gas_highway",
+   "car_wash",
+   "auto_repair",
+   "car_dealer"
+  ]
+ },
+ {
+  "message": 3,
+  "image": 2,
+  "kind": "levels",
+  "grid": "3x4",
+  "ids": [
+   "boutique",
+   "supermarket",
+   "amid",
+   "anis"
+  ]
+ },
+ {
+  "message": 3,
+  "image": 3,
+  "kind": "levels",
+  "grid": "3x4",
+  "ids": [
+   "yovar",
+   "market_stall",
+   "market",
+   "bazaar"
+  ]
+ },
+ {
+  "message": 4,
+  "image": 1,
+  "kind": "levels",
+  "grid": "3x4",
+  "ids": [
+   "restaurant",
+   "cinema",
+   "hotel_boutique",
+   "beach_bar"
+  ]
+ },
+ {
+  "message": 4,
+  "image": 2,
+  "kind": "levels",
+  "grid": "3x4",
+  "ids": [
+   "ezhik_kiosk",
+   "ezhik_shop",
+   "ezhik_flag",
+   "kot_kiosk"
+  ]
+ },
+ {
+  "message": 4,
+  "image": 3,
+  "kind": "levels",
+  "grid": "3x4",
+  "ids": [
+   "kot_shop",
+   "kot_flag",
+   "listik_kiosk",
+   "listik_shop"
+  ]
+ },
+ {
+  "message": 5,
+  "image": 1,
+  "kind": "levels",
+  "grid": "3x4",
+  "ids": [
+   "listik_flag",
+   "zaryadik_kiosk",
+   "zaryadik_shop",
+   "zaryadik_flag"
+  ]
+ },
+ {
+  "message": 5,
+  "image": 2,
+  "kind": "levels",
+  "grid": "3x4",
+  "ids": [
+   "nitka_kiosk",
+   "nitka_shop",
+   "nitka_flag",
+   "pixelburger_kiosk"
+  ]
+ },
+ {
+  "message": 5,
+  "image": 3,
+  "kind": "levels",
+  "grid": "3x4",
+  "ids": [
+   "pixelburger_shop",
+   "pixelburger_flag",
+   "solar_panel",
+   "power_plant"
+  ]
+ },
+ {
+  "message": 6,
+  "image": 1,
+  "kind": "levels",
+  "grid": "3x4",
+  "ids": [
+   "water_station",
+   "kindergarten",
+   "school",
+   "it_run"
+  ]
+ },
+ {
+  "message": 6,
+  "image": 2,
+  "kind": "levels",
+  "grid": "3x4",
+  "ids": [
+   "post_office",
+   "fire_station",
+   "police",
+   "police_post"
+  ]
+ },
+ {
+  "message": 6,
+  "image": 3,
+  "kind": "levels",
+  "grid": "3x4",
+  "ids": [
+   "watchtower",
+   "gym",
+   "bank",
+   "security_office"
+  ]
+ },
+ {
+  "message": 7,
+  "image": 1,
+  "kind": "levels",
+  "grid": "3x4",
+  "ids": [
+   "prison",
+   "library",
+   "court",
+   "hospital"
+  ]
+ },
+ {
+  "message": 7,
+  "image": 2,
+  "kind": "levels",
+  "grid": "3x4",
+  "ids": [
+   "clinic",
+   "maternity",
+   "bus_stop",
+   "bus_stop_simple"
+  ]
+ },
+ {
+  "message": 7,
+  "image": 3,
+  "kind": "levels",
+  "grid": "3x4",
+  "ids": [
+   "bus_stop_modern",
+   "bus_stop_ad",
+   "bus_stop_village",
+   "tv_studio"
+  ]
+ },
+ {
+  "message": 8,
+  "image": 1,
+  "kind": "levels",
+  "grid": "3x4",
+  "ids": [
+   "newsstand",
+   "newspaper",
+   "garbage_depot",
+   "metro_station"
+  ]
+ },
+ {
+  "message": 8,
+  "image": 2,
+  "kind": "levels",
+  "grid": "3x4",
+  "ids": [
+   "parking",
+   "parking_deck",
+   "parking_tower",
+   "parking_green"
+  ]
+ },
+ {
+  "message": 8,
+  "image": 3,
+  "kind": "levels",
+  "grid": "3x4",
+  "ids": [
+   "parking_spiral",
+   "airport",
+   "farm",
+   "apiary"
+  ]
+ },
+ {
+  "message": 9,
+  "image": 1,
+  "kind": "levels",
+  "grid": "3x4",
+  "ids": [
+   "orchard",
+   "chicken_farm",
+   "greenhouse",
+   "melon_field"
+  ]
+ },
+ {
+  "message": 9,
+  "image": 2,
+  "kind": "levels",
+  "grid": "3x4",
+  "ids": [
+   "warehouse",
+   "ranch",
+   "vineyard",
+   "windmill"
+  ]
+ },
+ {
+  "message": 9,
+  "image": 3,
+  "kind": "levels",
+  "grid": "3x4",
+  "ids": [
+   "fish_farm",
+   "dairy",
+   "sawmill",
+   "workshop"
+  ]
+ },
+ {
+  "message": 10,
+  "image": 1,
+  "kind": "levels",
+  "grid": "3x4",
+  "ids": [
+   "textile_mill",
+   "factory",
+   "museum",
+   "ancient_temple"
+  ]
+ },
+ {
+  "message": 10,
+  "image": 2,
+  "kind": "levels",
+  "grid": "3x4",
+  "ids": [
+   "mausoleum",
+   "pagoda",
+   "nightclub",
+   "night_market"
+  ]
+ },
+ {
+  "message": 10,
+  "image": 3,
+  "kind": "levels",
+  "grid": "3x4",
+  "ids": [
+   "karaoke",
+   "bowling",
+   "mini_golf",
+   "open_stage"
+  ]
+ },
+ {
+  "message": 11,
+  "image": 1,
+  "kind": "levels",
+  "grid": "3x4",
+  "ids": [
+   "skate_park",
+   "ezhik_kiosk",
+   "ezhik_shop",
+   "ezhik_flag"
+  ]
+ },
+ {
+  "message": 11,
+  "image": 2,
+  "kind": "levels",
+  "grid": "3x4",
+  "ids": [
+   "kot_kiosk",
+   "kot_shop",
+   "kot_flag",
+   "listik_kiosk"
+  ]
+ },
+ {
+  "message": 11,
+  "image": 3,
+  "kind": "levels",
+  "grid": "3x4",
+  "ids": [
+   "listik_shop",
+   "listik_flag",
+   "zaryadik_kiosk",
+   "zaryadik_shop"
+  ]
+ },
+ {
+  "message": 12,
+  "image": 1,
+  "kind": "levels",
+  "grid": "3x4",
+  "ids": [
+   "zaryadik_flag",
+   "nitka_kiosk",
+   "nitka_shop",
+   "nitka_flag"
+  ]
+ },
+ {
+  "message": 12,
+  "image": 2,
+  "kind": "levels",
+  "grid": "3x4",
+  "ids": [
+   "pixelburger_kiosk",
+   "pixelburger_shop",
+   "pixelburger_flag"
+  ]
+ },
+ {
+  "message": 13,
+  "image": 1,
+  "kind": "tall",
+  "grid": "3x2",
+  "ids": [
+   "panel_block",
+   "condo"
+  ]
+ },
+ {
+  "message": 13,
+  "image": 2,
+  "kind": "tall",
+  "grid": "3x2",
+  "ids": [
+   "highrise",
+   "round_tower"
+  ]
+ },
+ {
+  "message": 13,
+  "image": 3,
+  "kind": "tall",
+  "grid": "3x2",
+  "ids": [
+   "tower",
+   "deco_tower"
+  ]
+ },
+ {
+  "message": 14,
+  "image": 1,
+  "kind": "tall",
+  "grid": "3x2",
+  "ids": [
+   "stack_tower",
+   "sky_villa"
+  ]
+ },
+ {
+  "message": 14,
+  "image": 2,
+  "kind": "tall",
+  "grid": "3x2",
+  "ids": [
+   "twin_towers",
+   "sky_home"
+  ]
+ },
+ {
+  "message": 14,
+  "image": 3,
+  "kind": "tall",
+  "grid": "3x2",
+  "ids": [
+   "dushanbe_home",
+   "office"
+  ]
+ },
+ {
+  "message": 15,
+  "image": 1,
+  "kind": "tall",
+  "grid": "3x2",
+  "ids": [
+   "hotel",
+   "mall"
+  ]
+ },
+ {
+  "message": 15,
+  "image": 2,
+  "kind": "tall",
+  "grid": "3x2",
+  "ids": [
+   "sky_office",
+   "sky_heli"
+  ]
+ },
+ {
+  "message": 15,
+  "image": 3,
+  "kind": "tall",
+  "grid": "3x2",
+  "ids": [
+   "tower_stepped",
+   "tower_twin"
+  ]
+ },
+ {
+  "message": 16,
+  "image": 1,
+  "kind": "tall",
+  "grid": "3x2",
+  "ids": [
+   "tower_pyramid",
+   "tower_gold"
+  ]
+ },
+ {
+  "message": 16,
+  "image": 2,
+  "kind": "tall",
+  "grid": "3x2",
+  "ids": [
+   "tower_green",
+   "tower_deco"
+  ]
+ },
+ {
+  "message": 16,
+  "image": 3,
+  "kind": "tall",
+  "grid": "3x2",
+  "ids": [
+   "tower_wind",
+   "tower_dome"
+  ]
+ },
+ {
+  "message": 17,
+  "image": 1,
+  "kind": "tall",
+  "grid": "3x2",
+  "ids": [
+   "tower_slim",
+   "tower_cross"
+  ]
+ },
+ {
+  "message": 17,
+  "image": 2,
+  "kind": "tall",
+  "grid": "3x2",
+  "ids": [
+   "tower_sail",
+   "tower_ring"
+  ]
+ },
+ {
+  "message": 17,
+  "image": 3,
+  "kind": "tall",
+  "grid": "3x2",
+  "ids": [
+   "tower_solar",
+   "tower_tripod"
+  ]
+ },
+ {
+  "message": 18,
+  "image": 1,
+  "kind": "tall",
+  "grid": "3x2",
+  "ids": [
+   "tower_crown",
+   "dushanbe_tower"
+  ]
+ },
+ {
+  "message": 18,
+  "image": 2,
+  "kind": "tall",
+  "grid": "3x2",
+  "ids": [
+   "hotel_resort",
+   "hotel_palace"
+  ]
+ },
+ {
+  "message": 18,
+  "image": 3,
+  "kind": "tall",
+  "grid": "3x2",
+  "ids": [
+   "hotel_sail",
+   "hotel_grand"
+  ]
+ },
+ {
+  "message": 19,
+  "image": 1,
+  "kind": "tall",
+  "grid": "3x2",
+  "ids": [
+   "sport_tower",
+   "town_hall"
+  ]
+ },
+ {
+  "message": 19,
+  "image": 2,
+  "kind": "tall",
+  "grid": "3x2",
+  "ids": [
+   "tv_center",
+   "tv_tower"
+  ]
+ },
+ {
+  "message": 19,
+  "image": 3,
+  "kind": "tall",
+  "grid": "3x2",
+  "ids": [
+   "recycling_plant",
+   "car_plant"
+  ]
+ },
+ {
+  "message": 20,
+  "image": 1,
+  "kind": "tall",
+  "grid": "3x2",
+  "ids": [
+   "logistics",
+   "castle"
+  ]
+ },
+ {
+  "message": 20,
+  "image": 2,
+  "kind": "tall",
+  "grid": "3x2",
+  "ids": [
+   "khujand_fortress",
+   "zoo"
+  ]
+ },
+ {
+  "message": 20,
+  "image": 3,
+  "kind": "tall",
+  "grid": "3x2",
+  "ids": [
+   "funfair",
+   "stadium"
+  ]
+ },
+ {
+  "message": 21,
+  "image": 1,
+  "kind": "single",
+  "grid": "4x4",
+  "ids": [
+   "flowerbed",
+   "bench",
+   "gazebo",
+   "picnic",
+   "flag_pole",
+   "bike_rental",
+   "art_sculpture",
+   "playground",
+   "fountain",
+   "park",
+   "pond",
+   "plaza",
+   "statue",
+   "beach_umbrella",
+   "lifeguard_tower",
+   "clock_tower"
+  ]
+ },
+ {
+  "message": 21,
+  "image": 2,
+  "kind": "single",
+  "grid": "4x4",
+  "ids": [
+   "triumph_arch",
+   "minaret",
+   "site_small",
+   "site_house",
+   "site_crane",
+   "bus_stop",
+   "lamp_classic",
+   "lamp_modern",
+   "lamp_lantern",
+   "tlight",
+   "sale_sign",
+   "scaffold_1",
+   "scaffold_2",
+   "scaffold_3",
+   "scaffold_4",
+   "placards"
+  ]
+ },
+ {
+  "message": 22,
+  "image": 1,
+  "kind": "cars",
+  "grid": "4x4",
+  "ids": [
+   "car_sedan_a",
+   "car_sedan_b",
+   "car_hatch_a",
+   "car_hatch_b",
+   "car_suv_a",
+   "car_suv_b",
+   "car_minivan_a",
+   "car_minivan_b",
+   "car_pickup_a",
+   "car_pickup_b",
+   "car_van_a",
+   "car_van_b",
+   "car_taxi_a",
+   "car_taxi_b",
+   "car_police_a",
+   "car_police_b"
+  ]
+ },
+ {
+  "message": 22,
+  "image": 2,
+  "kind": "cars",
+  "grid": "4x4",
+  "ids": [
+   "car_ambulance_a",
+   "car_ambulance_b",
+   "car_fire_a",
+   "car_fire_b",
+   "car_garbage_a",
+   "car_garbage_b",
+   "car_bus_a",
+   "car_bus_b",
+   "car_micro_a",
+   "car_micro_b",
+   "car_cabrio_a",
+   "car_cabrio_b",
+   "car_sports_a",
+   "car_sports_b",
+   "car_limo_a",
+   "car_limo_b"
+  ]
+ },
+ {
+  "message": 22,
+  "image": 3,
+  "kind": "cars",
+  "grid": "4x4",
+  "ids": [
+   "car_retro_a",
+   "car_retro_b",
+   "car_icecream_a",
+   "car_icecream_b",
+   "car_delivery_a",
+   "car_delivery_b",
+   "car_mixer_a",
+   "car_mixer_b",
+   "car_truck_a",
+   "car_truck_b"
+  ]
+ }
+]
