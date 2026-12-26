@@ -211,6 +211,10 @@ def main(sheet, grid, ids, levels=3, fill=0.92, night=None):
     sizes = {}
     data_src = open(os.path.join(HERE, "..", "..", "scripts", "data.gd")).read()
     for bid in ids:
+        if '"%s": {' % bid not in data_src:
+            # brand branches are made in code: kiosk and shop 1x1, flagship 2x2
+            sizes[bid] = 2 if bid.endswith("_flag") else 1
+            continue
         i = data_src.index('"%s": {' % bid)
         j = data_src.index('"size": ', i)
         sizes[bid] = int(data_src[j + 8:j + 9])

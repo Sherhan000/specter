@@ -1545,13 +1545,16 @@ func _ready() -> void:
 	# a sample follows the population, and a day passes without errors
 	Game.day = 20
 	cz.on_day()
-	check(cz.list.size() == mini(Game.pop, Citizens.CAP), "sample follows population")
+	# a resident may die of illness during the day (random): the sample is then smaller by the dead
+	check(absi(cz.list.size() - mini(Game.pop, Citizens.CAP)) <= int(cz.stats.deaths), "sample follows population")
 	var cz_s := cz.summary()
 	check(cz_s.n == cz.list.size(), "summary counts the sample")
 	cz.list[0].age = 90
 	var occ_before := Game.pop
+	var deaths0 := int(cz.stats.deaths)
+	var age0 := int(cz.stats.causes.get("age", 0))
 	cz._die(cz.list[0], "age")
-	check(int(cz.stats.deaths) == 1 and int(cz.stats.causes.age) == 1, "death is counted by cause")
+	check(int(cz.stats.deaths) == deaths0 + 1 and int(cz.stats.causes.age) == age0 + 1, "death is counted by cause")
 	Game.recalc()
 	check(Game.pop <= occ_before, "a death does not raise population")
 	cz.from_dict(cz_keep[0])
