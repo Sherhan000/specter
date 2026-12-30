@@ -72,8 +72,8 @@ def main(kind, sheet):
         lum = (r + g + b) / 3
         # warm head lamps (yellowish white) and red tail lamps; neutral white highlights of the paint are not lamps
         lamp = ((r > 225) & (g > 200) & (b < g - 25)) | ((r > 170) & (g < 110) & (b < 110))
-        body = (sat < 0.16) & (lum > 85) & (al > 128) & ~lamp
-        body = ndimage.binary_closing(body, iterations=2) & (lum > 75) & (al > 128) & ~lamp
+        body = (sat < 0.24) & (lum > 110) & (np.abs(r - b) < 40) & (al > 128) & ~lamp
+        body = ndimage.binary_closing(body, iterations=2) & (lum > 100) & (al > 128) & ~lamp
         if m.get("fixed", False):
             body[:] = False
         x = (CW - f.width) // 2
