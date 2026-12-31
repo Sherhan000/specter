@@ -214,7 +214,8 @@ def door(im, anchor, kt, size, fill):
         ys, xs = np.nonzero(blob)
         x0, x1 = xs.min(), xs.max()
         pa = (x0, ys[xs == x0].max())
-        pb = (x1, ys[xs == x1].max())
+        # the left wall runs down to the right at the iso slope 1:2; the blob's right column can be cut short
+        pb = (x1, pa[1] + 0.5 * (x1 - x0))
         pt = (x0, ys[xs == x0].min())
         to_w = lambda p: [round((p[0] - anchor[0]) / kt, 1), round((p[1] - anchor[1]) / kt, 1)]
         return to_w(pa), to_w(pb), to_w(pt)

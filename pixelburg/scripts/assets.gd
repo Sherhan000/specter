@@ -164,11 +164,13 @@ static func place_layer(spr: Sprite2D, d: Dictionary, s: float, shift: Vector2) 
 	var flip := bool(d.get("flip", false))
 	spr.texture = tex("buildings/" + String(d.tex))
 	spr.flip_h = flip
-	spr.scale = Vector2(s, s)
+	# a soft layer (shadow, night windows) may be stored k times smaller than the body
+	var sk := s * float(d.get("k", 1.0))
+	spr.scale = Vector2(sk, sk)
 	var ox := float(d.o[0])
 	if flip:
 		ox = -(ox + float(d.w[0]))
-	spr.offset = Vector2(ox, float(d.o[1])) + shift / s
+	spr.offset = Vector2(ox, float(d.o[1])) + shift / sk
 
 
 ## Sprite name of a building at a level facing a side (0 +y, 1 +x, 2 -y, 3 -x).
