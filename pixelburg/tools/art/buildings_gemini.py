@@ -28,6 +28,24 @@ TILE_W = 320.0   # world width of one tile (Iso.TW)
 HY = 80.0
 
 
+SR_MODEL = os.environ.get("SR_MODEL")   # LapSRN_x2.pb: big buildings get a neural x2 so they also reach K
+_sr = None
+
+
+def sr_x2(im):
+    global _sr
+    import cv2
+    from upscale_buildings import bleed
+    if _sr is None:
+        _sr = cv2.dnn_superres.DnnSuperResImpl_create()
+        _sr.readModel(SR_MODEL)
+        _sr.setModel("lapsrn", 2)
+    rgba = np.asarray(im.convert("RGBA"))
+    big = _sr.upsample(np.ascontiguousarray(bleed(rgba)[..., ::-1]))[..., ::-1]
+    alpha = np.asarray(im.getchannel("A").resize((big.shape[1], big.shape[0]), Image.BICUBIC))
+    return Image.fromarray(np.dstack([big, alpha]).astype(np.uint8), "RGBA")
+
+
 def load_sheet(path, size=None):
     """RGB of a sheet, cropped to the magenta area (a screenshot may carry a frame around it)."""
     img = np.asarray(Image.open(path).convert("RGB")).astype(float)
@@ -243,9 +261,12 @@ def main(sheet, grid, ids, levels=3, fill=0.92, night=None, single=False):
             old0 = old_meta.get("%s_1_0" % bid, {})
             if old0.get("w"):
                 world_w = min(world_w, im.width * old0["w"][1] * float(old0.get("s", 1.0)) / im.height * 1.1)
+        glow, nwin = night_windows(im, npart) if npart is not None else (None, 0)
+        if SR_MODEL and im.width / world_w < K * 0.95:
+            # too small for 2x even from the sharp sheet: one more neural x2 before the resize
+            im = sr_x2(im)
         kt = min(K, max(1.0, im.width / world_w))
         k = world_w * kt / im.width
-        glow, nwin = night_windows(im, npart) if npart is not None else (None, 0)
         im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
         # anchor = the front corner of the footprint: middle of the picture, a little below its lowest point
         anchor = (im.width / 2.0, im.height - 1 + 0.05 * size * HY * kt)
