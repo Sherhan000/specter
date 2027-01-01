@@ -2044,6 +2044,7 @@ class Car extends Node2D:
 			var sp := Sprite2D.new()
 			sp.centered = false
 			sp.offset = -Vector2(m.anchor[0], m.anchor[1])
+			sp.scale = Vector2.ONE * float(m.get("s", 1.0))   ## redrawn cars keep 2x atlases
 			sp.material = Assets.world_mat if layer < 2 else Assets.glow_mat
 			add_child(sp)
 			match layer:
@@ -2054,6 +2055,7 @@ class Car extends Node2D:
 			sir = Sprite2D.new()
 			sir.centered = false
 			sir.offset = -Vector2(m.anchor[0], m.anchor[1])
+			sir.scale = Vector2.ONE * float(m.get("s", 1.0))
 			sir.material = Assets.glow_mat
 			add_child(sir)
 		beam = Sprite2D.new()

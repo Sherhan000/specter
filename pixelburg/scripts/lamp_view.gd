@@ -26,7 +26,9 @@ func setup(p_q: Vector2i, style: String, pool_layer: Node2D) -> void:
 	sprite = Sprite2D.new()
 	sprite.texture = Assets.tex("units/lamp_" + style)
 	sprite.centered = false
-	sprite.offset = Vector2(m.o[0], m.o[1]) + shift
+	var sc := float(m.get("s", 1.0))   ## redrawn props keep 2x pictures
+	sprite.scale = Vector2(sc, sc)
+	sprite.offset = Vector2(m.o[0], m.o[1]) + shift / sc
 	sprite.material = Assets.world_mat
 	add_child(sprite)
 	glow = Sprite2D.new()

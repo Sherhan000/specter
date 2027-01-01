@@ -71,6 +71,12 @@ func _ready() -> void:
 	city.camera.position = Iso.center(Vector2i(Data.CENTER, Data.CENTER))
 	await _wait(1.0)
 	await _shot("g2_close")
+	# cars close up (SHOT_CARS=1): a series of frames at the crossing
+	if OS.get_environment("SHOT_CARS") != "":
+		city.camera.zoom = Vector2(3.0, 3.0)
+		for t in 20:
+			await _wait(0.3)
+			await _shot("g2b_cars_%d" % t)
 	city.camera.zoom = Vector2(0.4, 0.4)
 	city.camera.position = Iso.center(Vector2i(Data.CENTER - 4, Data.CENTER - 4))
 	await _wait(1.0)

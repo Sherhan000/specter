@@ -1139,8 +1139,8 @@ func _ready() -> void:
 	# ------------------------------------------------ IT school it-run (ROADMAP 27)
 	check(Data.B.has("it_run") and "it_run" in Data.ORDER and Data.tab_of("it_run") == "service", "it_run is in the service list")
 	check(Data.B.it_run.svc == "edu" and Data.B.it_run.size == 2 and Data.B.it_run.happy > 0 and Data.B.it_run.jobs > 0, "it_run works like a school")
-	check(FileAccess.file_exists("res://assets/buildings/it_run_1_0.png") and FileAccess.file_exists("res://assets/buildings/it_run_3_3.png"), "it_run has its own sprites")
-	check(FileAccess.get_md5("res://assets/buildings/it_run_2_0.png") != FileAccess.get_md5("res://assets/buildings/school_2_0.png"), "it_run looks unlike the school")
+	check(Assets.tex(Assets.btex("it_run_1_0")) != null and Assets.tex(Assets.btex("it_run_3_3")) != null, "it_run has its own sprites")
+	check(FileAccess.get_md5("res://assets/%s.png" % Assets.btex("it_run_2_0")) != FileAccess.get_md5("res://assets/%s.png" % Assets.btex("school_2_0")), "it_run looks unlike the school")
 	check(Life.JOB_KINDS.has("it_run"), "it_run staff have a job look")
 	var it_src := FileAccess.get_file_as_string("res://scripts/life.gd")
 	check(it_src.contains('"kindergarten", "it_run"'), "students are sent to classes at it_run")
@@ -1152,7 +1152,7 @@ func _ready() -> void:
 		check(Data.B[sm_id].size == 2 and Data.B[sm_id].income > 0 and Data.B[sm_id].jobs > 0, "%s has jobs and income" % sm_id)
 		check(Assets.tex(Assets.btex("%s_1_0" % sm_id)) != null and Assets.tex(Assets.btex("%s_3_3" % sm_id)) != null, "%s has its own sprites" % sm_id)
 		check(sm_id in Life.SHOPS, "residents go shopping at %s" % sm_id)
-		sm_look[FileAccess.get_md5("res://assets/buildings/%s_2_0.png" % sm_id)] = true
+		sm_look[FileAccess.get_md5("res://assets/%s.png" % Assets.btex("%s_2_0" % sm_id))] = true
 	check(sm_look.size() == 3, "the three supermarkets look different")
 	check(Data.B.amid.name[0].contains("Амид") and Data.B.anis.name[0].contains("Анис") and Data.B.yovar.name[0].contains("Ёвар"), "supermarket names on the signs")
 
@@ -1517,7 +1517,7 @@ func _ready() -> void:
 	# ------------------------------------------------ night life
 	for nl_id in ["nightclub", "night_market", "karaoke"]:
 		check(Data.B.has(nl_id) and Data.ORDER.has(nl_id) and Data.B[nl_id].get("night", false), "night building %s is defined and listed" % nl_id)
-		check(Assets.tex("buildings/%s_1_0" % nl_id) != null, "night building %s has art" % nl_id)
+		check(Assets.tex(Assets.btex("%s_1_0" % nl_id)) != null, "night building %s has art" % nl_id)
 	check(FireworksFx.active(6, 21) and FireworksFx.active(7, 22) and not FireworksFx.active(3, 21) and not FireworksFx.active(6, 12), "fireworks only on weekend evenings")
 
 	# ------------------------------------------------ citizens: careers, economy, health
@@ -1545,13 +1545,16 @@ func _ready() -> void:
 	# a sample follows the population, and a day passes without errors
 	Game.day = 20
 	cz.on_day()
-	check(cz.list.size() == mini(Game.pop, Citizens.CAP), "sample follows population")
+	# a resident may die of illness during the day (random): the sample is then smaller by the dead
+	check(absi(cz.list.size() - mini(Game.pop, Citizens.CAP)) <= int(cz.stats.deaths), "sample follows population")
 	var cz_s := cz.summary()
 	check(cz_s.n == cz.list.size(), "summary counts the sample")
 	cz.list[0].age = 90
 	var occ_before := Game.pop
+	var deaths0 := int(cz.stats.deaths)
+	var age0 := int(cz.stats.causes.get("age", 0))
 	cz._die(cz.list[0], "age")
-	check(int(cz.stats.deaths) == 1 and int(cz.stats.causes.age) == 1, "death is counted by cause")
+	check(int(cz.stats.deaths) == deaths0 + 1 and int(cz.stats.causes.age) == age0 + 1, "death is counted by cause")
 	Game.recalc()
 	check(Game.pop <= occ_before, "a death does not raise population")
 	cz.from_dict(cz_keep[0])
@@ -1564,7 +1567,7 @@ func _ready() -> void:
 	for tw_id in Data.B:
 		if str(tw_id).begins_with("tower_"):
 			tw_n += 1
-			check(Data.ORDER.has(tw_id) and Assets.tex("buildings/%s_1_0" % tw_id) != null and Assets.tex("buildings/%s_3_3" % tw_id) != null, "tower %s listed and has art" % tw_id)
+			check(Data.ORDER.has(tw_id) and Assets.tex(Assets.btex("%s_1_0" % tw_id)) != null and Assets.tex(Assets.btex("%s_3_3" % tw_id)) != null, "tower %s listed and has art" % tw_id)
 	check(tw_n == 15, "15 new towers exist")
 
 	# ------------------------------------------------ social network feed

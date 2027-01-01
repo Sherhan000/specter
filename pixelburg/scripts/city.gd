@@ -200,7 +200,9 @@ func _sprite(tex_path: String, m: Dictionary, pos: Vector2, mat: Material, paren
 	s.texture = Assets.tex(tex_path)
 	s.centered = false
 	s.position = pos
-	s.offset = Vector2(m.o[0], m.o[1]) + Vector2(0, Iso.HY)
+	var sc := float(m.get("s", 1.0))   ## redrawn props keep 2x pictures
+	s.scale = Vector2(sc, sc)
+	s.offset = Vector2(m.o[0], m.o[1]) + Vector2(0, Iso.HY) / sc
 	s.material = mat
 	parent.add_child(s)
 	return s

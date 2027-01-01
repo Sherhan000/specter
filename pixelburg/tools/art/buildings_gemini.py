@@ -28,6 +28,24 @@ TILE_W = 320.0   # world width of one tile (Iso.TW)
 HY = 80.0
 
 
+SR_MODEL = os.environ.get("SR_MODEL")   # LapSRN_x2.pb: big buildings get a neural x2 so they also reach K
+_sr = None
+
+
+def sr_x2(im):
+    global _sr
+    import cv2
+    from upscale_buildings import bleed
+    if _sr is None:
+        _sr = cv2.dnn_superres.DnnSuperResImpl_create()
+        _sr.readModel(SR_MODEL)
+        _sr.setModel("lapsrn", 2)
+    rgba = np.asarray(im.convert("RGBA"))
+    big = _sr.upsample(np.ascontiguousarray(bleed(rgba)[..., ::-1]))[..., ::-1]
+    alpha = np.asarray(im.getchannel("A").resize((big.shape[1], big.shape[0]), Image.BICUBIC))
+    return Image.fromarray(np.dstack([big, alpha]).astype(np.uint8), "RGBA")
+
+
 def load_sheet(path, size=None):
     """RGB of a sheet, cropped to the magenta area (a screenshot may carry a frame around it)."""
     img = np.asarray(Image.open(path).convert("RGB")).astype(float)
@@ -36,6 +54,10 @@ def load_sheet(path, size=None):
     rows = np.nonzero(mag.mean(1) > 0.2)[0]
     cols = np.nonzero(mag.mean(0) > 0.2)[0]
     img = img[rows.min():rows.max() + 1, cols.min():cols.max() + 1]
+    # thin darker magenta grid lines between the cells count as background
+    r, g, b = img[..., 0], img[..., 1], img[..., 2]
+    line = (np.minimum(r, b) - g > 90) & (np.abs(r - b) < 70)
+    img[line] = (255, 0, 255)
     if size and (img.shape[1], img.shape[0]) != size:
         img = np.asarray(Image.fromarray(img.astype(np.uint8)).resize(size, Image.LANCZOS)).astype(float)
     return img
@@ -192,7 +214,8 @@ def door(im, anchor, kt, size, fill):
         ys, xs = np.nonzero(blob)
         x0, x1 = xs.min(), xs.max()
         pa = (x0, ys[xs == x0].max())
-        pb = (x1, ys[xs == x1].max())
+        # the left wall runs down to the right at the iso slope 1:2; the blob's right column can be cut short
+        pb = (x1, pa[1] + 0.5 * (x1 - x0))
         pt = (x0, ys[xs == x0].min())
         to_w = lambda p: [round((p[0] - anchor[0]) / kt, 1), round((p[1] - anchor[1]) / kt, 1)]
         return to_w(pa), to_w(pb), to_w(pt)
@@ -200,26 +223,51 @@ def door(im, anchor, kt, size, fill):
     return [mx_ - 9, my_ - 4.5], [mx_ + 9, my_ + 4.5], [mx_ - 9, my_ - 30.5]
 
 
-def main(sheet, grid, ids, levels=3, fill=0.92, night=None):
+def main(sheet, grid, ids, levels=3, fill=0.92, night=None, single=False):
     cols, rows = (int(v) for v in grid.lower().split("x"))
     meta_path = os.path.join(OUT, "meta.json")
     meta = json.load(open(meta_path))
     sizes = {}
     data_src = open(os.path.join(HERE, "..", "..", "scripts", "data.gd")).read()
     for bid in ids:
+        if bid == "-":
+            continue
+        if '"%s": {' % bid not in data_src:
+            # brand branches are made in code: kiosk and shop 1x1, flagship 2x2
+            sizes[bid] = 2 if bid.endswith("_flag") else 1
+            continue
         i = data_src.index('"%s": {' % bid)
         j = data_src.index('"size": ', i)
         sizes[bid] = int(data_src[j + 8:j + 9])
+    old_meta = dict(meta)
+    old_path = os.environ.get("OLD_META")
+    if old_path:
+        old_meta = json.load(open(old_path))
     for r, c, im, npart in cells(sheet, cols, rows, night):
-        if im is None or r >= len(ids) or c >= levels:
+        if single:
+            # one object per cell, the same picture for all three levels; "-" skips a cell
+            i = r * cols + c
+            if im is None or i >= len(ids) or ids[i] == "-":
+                continue
+            bid, lvl = ids[i], 1
+        elif im is None or r >= len(ids) or c >= levels:
             continue
-        bid, lvl = ids[r], c + 1
+        else:
+            bid, lvl = ids[r], c + 1
         size = sizes[bid]
         # texture pixels per world pixel: up to K, but never blown up from a small picture
         world_w = fill * size * TILE_W
+        if single and im.height > im.width:
+            # tall thin objects (flagpole, clock tower, minaret): as tall as the old sprite, not as wide as the lot
+            old0 = old_meta.get("%s_1_0" % bid, {})
+            if old0.get("w"):
+                world_w = min(world_w, im.width * old0["w"][1] * float(old0.get("s", 1.0)) / im.height * 1.1)
+        glow, nwin = night_windows(im, npart) if npart is not None else (None, 0)
+        if SR_MODEL and im.width / world_w < K * 0.95:
+            # too small for 2x even from the sharp sheet: one more neural x2 before the resize
+            im = sr_x2(im)
         kt = min(K, max(1.0, im.width / world_w))
         k = world_w * kt / im.width
-        glow, nwin = night_windows(im, npart) if npart is not None else (None, 0)
         im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
         # anchor = the front corner of the footprint: middle of the picture, a little below its lowest point
         anchor = (im.width / 2.0, im.height - 1 + 0.05 * size * HY * kt)
@@ -235,8 +283,8 @@ def main(sheet, grid, ids, levels=3, fill=0.92, night=None):
         shf_img.save(os.path.join(OUT, base + "_shf.png"))
         o = [-anchor[0], -anchor[1]]
         da, db, dt = door(im, anchor, kt, size, fill)
-        for rot in range(4):
-            name = "%s_%d_%d" % (bid, lvl, rot)
+        for rot, lv in [(r_, l_) for l_ in ((1, 2, 3) if single else (lvl,)) for r_ in range(4)]:
+            name = "%s_%d_%d" % (bid, lv, rot)
             old = meta.get(name, {})
             flip = rot in (1, 3)
             m = {"size": size, "tex": base, "flip": flip, "s": 1.0 / kt, "o": [round(o[0], 1), round(o[1], 1)],
@@ -257,6 +305,8 @@ def main(sheet, grid, ids, levels=3, fill=0.92, night=None):
     # the old pictures of these buildings go away
     removed = 0
     for bid in ids:
+        if bid == "-":
+            continue
         for f in glob.glob(os.path.join(OUT, "%s_[0-9]_[0-9]*" % bid)):
             os.remove(f)
             removed += 1
@@ -267,4 +317,4 @@ def main(sheet, grid, ids, levels=3, fill=0.92, night=None):
 if __name__ == "__main__":
     opts = dict(a.split("=", 1) for a in sys.argv[4:] if "=" in a)
     main(sys.argv[1], sys.argv[2], sys.argv[3].split(","), int(opts.get("levels", 3)), float(opts.get("fill", 0.92)),
-         opts.get("night"))
+         opts.get("night"), opts.get("single") == "1")

@@ -23,7 +23,9 @@ func setup(p_tile: Vector2i, p_axis: String, p_city: Node) -> void:
 	var s := Sprite2D.new()
 	s.texture = Assets.tex("units/" + name)
 	s.centered = false
-	s.offset = Vector2(m.o[0], m.o[1]) + shift
+	var sc := float(m.get("s", 1.0))   ## redrawn props keep 2x pictures
+	s.scale = Vector2(sc, sc)
+	s.offset = Vector2(m.o[0], m.o[1]) + shift / sc
 	s.material = Assets.world_mat
 	add_child(s)
 	for i in 3:
