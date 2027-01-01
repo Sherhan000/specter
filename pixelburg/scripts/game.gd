@@ -846,6 +846,11 @@ func _offline(away: float) -> void:
 
 # ====================================================================== main loop
 func _process(delta: float) -> void:
+	if OS.has_feature("testmoney"):
+		# test build for the PC only (export with the custom feature "testmoney"): money never runs out
+		coins = maxi(coins, 10000000)
+		gems = maxi(gems, 100000)
+		goods = maxi(goods, 100000)
 	if not lost and profile.intro:
 		_simulate_sliced(delta)
 		_advance_time(delta)
